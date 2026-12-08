@@ -21,7 +21,8 @@ function limited(ip: string) {
   return list.length > 20;
 }
 
-const link = (qs: string) => `/map?${qs}`;
+// Parentheses are escaped so a street like "Westheimer Rd (FM 1093)" stays one markdown link.
+const link = (qs: string) => `/map?${qs.replace(/\(/g, "%28").replace(/\)/g, "%29")}`;
 
 function report(r: Resolved, nat: National) {
   const s = r.summary;
@@ -32,6 +33,7 @@ function report(r: Resolved, nat: National) {
     deaths: s.deaths,
     fatalCrashes: s.crashes,
     walkingDeaths: s.ped,
+    walkingShareOfDeaths: s.deaths ? `${Math.round((100 * s.ped) / s.deaths)}%` : "0%",
     bikeDeaths: s.bike,
     motorcyclistDeaths: s.moto,
     deathsByYear: s.byYear,

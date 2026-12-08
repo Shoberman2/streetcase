@@ -30,7 +30,7 @@ const tidy = (t: string) =>
 function inline(raw: string, key: string): ReactNode[] {
   const text = tidy(raw);
   const out: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\[?(\/(?:brief|map)\?[^\s\])]+)\]?/g;
+  const re = /\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)|\*\*([^*]+)\*\*|\[?(\/(?:brief|map)\?[^\s\])]+)\]?/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let n = 0;
