@@ -6,12 +6,22 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "copyworker": "mkdir -p public/maplibre && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/maplibre/",
+    "predev": "npm run copyworker",
+    "prebuild": "npm run copyworker",
+    "data": "python3 -I pipeline/build.py --raw ../rawdata --out public/data --years 2020-2024"
   },
   "dependencies": {
+    "@ai-sdk/react": "^4.0.196",
+    "@vercel/analytics": "^2.0.1",
+    "ai": "^7.1.1",
+    "maplibre-gl": "^6.21.0",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",

@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StreetCase
 
-## Getting Started
+Every traffic death in the United States from 2020 to 2024, on one map, with the case for fixing each deadly street written for you.
 
-First, run the development server:
+Pick a state, a city or a corner. StreetCase shows who died there, the pattern behind the crashes compared with similar places nationwide, which government owns the road, and the FHWA Proven Safety Countermeasures that fit that pattern. One click turns it into a one-page brief you can print, save as a PDF or paste into an email to the people who can change the street.
+
+## What's in the data
+
+| | |
+| --- | --- |
+| Source | NHTSA Fatality Analysis Reporting System (FARS), national CSV files |
+| Years | 2020 to 2024 |
+| Deaths | 205,237 in 189,208 fatal crashes (each year matches NHTSA's published totals) |
+| Deadly spots | 3,390 places where 3 or more fatal crashes fell within 200 meters |
+| Places | 14,614 cities and counties |
+| Without a location | 805 crashes (0.43%), counted in totals but not on the map |
+
+FARS covers deaths only. Injury crashes, near misses and population or traffic rates are not in this version. See [/methodology](app/methodology/page.tsx) for exactly how each number is made.
+
+## How it works
+
+`pipeline/build.py` is one standard-library Python script. It reads the FARS accident, person, vehicle and pedestrian-type files and writes everything the site needs to `public/data`:
+
+- `national.json`: totals, yearly counts, urban and rural baselines, the 50 deadliest spots
+- `states/XX.json`: every fatal crash in the state as compact columns, plus its spots and places
+- `places.json`, `grid.json`, `spots.json`: search index, national heat map, spot index
+- `spots.csv`, `places.csv`: the same rankings for spreadsheets
+
+Deadly spots are found by greedy fixed-radius clustering (200 m, at least 3 fatal crashes). Street names are cleaned up so `SR-611`, `Broad St` and `N Broad St` count as one street. Road ownership comes from FARS `RD_OWNERNAME`.
+
+In the browser, `lib/analyze.ts` compares a selection with the national urban or rural baseline and only calls something a pattern when it is clearly above that baseline. Each pattern maps to an ordered list of FHWA countermeasures (`lib/countermeasures.ts`, every figure quoted from an FHWA fact sheet in `research/`).
+
+The assistant (`app/api/chat/route.ts`) answers questions with tools that run the same analysis on the same files, so every number it gives comes from the data.
+
+## Run it
 
 ```bash
+npm install
+scripts/fetch-fars.sh 2020 2024   # downloads about 160 MB of FARS files into ../rawdata
+npm run data                       # rebuilds public/data (about a minute)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The built data is committed, so `npm run data` is only needed after changing the pipeline or adding a year.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The assistant uses the [Vercel AI Gateway](https://vercel.com/docs/ai-gateway). Locally, run `vercel env pull` in a linked project, or set `AI_GATEWAY_API_KEY`. Without it, the rest of the site works and the assistant shows an error.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stack
 
-## Learn More
+Next.js 16 (App Router, Cache Components), React 19, MapLibre GL 6 with OpenFreeMap tiles, AI SDK 7, Vercel Analytics.
 
-To learn more about Next.js, take a look at the following resources:
+## License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Code: MIT. Data files in `public/data`: CC0, like the federal data they come from. Countermeasure figures are quoted from FHWA with links to the source.

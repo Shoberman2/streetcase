@@ -1,0 +1,647 @@
+[
+  {
+    "id": "medians-and-pedestrian-refuge-islands",
+    "name": "Medians and Pedestrian Refuge Islands in Urban and Suburban Areas",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Medians%20and%20Pedestrian%20Refuge%20Islands_508.pdf",
+    "reductions": [
+      {
+        "percent": "46%",
+        "appliesTo": "Median with Marked Crosswalk. reduction in pedestrian crashes."
+      },
+      {
+        "percent": "56%",
+        "appliesTo": "Pedestrian Refuge Island. reduction in pedestrian crashes."
+      }
+    ],
+    "bestFor": [
+      "pedestrian",
+      "midblock",
+      "intersection"
+    ],
+    "quote": "Median with Marked Crosswalk\n46% reduction in pedestrian crashes.\n\nPedestrian Refuge Island\n56% reduction in pedestrian crashes."
+  },
+  {
+    "id": "pedestrian-hybrid-beacons",
+    "name": "Pedestrian Hybrid Beacons",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Pedestrian%20Hybrid%20Beacons_508_0.pdf",
+    "reductions": [
+      {
+        "percent": "55%",
+        "appliesTo": "reduction in pedestrian crashes."
+      },
+      {
+        "percent": "29%",
+        "appliesTo": "reduction in total crashes."
+      },
+      {
+        "percent": "15%",
+        "appliesTo": "reduction in fatal and serious injury crashes."
+      }
+    ],
+    "bestFor": [
+      "pedestrian",
+      "midblock",
+      "intersection"
+    ],
+    "quote": "55% reduction in pedestrian crashes.\n\n29% reduction in total crashes.\n\n15% reduction in fatal and serious injury crashes."
+  },
+  {
+    "id": "rectangular-rapid-flashing-beacons",
+    "name": "Rectangular Rapid Flashing Beacons (RRFB)",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/RRFB_508_0.pdf",
+    "reductions": [
+      {
+        "percent": "47%",
+        "appliesTo": "for pedestrian crashes."
+      }
+    ],
+    "bestFor": [
+      "pedestrian",
+      "midblock",
+      "intersection"
+    ],
+    "quote": "RRFBs can reduce crashes up to:\n47% for pedestrian crashes."
+  },
+  {
+    "id": "leading-pedestrian-interval",
+    "name": "Leading Pedestrian Interval",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Leading_Pedestrian_Interval_1.pdf",
+    "reductions": [
+      {
+        "percent": "13%",
+        "appliesTo": "reduction in pedestrian-vehicle crashes at intersections."
+      }
+    ],
+    "bestFor": [
+      "pedestrian",
+      "intersection",
+      "turning"
+    ],
+    "quote": "13% reduction in pedestrian-vehicle crashes at intersections."
+  },
+  {
+    "id": "crosswalk-visibility-enhancements",
+    "name": "Crosswalk Visibility Enhancements",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Crosswalk%20Visibility%20Enhancements_508_1.pdf",
+    "reductions": [
+      {
+        "percent": "40%",
+        "appliesTo": "High-visibility crosswalks can reduce pedestrian injury crashes up to:"
+      },
+      {
+        "percent": "42%",
+        "appliesTo": "Intersection lighting can reduce pedestrian crashes up to:"
+      },
+      {
+        "percent": "25%",
+        "appliesTo": "Advance yield or stop markings and signs can reduce pedestrian crashes up to:"
+      }
+    ],
+    "bestFor": [
+      "pedestrian",
+      "intersection",
+      "dark"
+    ],
+    "quote": "High-visibility crosswalks can reduce pedestrian injury crashes up to:\n40%\n\nIntersection lighting can reduce pedestrian crashes up to:\n42%\n\nAdvance yield or stop markings and signs can reduce pedestrian crashes up to:\n25%"
+  },
+  {
+    "id": "road-diets",
+    "name": "Road Diets (Roadway Reconfiguration)",
+    "url": "https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/Road%20Diets_508.pdf",
+    "reductions": [
+      {
+        "percent": "19-47%",
+        "appliesTo": "reduction in total crashes."
+      }
+    ],
+    "bestFor": [
+      "rear-end",
+      "left-turn",
+      "speeding",
+      "pedestrian",
+      "bicyclist"
+    ],
+    "quote": "19-47% reduction in total crashes."
+  },
+  {
+    "id": "bicycle-lanes",
+    "name": "Bicycle Lanes",
+    "url": "https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/Bicycle%20Lanes_508.pdf",
+    "reductions": [
+      {
+        "percent": "49%",
+        "appliesTo": "Bicycle Lane Additions, for total crashes on urban 4-lane undivided collectors and local roads."
+      },
+      {
+        "percent": "30%",
+        "appliesTo": "Bicycle Lane Additions, for total crashes on urban 2-lane undivided collectors and local roads."
+      },
+      {
+        "percent": "53%",
+        "appliesTo": "Converting traditional or flush buffered bicycle lanes to a separated bicycle lane with flexible delineator posts, for bicycle/vehicle crashes."
+      }
+    ],
+    "bestFor": [
+      "bicyclist"
+    ],
+    "quote": "Bicycle Lane Additions can reduce crashes up to:\n49% for total crashes on urban 4-lane undivided collectors and local roads.\n\nBicycle Lane Additions can reduce crashes up to:\n30% for total crashes on urban 2-lane undivided collectors and local roads.\n\nConverting traditional or flush buffered bicycle lanes to a separated bicycle lane with flexible delineator posts can reduce crashes up to:\n53% for bicycle/vehicle crashes."
+  },
+  {
+    "id": "lighting",
+    "name": "Lighting",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Lighting_508_0.pdf",
+    "reductions": [
+      {
+        "percent": "28%",
+        "appliesTo": "for nighttime injury crashes on rural and urban highways."
+      },
+      {
+        "percent": "42%",
+        "appliesTo": "for nighttime injury pedestrian crashes at intersections."
+      },
+      {
+        "percent": "33-38%",
+        "appliesTo": "for nighttime crashes at rural and urban intersections."
+      }
+    ],
+    "bestFor": [
+      "dark",
+      "pedestrian",
+      "intersection",
+      "rural"
+    ],
+    "quote": "Lighting can reduce crashes up to:\n28% for nighttime injury crashes on rural and urban highways.\n\nLighting can reduce crashes up to:\n42% for nighttime injury pedestrian crashes at intersections.\n\nLighting can reduce crashes up to:\n33-38% for nighttime crashes at rural and urban intersections."
+  },
+  {
+    "id": "speed-safety-cameras",
+    "name": "Speed Safety Cameras",
+    "url": "https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/Proven%20Safety%20Countermeasures%20Booklet_0.pdf#page=5",
+    "reductions": [
+      {
+        "percent": "54%",
+        "appliesTo": "Fixed units on urban principal arterials, for all crashes."
+      },
+      {
+        "percent": "48%",
+        "appliesTo": "Fixed units on urban principal arterials, for injury crashes."
+      },
+      {
+        "percent": "37%",
+        "appliesTo": "P2P units on urban expressways, freeways, and principal arterials, for fatal and injury crashes."
+      },
+      {
+        "percent": "20%",
+        "appliesTo": "Mobile units on urban principal arterials, for fatal and injury crashes."
+      }
+    ],
+    "bestFor": [
+      "speeding"
+    ],
+    "quote": "Fixed units can reduce crashes on urban principal arterials up to:\n54% for all crashes.\n\nFixed units can reduce crashes on urban principal arterials up to:\n48% for injury crashes.\n\nP2P units can reduce crashes on urban expressways, freeways, and principal arterials up to:\n37% for fatal and injury crashes.\n\nMobile units can reduce crashes on urban principal arterials up to:\n20% for fatal and injury crashes."
+  },
+  {
+    "id": "appropriate-speed-limits-for-all-road-users",
+    "name": "Appropriate Speed Limits for All Road Users",
+    "url": "https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/Proven%20Safety%20Countermeasures%20Booklet_0.pdf#page=7",
+    "reductions": [
+      {
+        "percent": "26%",
+        "appliesTo": "Traffic fatalities in the City of Seattle after the city implemented comprehensive, city-wide speed management strategies and countermeasures inspired by Vision Zero"
+      }
+    ],
+    "bestFor": [
+      "speeding",
+      "pedestrian",
+      "bicyclist"
+    ],
+    "quote": "Traffic fatalities in the City of Seattle decreased 26 percent after the city implemented comprehensive, city-wide speed management strategies and countermeasures inspired by Vision Zero. This included setting speed limits on all non-arterial streets at 20 mph and 200 miles of arterial streets at 25 mph."
+  },
+  {
+    "id": "roundabouts",
+    "name": "Roundabouts",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Roundabouts_508.pdf",
+    "reductions": [
+      {
+        "percent": "82%",
+        "appliesTo": "Two-Way Stop-Controlled Intersection to a Roundabout. reduction in fatal and injury crashes."
+      },
+      {
+        "percent": "78%",
+        "appliesTo": "Signalized Intersection to a Roundabout. reduction in fatal and injury crashes."
+      }
+    ],
+    "bestFor": [
+      "intersection",
+      "angle",
+      "speeding"
+    ],
+    "quote": "Two-Way Stop-Controlled Intersection to a Roundabout\n82% reduction in fatal and injury crashes.\n\nSignalized Intersection to a Roundabout\n78% reduction in fatal and injury crashes."
+  },
+  {
+    "id": "longitudinal-rumble-strips-and-stripes",
+    "name": "Longitudinal Rumble Strips and Stripes on Two-Lane Roads",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Longitudinal%20Rumble%20Strips_508.pdf",
+    "reductions": [
+      {
+        "percent": "44-64%",
+        "appliesTo": "Center Line Rumble Strips. reduction in head-on fatal and injury crashes on two-lane rural roads."
+      },
+      {
+        "percent": "13-51%",
+        "appliesTo": "Shoulder Rumble Strips. reduction in single vehicle, run-off-road fatal and injury crashes on two-lane rural roads."
+      }
+    ],
+    "bestFor": [
+      "head-on",
+      "run-off-road",
+      "rural"
+    ],
+    "quote": "Center Line Rumble Strips\n44-64% reduction in head-on fatal and injury crashes on two-lane rural roads.\n\nShoulder Rumble Strips\n13-51% reduction in single vehicle, run-off-road fatal and injury crashes on two-lane rural roads."
+  },
+  {
+    "id": "median-barriers",
+    "name": "Median Barriers",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Median%20Barriers_508.pdf",
+    "reductions": [
+      {
+        "percent": "97%",
+        "appliesTo": "Median Barriers Installed on Rural Four-Lane Freeways. reduction in cross-median crashes."
+      }
+    ],
+    "bestFor": [
+      "cross-median",
+      "head-on",
+      "rural"
+    ],
+    "quote": "Median Barriers Installed on Rural Four-Lane Freeways\n97% reduction in cross-median crashes."
+  },
+  {
+    "id": "wider-edge-lines",
+    "name": "Wider Edge Lines",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Wider%20Edge%20Lines_508_0.pdf",
+    "reductions": [
+      {
+        "percent": "37%",
+        "appliesTo": "for non-intersection, fatal and injury crashes on rural, two-lane roads."
+      },
+      {
+        "percent": "22%",
+        "appliesTo": "for fatal and injury crashes on rural freeways."
+      }
+    ],
+    "bestFor": [
+      "run-off-road",
+      "rural"
+    ],
+    "quote": "Wider edge lines can reduce crashes up to:\n37% for non-intersection, fatal and injury crashes on rural, two-lane roads.\n\nWider edge lines can reduce crashes up to:\n22% for fatal and injury crashes on rural freeways."
+  },
+  {
+    "id": "safetyedge",
+    "name": "SafetyEdge℠",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/SafetyEdge_508.pdf",
+    "reductions": [
+      {
+        "percent": "11%",
+        "appliesTo": "reduction in fatal and injury crashes."
+      },
+      {
+        "percent": "21%",
+        "appliesTo": "reduction in run-off-road crashes."
+      },
+      {
+        "percent": "19%",
+        "appliesTo": "reduction in head-on crashes."
+      }
+    ],
+    "bestFor": [
+      "run-off-road",
+      "head-on"
+    ],
+    "quote": "11% reduction in fatal and injury crashes.\n\n21% reduction in run-off-road crashes.\n\n19% reduction in head-on crashes."
+  },
+  {
+    "id": "corridor-access-management",
+    "name": "Corridor Access Management",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Corridor%20Access%20Management_508.pdf",
+    "reductions": [
+      {
+        "percent": "5-23%",
+        "appliesTo": "Reducing driveway density. reduction in total crashes along 2-lane rural roads."
+      },
+      {
+        "percent": "25-31%",
+        "appliesTo": "Reducing driveway density. reduction in fatal and injury crashes along urban/suburban arterials."
+      }
+    ],
+    "bestFor": [
+      "driveway",
+      "intersection",
+      "turning"
+    ],
+    "quote": "Reducing driveway density\n5-23% reduction in total crashes along 2-lane rural roads.\n\nReducing driveway density\n25-31% reduction in fatal and injury crashes along urban/suburban arterials."
+  },
+  {
+    "id": "dedicated-left-and-right-turn-lanes",
+    "name": "Dedicated Left- and Right-Turn Lanes at Intersections",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Left-%20and%20Right-Turn%20Lanes_508.pdf",
+    "reductions": [
+      {
+        "percent": "28-48%",
+        "appliesTo": "Left-Turn Lanes. reduction in total crashes."
+      },
+      {
+        "percent": "14-26%",
+        "appliesTo": "Right-Turn Lanes. reduction in total crashes."
+      },
+      {
+        "percent": "36%",
+        "appliesTo": "Positive Offset Left-Turn Lanes. reduction in fatal and injury crashes."
+      }
+    ],
+    "bestFor": [
+      "intersection",
+      "rear-end",
+      "turning",
+      "angle"
+    ],
+    "quote": "Left-Turn Lanes\n28-48% reduction in total crashes.\n\nRight-Turn Lanes\n14-26% reduction in total crashes.\n\nPositive Offset Left-Turn Lanes\n36% reduction in fatal and injury crashes."
+  },
+  {
+    "id": "systemic-application-at-stop-controlled-intersections",
+    "name": "Systemic Application of Multiple Low-Cost Countermeasures at Stop-Controlled Intersections",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Systemic%20Application%20at%20Stop-Controlled%20Intersections_508.pdf",
+    "reductions": [
+      {
+        "percent": "10%",
+        "appliesTo": "reduction of fatal and injury crashes at all locations/types/areas."
+      },
+      {
+        "percent": "15%",
+        "appliesTo": "reduction of nighttime crashes at all locations/types/areas."
+      },
+      {
+        "percent": "27%",
+        "appliesTo": "reduction of fatal and injury crashes at rural intersections."
+      },
+      {
+        "percent": "19%",
+        "appliesTo": "reduction of fatal and injury crashes at 2-lane by 2-lane intersections."
+      }
+    ],
+    "bestFor": [
+      "intersection",
+      "dark",
+      "rural",
+      "angle"
+    ],
+    "quote": "10% reduction of fatal and injury crashes at all locations/types/areas.\n\n15% reduction of nighttime crashes at all locations/types/areas.\n\n27% reduction of fatal and injury crashes at rural intersections.\n\n19% reduction of fatal and injury crashes at 2-lane by 2-lane intersections."
+  },
+  {
+    "id": "walkways",
+    "name": "Walkways",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Walkways_508.pdf",
+    "reductions": [
+      {
+        "percent": "65-89%",
+        "appliesTo": "Sidewalks. reduction in crashes involving pedestrians walking along roadways."
+      },
+      {
+        "percent": "71%",
+        "appliesTo": "Paved Shoulders. reduction in crashes involving pedestrians walking along roadways."
+      }
+    ],
+    "bestFor": [
+      "pedestrian",
+      "walking-along-road",
+      "rural"
+    ],
+    "quote": "Sidewalks\n65-89% reduction in crashes involving pedestrians walking along roadways.\n\nPaved Shoulders\n71% reduction in crashes involving pedestrians walking along roadways."
+  },
+  {
+    "id": "enhanced-delineation-for-horizontal-curves",
+    "name": "Enhanced Delineation for Horizontal Curves",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Enhanced%20Delineation%20for%20Curves_508.pdf",
+    "reductions": [
+      {
+        "percent": "25%",
+        "appliesTo": "Chevron Signs. reduction in nighttime crashes."
+      },
+      {
+        "percent": "16%",
+        "appliesTo": "Chevron Signs. reduction in non-intersection fatal and injury crashes."
+      },
+      {
+        "percent": "15%",
+        "appliesTo": "Oversized Chevron Signs. reduction in fatal and injury crashes."
+      },
+      {
+        "percent": "60%",
+        "appliesTo": "Sequential Dynamic Chevrons. reduction in fatal and injury crashes."
+      },
+      {
+        "percent": "35-38%",
+        "appliesTo": "In-Lane Curve Warning Pavement Markings. reduction in all crashes."
+      },
+      {
+        "percent": "18%",
+        "appliesTo": "New Fluorescent Curve Signs or Upgrade Existing Curve Signs to Fluorescent Sheeting. reduction in non-intersection, head-on, run-off-road, and sideswipe in rural areas."
+      }
+    ],
+    "bestFor": [
+      "dark",
+      "run-off-road",
+      "head-on",
+      "sideswipe",
+      "rural"
+    ],
+    "quote": "Chevron Signs\n25% reduction in nighttime crashes.\n\nChevron Signs\n16% reduction in non-intersection fatal and injury crashes.\n\nOversized Chevron Signs\n15% reduction in fatal and injury crashes.\n\nSequential Dynamic Chevrons\n60% reduction in fatal and injury crashes.\n\nIn-Lane Curve Warning Pavement Markings\n35 - 38% reduction in all crashes.\n\nNew Fluorescent Curve Signs or Upgrade Existing Curve Signs to Fluorescent Sheeting\n18% reduction in non-intersection, head-on, run-off-road, and sideswipe in rural areas."
+  },
+  {
+    "id": "backplates-with-retroreflective-borders",
+    "name": "Backplates with Retroreflective Borders",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Backplates%20with%20Retroreflective%20Borders_508.pdf",
+    "reductions": [
+      {
+        "percent": "15%",
+        "appliesTo": "reduction in total crashes."
+      }
+    ],
+    "bestFor": [
+      "intersection",
+      "dark"
+    ],
+    "quote": "15% reduction in total crashes."
+  },
+  {
+    "id": "reduced-left-turn-conflict-intersections",
+    "name": "Reduced Left-Turn Conflict Intersections",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Reduced%20Left-Turn%20Conflict%20Intersections_508.pdf",
+    "reductions": [
+      {
+        "percent": "54%",
+        "appliesTo": "Two-Way Stop-Controlled to RCUT: reduction in fatal and injury crashes."
+      },
+      {
+        "percent": "22%",
+        "appliesTo": "Signalized Intersection to Signalized RCUT: reduction in fatal and injury crashes."
+      },
+      {
+        "percent": "63%",
+        "appliesTo": "Unsignalized Intersection to Unsignalized RCUT: reduction in fatal and injury crashes."
+      },
+      {
+        "percent": "30%",
+        "appliesTo": "MUT. reduction in intersection-related injury crash rate."
+      }
+    ],
+    "bestFor": [
+      "intersection",
+      "angle",
+      "head-on",
+      "turning"
+    ],
+    "quote": "Two-Way Stop-Controlled to RCUT:\n54% reduction in fatal and injury crashes.\n\nSignalized Intersection to Signalized RCUT:\n22% reduction in fatal and injury crashes.\n\nUnsignalized Intersection to Unsignalized RCUT:\n63% reduction in fatal and injury crashes.\n\nMUT\n30% reduction in intersection-related injury crash rate."
+  },
+  {
+    "id": "yellow-change-intervals",
+    "name": "Yellow Change Intervals",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Yellow%20Change%20Intervals_508_0.pdf",
+    "reductions": [
+      {
+        "percent": "8-14%",
+        "appliesTo": "reduction in total crashes."
+      },
+      {
+        "percent": "12%",
+        "appliesTo": "reduction in injury crashes."
+      }
+    ],
+    "bestFor": [
+      "intersection",
+      "angle",
+      "red-light-running"
+    ],
+    "quote": "8-14% reduction in total crashes.\n\n12% reduction in injury crashes."
+  },
+  {
+    "id": "pavement-friction-management",
+    "name": "Pavement Friction Management",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Pavement%20Friction%20Management_508.pdf",
+    "reductions": [
+      {
+        "percent": "63%",
+        "appliesTo": "HFST for injury crashes at ramps."
+      },
+      {
+        "percent": "48%",
+        "appliesTo": "HFST for injury crashes at horizontal curves."
+      },
+      {
+        "percent": "20%",
+        "appliesTo": "HFST for total crashes at intersections."
+      }
+    ],
+    "bestFor": [
+      "intersection",
+      "run-off-road",
+      "wet-road",
+      "curve"
+    ],
+    "quote": "HFST can reduce crashes up to:\n63% for injury crashes at ramps.\n\nHFST can reduce crashes up to:\n48% for injury crashes at horizontal curves.\n\nHFST can reduce crashes up to:\n20% for total crashes at intersections."
+  },
+  {
+    "id": "roadside-design-improvements-at-curves",
+    "name": "Roadside Design Improvements at Curves",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Roadside%20Design%20Improvements%20at%20Curves_508.pdf",
+    "reductions": [
+      {
+        "percent": "8%",
+        "appliesTo": "Flatten sideslope from 1V:3H to 1V:4H: reduction for single-vehicle crashes."
+      },
+      {
+        "percent": "12%",
+        "appliesTo": "Flatten sideslope from 1V:4H to 1V:6H: reduction for single-vehicle crashes."
+      },
+      {
+        "percent": "22%",
+        "appliesTo": "Increase the distance to roadside features from 3.3 ft to 16.7 ft: reduction for all crashes."
+      },
+      {
+        "percent": "44%",
+        "appliesTo": "Increase the distance to roadside features from 16.7 ft to 30 ft: reduction for all crashes."
+      }
+    ],
+    "bestFor": [
+      "curve",
+      "run-off-road",
+      "fixed-object"
+    ],
+    "quote": "Flatten sideslope from 1V:3H to 1V:4H:\n8% reduction for single-vehicle crashes.\n\nFlatten sideslope from 1V:4H to 1V:6H:\n12% reduction for single-vehicle crashes.\n\nIncrease the distance to roadside features from 3.3 ft to 16.7 ft:\n22% reduction for all crashes.\n\nIncrease the distance to roadside features from 16.7 ft to 30 ft:\n44% reduction for all crashes."
+  },
+  {
+    "id": "local-road-safety-plans",
+    "name": "Local Road Safety Plans",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Local%20Road%20Safety%20Plans_508.pdf",
+    "reductions": [
+      {
+        "percent": "25%",
+        "appliesTo": "reduction in county road fatalities in Minnesota."
+      },
+      {
+        "percent": "17%",
+        "appliesTo": "reduction in fatal and serious injury crashes on county-owned roads in Washington State."
+      },
+      {
+        "percent": "35%",
+        "appliesTo": "reduction in severe curve crashes in Thurston County, WA."
+      }
+    ],
+    "bestFor": [
+      "rural",
+      "systemic"
+    ],
+    "quote": "Agencies have experienced the following benefits after LRSP implementation:\n25% reduction in county road fatalities in Minnesota.\n\nAgencies have experienced the following benefits after LRSP implementation:\n17% reduction in fatal and serious injury crashes on county-owned roads in Washington State.\n\nAgencies have experienced the following benefits after LRSP implementation:\n35% reduction in severe curve crashes in Thurston County, WA."
+  },
+  {
+    "id": "road-safety-audit",
+    "name": "Road Safety Audit",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Road%20Safety%20Audits_508.pdf",
+    "reductions": [
+      {
+        "percent": "10-60%",
+        "appliesTo": "reduction in total crashes."
+      }
+    ],
+    "bestFor": [
+      "pedestrian",
+      "bicyclist",
+      "systemic"
+    ],
+    "quote": "10-60% reduction in total crashes."
+  },
+  {
+    "id": "variable-speed-limits",
+    "name": "Variable Speed Limits",
+    "url": "https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/Variable%20Speed%20Limits_508.pdf",
+    "reductions": [
+      {
+        "percent": "34%",
+        "appliesTo": "for total crashes on freeways."
+      },
+      {
+        "percent": "65%",
+        "appliesTo": "for rear-end crashes on freeways."
+      },
+      {
+        "percent": "51%",
+        "appliesTo": "for fatal and injury crashes on freeways."
+      }
+    ],
+    "bestFor": [
+      "speeding",
+      "rear-end",
+      "freeway"
+    ],
+    "quote": "VSLs can reduce crashes on freeways up to:\n34% for total crashes.\n\nVSLs can reduce crashes on freeways up to:\n65% for rear-end crashes.\n\nVSLs can reduce crashes on freeways up to:\n51% for fatal and injury crashes."
+  }
+]

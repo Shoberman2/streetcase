@@ -1,0 +1,20 @@
+/* search */
+.search { position: relative; }
+.search-pill { display: flex; align-items: stretch; background: var(--surface-dim); border-radius: 999px; overflow: hidden; }
+.search-pill:focus-within { outline: 2px solid var(--accent); }
+.search-pill input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 20px; font: inherit; font-size: 17px; color: var(--ink); min-height: 52px; }
+.search-pill input:focus { outline: none; }
+.search-pill .btn { border-radius: 999px; min-height: 52px; margin: 0; }
+.search-large .search-pill input, .search-large .search-pill .btn { min-height: 60px; font-size: 18px; }
+.search-large .search-pill input { padding: 0 26px; }
+.search-list {
+  position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% - 36px); margin: 0; padding: 8px; list-style: none;
+  background: #fff; border-radius: 18px; box-shadow: 0 2px 4px rgba(20, 20, 15, 0.05), 0 18px 48px rgba(20, 20, 15, 0.14);
+  max-height: 380px; overflow-y: auto;
+}
+.search-list li { padding: 10px 12px; border-radius: 12px; display: grid; gap: 1px; cursor: pointer; font-size: 16px; }
+.search-list li.active { background: var(--surface-dim); }
+.search-list .search-empty { cursor: default; color: var(--ink-3); }
+.search-me { font-size: 16px; padding: 8px 4px; }
+.search-large .search-list { top: calc(100% - 30px); text-align: left; }
+
