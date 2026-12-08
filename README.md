@@ -43,7 +43,7 @@ npm run dev
 
 The built data is committed, so `npm run data` is only needed after changing the pipeline or adding a year.
 
-The assistant uses the [Vercel AI Gateway](https://vercel.com/docs/ai-gateway). Locally, run `vercel env pull` in a linked project, or set `AI_GATEWAY_API_KEY`. Without it, the rest of the site works and the assistant shows an error.
+The assistant uses the [Vercel AI Gateway](https://vercel.com/docs/ai-gateway), with `openai/gpt-5-mini` by default (available on the gateway's free tier). Set `ASSISTANT_MODEL` to any gateway model id to change it. Locally, run `vercel env pull` in a linked project, or set `AI_GATEWAY_API_KEY`. Without either, the rest of the site works and the assistant shows an error.
 
 ## Stack
 

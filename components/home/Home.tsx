@@ -9,7 +9,6 @@ import { HomeSearch } from "./HomeSearch";
 import { Reveal } from "./Reveal";
 import { ZoomStory } from "./ZoomStory";
 
-const fmt = (n: number) => n.toLocaleString("en-US");
 
 export const FAQ = [
   {
@@ -52,7 +51,7 @@ async function homeData() {
   };
 }
 
-export async function Home({ variant }: { variant: "a" | "b" | "c" }) {
+export async function Home() {
   const { nat, ex, s } = await homeData();
   const years = `${nat.years[0]} to ${nat.years[nat.years.length - 1]}`;
 
@@ -63,55 +62,16 @@ export async function Home({ variant }: { variant: "a" | "b" | "c" }) {
   };
 
   return (
-    <main className={`home home-${variant}`}>
-      {variant === "a" && (
-        <section className="hero hero-map">
-          <div className="hero-bg" aria-hidden="true"><HeroMap states={nat.states} /></div>
-          <div className="hero-scrim" aria-hidden="true" />
-          <div className="hero-inner">
-            <h1>Find The Deadliest Streets Near You</h1>
-            <p className="hero-sub">Every traffic death in America from {years}, mapped down to the corner.</p>
-            <div className="hero-search"><HomeSearch states={nat.states} /></div>
-          </div>
-        </section>
-      )}
-      {variant === "b" && (
-        <section className="hero hero-number">
-          <div className="hero-inner">
-            <h1><span className="num">{fmt(nat.all.deaths)}</span> Lives Lost On American Streets</h1>
-            <p className="hero-sub">Find where it happens in your city, and why.</p>
-            <div className="hero-search"><HomeSearch states={nat.states} /></div>
-          </div>
-          <div className="hero-media" aria-label={`Heat map of ${fmt(nat.all.deaths)} US traffic deaths, ${years}`}>
-            <HeroMap states={nat.states} />
-          </div>
-        </section>
-      )}
-      {variant === "c" && (
-        <section className="hero hero-question">
-          <div className="hero-inner">
-            <h1>Is Your Street Deadly?</h1>
-            <p className="hero-sub">Search any US city to see every fatal crash from {years}.</p>
-            <div className="hero-search"><HomeSearch states={nat.states} /></div>
-          </div>
-          <div className="flow" aria-label="How StreetCase works">
-            <div className="flow-item">
-              <div className="flow-map"><HeroMap states={nat.states} /></div>
-              <p className="ink">The map</p>
-            </div>
-            <svg className="flow-line" viewBox="0 0 120 20" aria-hidden="true"><path d="M2 10 H118" stroke="#d7261e" strokeWidth="2" strokeDasharray="4 6" fill="none" /></svg>
-            <div className="flow-item flow-text">
-              <ul>{s.patterns.slice(0, 2).map((p) => <li key={p.id}>{p.sentence}</li>)}</ul>
-              <p className="ink">The pattern</p>
-            </div>
-            <svg className="flow-line" viewBox="0 0 120 20" aria-hidden="true"><path d="M2 10 H118" stroke="#d7261e" strokeWidth="2" strokeDasharray="4 6" fill="none" /></svg>
-            <div className="flow-item flow-text">
-              <p className="flow-brief">{s.deaths} People Killed At {ex.title.replace(/ \(SR-\d+\)/g, "")}</p>
-              <p className="ink">The brief</p>
-            </div>
-          </div>
-        </section>
-      )}
+    <main className="home">
+      <section className="hero hero-map">
+        <div className="hero-bg" aria-hidden="true"><HeroMap states={nat.states} /></div>
+        <div className="hero-scrim" aria-hidden="true" />
+        <div className="hero-inner">
+          <h1>Find The Deadliest Streets Near You</h1>
+          <p className="hero-sub">Every traffic death in America from {years}, mapped down to the corner.</p>
+          <div className="hero-search"><HomeSearch states={nat.states} /></div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="wrap center">
@@ -125,7 +85,6 @@ export async function Home({ variant }: { variant: "a" | "b" | "c" }) {
         <div className="center"><Link href="/map" className="btn btn-ghost">Open the map</Link></div>
       </section>
 
-      {variant !== "c" && (<>
       <section className="section section-dim">
         <div className="wrap split">
           <div>
@@ -168,7 +127,6 @@ export async function Home({ variant }: { variant: "a" | "b" | "c" }) {
         </Reveal>
         <div className="center" style={{ marginTop: 40 }}><Link href="/brief?spot=PA-1" className="btn btn-ghost">See this brief</Link></div>
       </section>
-      </>)}
 
       <section className="section section-dim">
         <div className="wrap">

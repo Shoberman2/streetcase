@@ -40,3 +40,9 @@
   .assistant-face { right: 14px; bottom: 14px; }
   .assistant-panel { right: 12px; left: 12px; width: auto; bottom: 80px; height: calc(100svh - 110px); }
 }
+
+/* On phones, sit above a page's sticky action bar (the map panel) instead of covering it */
+@media (max-width: 899px) {
+  body:has(.actions) .assistant-face { bottom: 104px; }
+  body:has(.actions) .assistant-panel { bottom: 170px; height: calc(100svh - 200px); }
+}

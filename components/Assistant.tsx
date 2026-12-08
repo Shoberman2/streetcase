@@ -18,10 +18,19 @@ const TOOL_LABEL: Record<string, string> = {
   nationalOverview: "Reading the national totals",
 };
 
-// Tiny, safe markdown: paragraphs, "- " lists, **bold** and [links](/internal or https).
-function inline(text: string, key: string): ReactNode[] {
+// House style the model sometimes misses: no em dashes, year ranges in words.
+// A dash after a short lead-in ("Lighting — up to 42%...") reads best as a colon.
+const tidy = (t: string) =>
+  t
+    .replace(/^([^\u2014]{1,60}?)\s*\u2014\s*/, "$1: ")
+    .replace(/\s*\u2014\s*/g, ", ").replace(/(\d{4})\s*[\u2013-]\s*(\d{4})/g, "$1 to $2").replace(/\u2013/g, "-");
+
+// Tiny, safe markdown: paragraphs, "- " lists, **bold**, [links](/internal or https)
+// and bare /map? or /brief? paths, which become links.
+function inline(raw: string, key: string): ReactNode[] {
+  const text = tidy(raw);
   const out: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\[?(\/(?:brief|map)\?[^\s\])]+)\]?/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let n = 0;
@@ -33,26 +42,38 @@ function inline(text: string, key: string): ReactNode[] {
       else if (/^https:\/\//.test(href)) out.push(<a key={`${key}-${n++}`} href={href} target="_blank" rel="noopener noreferrer">{m[1]}</a>);
       else out.push(m[1]);
     } else if (m[3]) out.push(<strong key={`${key}-${n++}`}>{m[3]}</strong>);
+    else if (m[4]) {
+      const path = m[4].replace(/[.,;:]+$/, "");
+      out.push(<Link key={`${key}-${n++}`} href={path}>{path.startsWith("/brief") ? "the brief" : "the map"}</Link>);
+      if (path.length < m[4].length) out.push(m[4].slice(path.length));
+    }
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));
   return out;
 }
 
+const LIST_ITEM = /^\s*(?:[-*]|\d+\.) /;
+
 function Markdown({ text }: { text: string }) {
-  const blocks = text.trim().split(/\n{2,}/);
+  // Split into runs of list lines and runs of other lines, so a list right under a sentence still renders as a list.
+  const runs: { list: boolean; lines: string[] }[] = [];
+  for (const line of text.trim().split("\n")) {
+    if (!line.trim()) { runs.push({ list: false, lines: [] }); continue; }
+    const list = LIST_ITEM.test(line);
+    const last = runs[runs.length - 1];
+    if (last && last.list === list && last.lines.length) last.lines.push(line);
+    else runs.push({ list, lines: [line] });
+  }
   return (
     <>
-      {blocks.map((b, i) => {
-        const lines = b.split("\n");
-        if (lines.every((l) => /^\s*[-*] /.test(l))) {
-          return <ul key={i}>{lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*[-*] /, ""), `${i}-${j}`)}</li>)}</ul>;
-        }
-        if (lines.every((l) => /^\s*\d+\. /.test(l))) {
-          return <ul key={i}>{lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*\d+\. /, ""), `${i}-${j}`)}</li>)}</ul>;
-        }
-        return <p key={i}>{lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}{inline(l.replace(/^#+\s*/, ""), `${i}-${j}`)}</Fragment>)}</p>;
-      })}
+      {runs.filter((r) => r.lines.length).map((r, i) =>
+        r.list ? (
+          <ul key={i}>{r.lines.map((l, j) => <li key={j}>{inline(l.replace(LIST_ITEM, ""), `${i}-${j}`)}</li>)}</ul>
+        ) : (
+          <p key={i}>{r.lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}{inline(l.replace(/^#+\s*/, ""), `${i}-${j}`)}</Fragment>)}</p>
+        ),
+      )}
     </>
   );
 }

@@ -77,12 +77,13 @@ export function CrashMap(props: Props) {
       ml.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
       if (cancelled || !el.current) return;
       const p = propsRef.current;
+      const zoom = typeof p.initial?.zoom === "function" ? p.initial.zoom(el.current.clientWidth) : p.initial?.zoom ?? 3.5;
       map = new ml.Map({
         container: el.current,
         style: STYLE,
         center: p.initial?.center ?? [-97.5, 38.6],
-        zoom: typeof p.initial?.zoom === "function" ? p.initial.zoom(el.current.clientWidth) : p.initial?.zoom ?? 3.5,
-        minZoom: 2.5,
+        zoom,
+        minZoom: Math.min(2.5, zoom),
         maxZoom: 18,
         interactive: p.interactive !== false,
         attributionControl: { compact: true },

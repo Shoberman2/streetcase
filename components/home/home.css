@@ -4,28 +4,11 @@
 .hero-search { max-width: 620px; margin: 36px auto 0; text-align: left; }
 .hero-search .search-me { display: block; margin: 6px auto 0; }
 
-/* A: the national heat map is the hero background */
+/* The national heat map is the hero background */
 .hero-map { min-height: calc(100svh - var(--nav-h)); display: flex; align-items: center; overflow: hidden; padding: 72px 0; }
 .hero-bg { position: absolute; inset: 0; z-index: 0; }
 .hero-scrim { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 46% 42% at 50% 52%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.72) 55%, rgba(255,255,255,0.08) 100%); pointer-events: none; }
 .hero-map .maplibregl-ctrl-attrib { z-index: 3; }
-
-/* B: the number leads, the map sits below as wide media */
-.hero-number { padding: clamp(72px, 9vw, 120px) 0 0; }
-.hero-number h1 .num { font-family: var(--sans); font-variant-numeric: tabular-nums; color: var(--accent); }
-.hero-media { max-width: 1180px; height: clamp(360px, 52vw, 620px); margin: 64px auto 0; border-radius: 36px; overflow: hidden; margin-left: var(--gutter); margin-right: var(--gutter); }
-@media (min-width: 1300px) { .hero-media { margin-left: auto; margin-right: auto; } }
-
-/* C: a question, then the whole flow as one connected visual */
-.hero-question { padding: clamp(72px, 9vw, 120px) 0 clamp(64px, 8vw, 110px); }
-.flow { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 1180px; margin: 72px auto 0; padding: 0 var(--gutter); }
-.flow-item { flex: 1; max-width: 340px; text-align: center; }
-.flow-item > p.ink { margin-top: 14px; font-weight: 600; }
-.flow-map { height: 220px; border-radius: 24px; overflow: hidden; }
-.flow-text ul, .flow-brief { height: 220px; margin: 0; background: var(--surface-dim); border-radius: 24px; padding: 22px; text-align: left; list-style: none; display: flex; flex-direction: column; justify-content: center; gap: 10px; color: var(--ink); font-size: 16px; }
-.flow-brief { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; background: #fff; box-shadow: var(--shadow); }
-.flow-line { width: 70px; flex: none; }
-@media (max-width: 860px) { .flow { flex-direction: column; } .flow-line { transform: rotate(90deg); width: 50px; } .flow-item { max-width: 420px; width: 100%; } }
 
 .statement { font-size: clamp(18px, 1.6vw, 21px); max-width: 640px; margin: 22px auto 0; }
 .statement.left { margin-left: 0; }
@@ -44,8 +27,8 @@
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; } .statement.left { margin-left: auto; } .split > div:first-child { text-align: center; } }
 
 .brief-preview-wrap { max-width: 760px; margin: 56px auto 0; padding: 0 var(--gutter); }
-.brief-preview { background: #fff; border-radius: 24px; box-shadow: 0 2px 6px rgba(20,20,15,0.05), 0 30px 80px rgba(20,20,15,0.12); padding: 44px 48px; color: var(--ink); font-size: 15px; line-height: 1.5; transform: rotate(0deg); }
-.bp-head { color: var(--ink-3); font-size: 14px; }
+.brief-preview { background: #fff; border-radius: 24px; box-shadow: 0 2px 6px rgba(20,20,15,0.05), 0 30px 80px rgba(20,20,15,0.12); padding: 44px 48px; color: var(--ink); font-size: 16px; line-height: 1.5; }
+.bp-head { color: var(--ink-3); font-size: 16px; }
 .bp-title { font-size: 30px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; margin-top: 18px !important; }
 .bp-where, .bp-to { color: var(--ink-2); margin-top: 6px !important; }
 .bp-h { font-weight: 600; margin-top: 18px !important; }

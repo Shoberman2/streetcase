@@ -86,7 +86,7 @@ export const COUNTERMEASURES: Countermeasure[] = [
       }
     ],
     "quote": "RRFBs can reduce crashes up to:\n47% for pedestrian crashes.",
-    "figure": "47% fewer pedestrian crashes"
+    "figure": "Up to 47% fewer pedestrian crashes"
   },
   {
     "id": "leading-pedestrian-interval",
@@ -210,7 +210,7 @@ export const COUNTERMEASURES: Countermeasure[] = [
       }
     ],
     "quote": "Lighting can reduce crashes up to:\n28% for nighttime injury crashes on rural and urban highways.\n\nLighting can reduce crashes up to:\n42% for nighttime injury pedestrian crashes at intersections.\n\nLighting can reduce crashes up to:\n33-38% for nighttime crashes at rural and urban intersections.",
-    "figure": "42% fewer nighttime injury pedestrian crashes at intersections"
+    "figure": "Up to 42% fewer nighttime injury pedestrian crashes at intersections"
   },
   {
     "id": "speed-safety-cameras",
@@ -241,7 +241,7 @@ export const COUNTERMEASURES: Countermeasure[] = [
       }
     ],
     "quote": "Fixed units can reduce crashes on urban principal arterials up to:\n54% for all crashes.\n\nFixed units can reduce crashes on urban principal arterials up to:\n48% for injury crashes.\n\nP2P units can reduce crashes on urban expressways, freeways, and principal arterials up to:\n37% for fatal and injury crashes.\n\nMobile units can reduce crashes on urban principal arterials up to:\n20% for fatal and injury crashes.",
-    "figure": "54% fewer crashes with fixed cameras on urban principal arterials"
+    "figure": "Up to 54% fewer crashes with fixed cameras on urban principal arterials"
   },
   {
     "id": "roundabouts",
@@ -333,7 +333,7 @@ export const COUNTERMEASURES: Countermeasure[] = [
       }
     ],
     "quote": "Wider edge lines can reduce crashes up to:\n37% for non-intersection, fatal and injury crashes on rural, two-lane roads.\n\nWider edge lines can reduce crashes up to:\n22% for fatal and injury crashes on rural freeways.",
-    "figure": "37% fewer non-intersection fatal and injury crashes on rural two-lane roads"
+    "figure": "Up to 37% fewer non-intersection fatal and injury crashes on rural two-lane roads"
   },
   {
     "id": "safetyedge",

@@ -217,7 +217,7 @@ function StateView({ nat, data, go, onSearch }: { nat: National; data: StateData
   const spots = data.spots.filter((p) => !p.highway).slice(0, 8);
   return (
     <div className="view">
-      <button className="text-btn back" onClick={() => go({ kind: "us" })}>Whole US</button>
+      <button className="text-btn back" onClick={() => go({ kind: "us" })}>Back to the whole US</button>
       <h1 className="panel-title">{s.name}</h1>
       <Facts
         items={[
@@ -286,7 +286,7 @@ function PlaceView({ r, go }: { r: Resolved; go: (s: Selection) => void }) {
   const spots = r.data.spots.filter((p) => p.place === place.name).slice(0, 8);
   return (
     <div className="view">
-      <button className="text-btn back" onClick={() => go({ kind: "state", state: r.data.state.abbr })}>{r.data.state.name}</button>
+      <button className="text-btn back" onClick={() => go({ kind: "state", state: r.data.state.abbr })}>Back to {r.data.state.name}</button>
       <h1 className="panel-title">{place.name}</h1>
       <Facts
         items={[
@@ -353,7 +353,7 @@ function SpotView({ r, go }: { r: Resolved; go: (s: Selection) => void }) {
   if (s.crashes === 0) {
     return (
       <div className="view">
-        <button className="text-btn back" onClick={() => go(back.sel)}>{back.label}</button>
+        <button className="text-btn back" onClick={() => go(back.sel)}>Back to {back.label}</button>
         <h1 className="panel-title">No Deaths Recorded Here</h1>
         <p>No fatal crashes from {s.firstYear} to {s.lastYear} within {r.sel.kind === "near" ? r.sel.r : 200} meters of this point. Serious injuries are not in this data, so a street can still be dangerous. Click closer to a dot, or zoom out to see nearby spots.</p>
       </div>
@@ -362,8 +362,8 @@ function SpotView({ r, go }: { r: Resolved; go: (s: Selection) => void }) {
 
   return (
     <div className="view spot-view">
-      <button className="text-btn back" onClick={() => go(back.sel)}>{back.label}</button>
-      <h1 className="panel-title">{r.title}</h1>
+      <button className="text-btn back" onClick={() => go(back.sel)}>Back to {back.label}</button>
+      <h1 className="panel-title">{r.title.replace(/\b([A-Z]{1,3})-(\d+)/g, "$1\u2011$2")}</h1>
       <p className="where">{r.where}{r.spot ? ` · #${r.spot.rank} in ${r.data.state.name}` : ""}</p>
       <Facts
         items={[

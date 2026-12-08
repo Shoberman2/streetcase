@@ -19,6 +19,9 @@ function joinList(items: string[]) {
   return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
+// Route codes like SR-611 should never break across lines (display only; copied text keeps plain hyphens).
+const noBreakRoutes = (t: string) => t.replace(/\b([A-Z]{1,3})-(\d+)/g, "$1\u2011$2");
+
 export function briefTitle(r: Resolved) {
   const n = r.summary.deaths;
   const who = n === 1 ? "Person" : "People";
@@ -167,7 +170,7 @@ export function BriefApp() {
           <span className="brief-brand"><LogoMark size={20} /> StreetCase · Street safety brief</span>
           <span>{today}</span>
         </header>
-        <h1>{title}</h1>
+        <h1>{noBreakRoutes(title)}</h1>
         <p className="brief-where">{r.where} · {s.firstYear} to {s.lastYear}</p>
         <p className="brief-tofrom"><span>To: {to || "Local officials"}</span>{from && <span>From: {from}</span>}</p>
 
