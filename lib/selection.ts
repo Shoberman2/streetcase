@@ -146,3 +146,16 @@ export function placeIdx(d: StateData, place: Place) {
   for (let i = 0; i < key.length; i++) if (key[i] === target) out.push(i);
   return out;
 }
+
+/** The point and radius used to look up every reported crash (all-crash layer) for a selection. */
+export function crashPointFor(r: Resolved): { lat: number; lon: number; radius: number } | null {
+  if (r.sel.kind === "near") return { lat: r.sel.lat, lon: r.sel.lon, radius: r.sel.r };
+  if (r.sel.kind === "spot" && r.spot) return { lat: r.spot.lat, lon: r.spot.lon, radius: 200 };
+  return null;
+}
+
+/** City name for "who can fix it" sentences, or "" for counties. */
+export function cityNameOf(r: Resolved) {
+  const p = r.where.split(", ")[0] ?? "";
+  return r.place?.kind === "city" ? r.place.name : p && !p.endsWith(" County") && p !== r.data.state.name ? p : "";
+}

@@ -48,3 +48,9 @@ After 10 advocate conversations and 60 days live, look at the numbers above.
 1. Talk to 10 advocates (local Vision Zero or safe-streets groups, one per city). Watch them make a brief for a street they care about. Note where they stop.
 2. Ask each one, two weeks later: did you send it, to whom, what happened.
 3. Only then build what they asked for most (likely candidates: injury crashes, a petition or sign-on list, near-miss reports).
+
+## Learned, 2026-12-07
+
+A user checked a residential street in Florida, saw "No Deaths Recorded Here" and pushed back: there had been crashes, and they wanted all crashes, not only deaths. Deaths-only data tells most residential streets they have no problem. This is the first real signal for the "injury crashes" candidate above, so it moved ahead of the advocate interviews as a small pilot: every police-reported Florida crash from 2014 to 2018 (FDOT's public data), shown on the map, in the panel, in the brief and in the assistant.
+
+Measure: in Florida, the share of spot and area views that show crashes but no deaths, and how many of those lead to a brief (`open_brief` from Florida spots). If Florida briefs per view beat other states, find open injury data for the next states (city open-data portals first).

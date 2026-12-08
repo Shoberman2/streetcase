@@ -3,7 +3,7 @@ import { PageShell } from "@/components/PageShell";
 
 export const metadata: Metadata = {
   title: "For Developers · StreetCase",
-  description: "Download StreetCase's open data: every US traffic death 2020 to 2024, deadly spots and street rankings, as JSON and CSV.",
+  description: "Download StreetCase's open data: every US traffic death 2020 to 2024, every reported Florida crash 2014 to 2018, deadly spots and street rankings, as JSON and CSV.",
 };
 
 const REPO = "https://github.com/Shoberman2/streetcase";
@@ -20,6 +20,8 @@ export default function Developers() {
           <tr><td><a href="/data/national.json">national.json</a></td><td>US totals by year, national pattern baselines, state summaries and the top 50 spots.</td></tr>
           <tr><td><code>/data/states/XX.json</code></td><td>Every fatal crash in one state (for example <a href="/data/states/OH.json">OH.json</a>), stored by column, plus its spots and places with street rankings.</td></tr>
           <tr><td><a href="/data/grid.json">grid.json</a></td><td>Deaths summed on a 0.1 degree grid, for heat maps.</td></tr>
+          <tr><td><a href="/data/crashes/FL/meta.json">crashes/FL/meta.json</a></td><td>Every reported Florida crash, 2014 to 2018: totals, Florida pattern baselines and the index of cell files.</td></tr>
+          <tr><td><code>/data/crashes/FL/c/Y_X.json</code></td><td>The crashes in one 0.05 degree cell, where Y and X are latitude and longitude divided by 0.05 and rounded down.</td></tr>
         </tbody>
       </table>
       <h2>State Files</h2>
@@ -32,12 +34,28 @@ export default function Developers() {
         65 or older killed, 65536 pedestrian killed with a marked crosswalk present. Road owner: 1 state, 2 county, 3 city, 4 town or township, 5 other local, 6 federal or
         tribal, 7 private, 0 unknown.
       </p>
+      <h2>Florida Crash Files</h2>
+      <p>
+        Each cell file has <code>y</code> and <code>x</code> (the cell&apos;s south-west corner), a <code>strings</code> table and equal-length arrays, one entry per crash,
+        sorted most serious first: <code>la</code> and <code>lo</code> (offset from the corner in 0.00001 degrees), <code>d</code> (days since January 1, 2014),{" "}
+        <code>h</code> (hour), <code>s</code> (most serious injury: 5 killed, 4 serious, 3 minor, 2 possible, 1 none, 0 not recorded), <code>i</code> (people hurt),{" "}
+        <code>si</code> (seriously hurt), <code>k</code> (killed), <code>f</code> (flags), <code>rd</code> (road owner: 1 state, 2 county, 3 city, 0 other) and string indexes{" "}
+        <code>on</code>, <code>at</code> and <code>co</code> (street, cross street, county). Flags are bits: 1 someone walking, 2 someone on a bike, 4 motorcycle, 8
+        intersection, 16 dark, 32 dark without street lights, 64 speeding, 128 aggressive driving, 256 impaired driver, 512 distracted driver, 1024 lane departure, 2048 wrong
+        way, 4096 urban, 8192 side impact, 16384 rear end, 32768 head-on.
+      </p>
       <h2>Rebuild It</h2>
       <p>The pipeline is one standard-library Python script. Download the FARS national CSV files for each year into a folder per year, then run:</p>
       <pre><code>python3 pipeline/build.py --raw ./rawdata --out public/data --years 2020-2024</code></pre>
+      <p>For Florida&apos;s full crash records, download them from FDOT and build the cell files:</p>
+      <pre><code>python3 pipeline/fetch_fdot.py --out ./rawdata/fdot --years 2014-2018{"\n"}python3 pipeline/build_crashes.py --raw ./rawdata/fdot --out public/data/crashes/FL --years 2014-2018</code></pre>
       <p>
         The code, including the site, is on <a href={REPO}>GitHub</a> under the MIT license. The data files are released into the public domain (CC0), like the federal data
         they come from. Please credit NHTSA FARS as the source.
+      </p>
+      <p>
+        The Florida crash files are derived from the Florida Department of Transportation&apos;s public crash data, which FDOT provides as is, with no warranty. They are not
+        part of the public domain dedication: credit FDOT and the Florida Department of Highway Safety and Motor Vehicles, and check FDOT&apos;s terms before reuse.
       </p>
     </PageShell>
   );

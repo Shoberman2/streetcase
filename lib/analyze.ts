@@ -189,6 +189,8 @@ const FIXES_FOR: Record<string, string[]> = {
   angle: ["roundabouts", "reduced-left-turn-conflict-intersections", "dedicated-left-and-right-turn-lanes", "systemic-application-at-stop-controlled-intersections", "yellow-change-intervals"],
   headOn: ["longitudinal-rumble-strips-and-stripes", "median-barriers", "safetyedge"],
   singleVehicle: ["longitudinal-rumble-strips-and-stripes", "wider-edge-lines", "safetyedge", "enhanced-delineation-for-horizontal-curves"],
+  // used by the all-crash layer (lib/crashes.ts)
+  rearEnd: ["dedicated-left-and-right-turn-lanes"],
 };
 
 export function summarize(d: StateData, idx: number[], nat: National, placeName = ""): Summary {
@@ -236,7 +238,8 @@ export function summarize(d: StateData, idx: number[], nat: National, placeName 
     owner = ownerInfo(top[0], top[1] / crashes, d.state.abbr, d.state.name, placeName);
   }
 
-  const fixes = pickFixes(patterns, { urban, ped, crashes, list });
+  const intersectionShare = list.filter((c) => c.flags & F.intersection).length / Math.max(1, crashes);
+  const fixes = pickFixes(patterns, { urban, intersectionShare });
 
   const years = [...new Set(list.map((c) => c.year))].sort();
   return {
@@ -254,11 +257,11 @@ const URBAN_ORDER: Record<string, string[]> = {
   angle: ["reduced-left-turn-conflict-intersections", "dedicated-left-and-right-turn-lanes", "roundabouts", "yellow-change-intervals", "backplates-with-retroreflective-borders"],
 };
 
-function pickFixes(patterns: Pattern[], ctx: { urban: boolean; ped: number; crashes: number; list: Crash[] }) {
+export function pickFixes(patterns: Pattern[], ctx: { urban: boolean; intersectionShare: number }) {
   // Walk the patterns from strongest to weakest and take the best fitting fix for each,
   // so the top three fixes answer the top three problems.
   const byId = new Map(COUNTERMEASURES.map((c) => [c.id, c]));
-  const intersectionShare = ctx.list.filter((c) => c.flags & F.intersection).length / Math.max(1, ctx.crashes);
+  const intersectionShare = ctx.intersectionShare;
   const chosen: { cm: Countermeasure; because: string }[] = [];
   for (const p of patterns) {
     for (const id of (ctx.urban ? URBAN_ORDER[p.id] : undefined) ?? FIXES_FOR[p.id] ?? []) {

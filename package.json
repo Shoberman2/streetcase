@@ -10,7 +10,8 @@
     "copyworker": "mkdir -p public/maplibre && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/maplibre/",
     "predev": "npm run copyworker",
     "prebuild": "npm run copyworker",
-    "data": "python3 -I pipeline/build.py --raw ../rawdata --out public/data --years 2020-2024"
+    "data": "python3 -I pipeline/build.py --raw ../rawdata --out public/data --years 2020-2024",
+    "data:crashes": "python3 -I pipeline/fetch_fdot.py --out ../rawdata/fdot --years 2014-2018 && python3 -I pipeline/build_crashes.py --raw ../rawdata/fdot --out public/data/crashes/FL --years 2014-2018"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.196",

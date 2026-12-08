@@ -15,7 +15,15 @@ Pick a state, a city or a corner. StreetCase shows who died there, the pattern b
 | Places | 14,614 cities and counties |
 | Without a location | 805 crashes (0.43%), counted in totals but not on the map |
 
-FARS covers deaths only. Injury crashes, near misses and population or traffic rates are not in this version. See [/methodology](app/methodology/page.tsx) for exactly how each number is made.
+FARS covers deaths only. For Florida, StreetCase also has every police-reported crash, including injury crashes and crashes where no one was hurt:
+
+| | |
+| --- | --- |
+| Source | Florida Department of Transportation, State Safety Office ([SSOGIS FeatureServer](https://gis.fdot.gov/arcgis/rest/services/sso/ssogis/FeatureServer)), crash reports collected by FLHSMV |
+| Years | 2014 to 2018, the newest years Florida publishes in full (newer records are limited to government agencies) |
+| Crashes | 2,073,194, stored in 4,513 cells of 0.05 degrees under `public/data/crashes/FL` |
+
+Near misses and population or traffic rates are not in this version. See [/methodology](app/methodology/page.tsx) for exactly how each number is made.
 
 ## How it works
 
@@ -30,6 +38,8 @@ Deadly spots are found by greedy fixed-radius clustering (200 m, at least 3 fata
 
 In the browser, `lib/analyze.ts` compares a selection with the national urban or rural baseline and only calls something a pattern when it is clearly above that baseline. Each pattern maps to an ordered list of FHWA countermeasures (`lib/countermeasures.ts`, every figure quoted from an FHWA fact sheet in `research/`).
 
+`pipeline/fetch_fdot.py` pages through FDOT's crash layers (one per year) and saves them as gzipped NDJSON; `pipeline/build_crashes.py` turns them into the Florida cell files. `lib/crashes.ts` loads the cells around a point and compares the crashes there with Florida's urban or rural baseline, using the same pattern rules and FHWA fixes as the death data.
+
 The assistant (`app/api/chat/route.ts`) answers questions with tools that run the same analysis on the same files, so every number it gives comes from the data.
 
 ## Run it
@@ -38,6 +48,7 @@ The assistant (`app/api/chat/route.ts`) answers questions with tools that run th
 npm install
 scripts/fetch-fars.sh 2020 2024   # downloads about 160 MB of FARS files into ../rawdata
 npm run data                       # rebuilds public/data (about a minute)
+npm run data:crashes               # optional: downloads about 100 MB of Florida crashes and rebuilds public/data/crashes/FL
 npm run dev
 ```
 
@@ -51,4 +62,4 @@ Next.js 16 (App Router, Cache Components), React 19, MapLibre GL 6 with OpenFree
 
 ## License
 
-Code: MIT. Data files in `public/data`: CC0, like the federal data they come from. Countermeasure figures are quoted from FHWA with links to the source.
+Code: MIT. Data files in `public/data`: CC0, like the federal data they come from, except `public/data/crashes/FL`, which is derived from FDOT's public crash data (provided as is, with no warranty; credit FDOT and FLHSMV). Countermeasure figures are quoted from FHWA with links to the source.

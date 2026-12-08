@@ -5,12 +5,14 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { crashDate, crashSentence, crashesNear, type Summary } from "@/lib/analyze";
 import { loadNational, loadState } from "@/lib/client-data";
-import { leadFigure } from "@/lib/countermeasures";
-import { fromParams, resolve, toParams, type Resolved, type Selection } from "@/lib/selection";
+import { leadFigure, type Countermeasure } from "@/lib/countermeasures";
+import { anyCrashDate, anyCrashSentence, CRASH_STATES, hasAllCrashes, killedClause, nameFromCrashes, type CrashSummary } from "@/lib/crashes";
+import { cityNameOf, crashPointFor, fromParams, resolve, toParams, type Resolved, type Selection } from "@/lib/selection";
 import type { National, StateData } from "@/lib/types";
 import { track } from "@/lib/track";
 import { CrashMap, type MapFocus } from "./CrashMap";
 import { Search, type SearchPick } from "./Search";
+import { useAllCrashes } from "./useAllCrashes";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -113,6 +115,12 @@ export function MapApp() {
           <span><i className="dot dot-red" /> Person walking or on a bike killed</span>
           <span><i className="dot dot-ink" /> Person in a vehicle killed</span>
           <span><i className="dot dot-ring" /> Deadly spot (3+ fatal crashes)</span>
+          {stateAbbr && hasAllCrashes(stateAbbr) && (
+            <>
+              <span><i className="dot dot-hurt" /> Any crash, someone hurt ({CRASH_STATES[stateAbbr].years})</span>
+              <span><i className="dot dot-nohurt" /> Any crash, no one hurt</span>
+            </>
+          )}
         </div>
       </div>
       <aside className="panel" aria-live="polite">
@@ -267,8 +275,8 @@ function SpotRows({ spots, go }: { spots: StateData["spots"]; go: (s: Selection)
   );
 }
 
-function Patterns({ s }: { s: Summary }) {
-  if (!s.patterns.length) return <p>No single pattern stands out here compared with similar places nationwide.</p>;
+function Patterns({ s, none = "No single pattern stands out here compared with similar places nationwide." }: { s: Pick<Summary, "patterns">; none?: string }) {
+  if (!s.patterns.length) return <p>{none}</p>;
   return (
     <ul className="patterns">
       {s.patterns.slice(0, 5).map((p) => (
@@ -343,19 +351,47 @@ function PlaceView({ r, go }: { r: Resolved; go: (s: Selection) => void }) {
 
 function SpotView({ r, go }: { r: Resolved; go: (s: Selection) => void }) {
   const s = r.summary;
-  const [copied, setCopied] = useState(false);
   const back = r.place
     ? { label: r.place.name, sel: { kind: "place", state: r.data.state.abbr, placeId: r.place.id } as Selection }
     : { label: r.data.state.name, sel: { kind: "state", state: r.data.state.abbr } as Selection };
   const qs = toParams(r.sel);
   const walkingBiking = s.ped + s.bike;
+  const pt = crashPointFor(r);
+  const ac = useAllCrashes(r.data.state.abbr, pt?.lat, pt?.lon, pt?.radius ?? 200, cityNameOf(r));
+  const all = ac.status === "ready" && ac.summary.crashes > 0 ? ac.summary : null;
+  const radius = pt?.radius ?? 200;
+  const actions = <SpotActions qs={qs} kind={r.sel.kind} />;
 
   if (s.crashes === 0) {
+    if (ac.status === "loading") return <PanelSkeleton steps={[`Loading every reported crash in ${r.data.state.name}`, "Finding patterns"]} />;
+    if (all) {
+      const place = all.county ? `${all.county} County, ${r.data.state.name}` : r.where;
+      const name = nameFromCrashes(all.list);
+      return (
+        <div className="view spot-view">
+          <button className="text-btn back" onClick={() => go(back.sel)}>Back to {back.label}</button>
+          <h1 className="panel-title">{name ? `Near ${name}` : "This Area"}</h1>
+          <p className="where">{place}</p>
+          <AllCrashFacts a={all} />
+          <p>
+            <span className="num ink">{fmt(all.crashes)}</span> {all.crashes === 1 ? "crash was" : "crashes were"} reported within {radius} meters from {all.years}{killedClause(all)}.
+            No one was killed here from {s.firstYear} to {s.lastYear} in the federal death records.
+          </p>
+          <AllCrashBody a={all} />
+          {actions}
+        </div>
+      );
+    }
     return (
       <div className="view">
         <button className="text-btn back" onClick={() => go(back.sel)}>Back to {back.label}</button>
         <h1 className="panel-title">No Deaths Recorded Here</h1>
-        <p>No fatal crashes from {s.firstYear} to {s.lastYear} within {r.sel.kind === "near" ? r.sel.r : 200} meters of this point. Serious injuries are not in this data, so a street can still be dangerous. Click closer to a dot, or zoom out to see nearby spots.</p>
+        {ac.status === "ready" ? (
+          <p>No fatal crashes from {s.firstYear} to {s.lastYear}, and no reported crashes of any kind from {ac.summary.years}, within {radius} meters of this point. Click closer to a street, or zoom out to see nearby spots.</p>
+        ) : (
+          <p>No fatal crashes from {s.firstYear} to {s.lastYear} within {radius} meters of this point. Serious injuries are not in this data, so a street can still be dangerous. Click closer to a dot, or zoom out to see nearby spots.</p>
+        )}
+        {ac.status === "error" && <p className="fine">Florida&apos;s full crash records did not load. Reload to try again.</p>}
       </div>
     );
   }
@@ -381,29 +417,7 @@ function SpotView({ r, go }: { r: Resolved; go: (s: Selection) => void }) {
         <h2 className="panel-h">Who Can Fix It</h2>
         <p>{s.owner ? s.owner.sentence : "The crash reports don't say clearly who runs this road. Start with your city or county public works department; they can tell you."}</p>
       </section>
-      {s.fixes.length > 0 && (
-        <section>
-          <h2 className="panel-h">Fixes That Have Worked</h2>
-          <ul className="fixes">
-            {s.fixes.map(({ cm }) => {
-              const f = leadFigure(cm);
-              return (
-                <li key={cm.id}>
-                  <p className="ink fix-name">{cm.name}</p>
-                  <p>{cm.plain}</p>
-                  {f && (
-                    <p className="fix-fig">
-                      <span className="fig">{cm.figure}</span> in studies cited by the Federal Highway Administration.{" "}
-                      <a href={cm.url} target="_blank" rel="noopener">Source</a>
-                    </p>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-          <p className="fine">Study results show what happened at other sites. They are not a promise for this one.</p>
-        </section>
-      )}
+      <Fixes fixes={s.fixes} />
       <details className="fold">
         <summary>Every fatal crash here ({s.crashes})</summary>
         <ul className="crashes">
@@ -419,21 +433,120 @@ function SpotView({ r, go }: { r: Resolved; go: (s: Selection) => void }) {
           })}
         </ul>
       </details>
-      <div className="actions">
-        <Link href={`/brief?${qs}`} className="btn btn-primary" onClick={() => track("open_brief", { kind: r.sel.kind })}>Make the brief</Link>
-        <button
-          className="btn btn-ghost"
-          onClick={async () => {
-            await navigator.clipboard.writeText(`${location.origin}/map?${qs}`);
-            setCopied(true);
-            track("share_link", { kind: r.sel.kind });
-            setTimeout(() => setCopied(false), 2000);
-          }}
-        >
-          {copied ? "Link copied" : "Copy link"}
-        </button>
-      </div>
+      {all && (
+        <section className="all-crashes">
+          <h2 className="panel-h">Every Reported Crash, {all.years}</h2>
+          <p>Florida&apos;s crash reports also count the crashes where people were hurt or no one was hurt, within {radius} meters.</p>
+          <AllCrashFacts a={all} />
+          <Patterns s={all} none="No single pattern stands out in these crashes compared with similar parts of Florida." />
+          <AllCrashList a={all} />
+        </section>
+      )}
+      {ac.status === "loading" && <p className="fine">Loading every reported crash in {r.data.state.name}.</p>}
+      {actions}
     </div>
+  );
+}
+
+function SpotActions({ qs, kind }: { qs: string; kind: Selection["kind"] }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="actions">
+      <Link href={`/brief?${qs}`} className="btn btn-primary" onClick={() => track("open_brief", { kind })}>Make the brief</Link>
+      <button
+        className="btn btn-ghost"
+        onClick={async () => {
+          await navigator.clipboard.writeText(`${location.origin}/map?${qs}`);
+          setCopied(true);
+          track("share_link", { kind });
+          setTimeout(() => setCopied(false), 2000);
+        }}
+      >
+        {copied ? "Link copied" : "Copy link"}
+      </button>
+    </div>
+  );
+}
+
+function Fixes({ fixes }: { fixes: { cm: Countermeasure }[] }) {
+  if (!fixes.length) return null;
+  return (
+    <section>
+      <h2 className="panel-h">Fixes That Have Worked</h2>
+      <ul className="fixes">
+        {fixes.map(({ cm }) => {
+          const f = leadFigure(cm);
+          return (
+            <li key={cm.id}>
+              <p className="ink fix-name">{cm.name}</p>
+              <p>{cm.plain}</p>
+              {f && (
+                <p className="fix-fig">
+                  <span className="fig">{cm.figure}</span> in studies cited by the Federal Highway Administration.{" "}
+                  <a href={cm.url} target="_blank" rel="noopener">Source</a>
+                </p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="fine">Study results show what happened at other sites. They are not a promise for this one.</p>
+    </section>
+  );
+}
+
+function AllCrashFacts({ a }: { a: CrashSummary }) {
+  return (
+    <Facts
+      items={[
+        { label: "Crashes", value: fmt(a.crashes) },
+        { label: "People hurt", value: fmt(a.injured) },
+        { label: "Seriously hurt", value: fmt(a.serious) },
+        { label: "Walking or biking", value: fmt(a.walkBikeCrashes) },
+      ]}
+    />
+  );
+}
+
+/** The full story for a place with no deaths but reported crashes. */
+function AllCrashBody({ a }: { a: CrashSummary }) {
+  return (
+    <>
+      <section>
+        <h2 className="panel-h">What Stands Out</h2>
+        <Patterns s={a} none="No single pattern stands out in these crashes compared with similar parts of Florida." />
+      </section>
+      <section>
+        <h2 className="panel-h">Who Can Fix It</h2>
+        <p>{a.owner ? a.owner.sentence : "These crashes happened on roads run by different agencies. Start with your city or county public works department; they can tell you who runs each street."}</p>
+      </section>
+      <Fixes fixes={a.fixes} />
+      <AllCrashList a={a} />
+    </>
+  );
+}
+
+const LIST_CAP = 100;
+
+function AllCrashList({ a }: { a: CrashSummary }) {
+  const shown = a.list.slice(0, LIST_CAP);
+  return (
+    <details className="fold">
+      <summary>Every reported crash here ({fmt(a.crashes)})</summary>
+      {a.crashes > LIST_CAP && <p className="fine">Showing the {LIST_CAP} most serious, newest first.</p>}
+      <ul className="crashes">
+        {shown.map((c, n) => {
+          const t = anyCrashSentence(c);
+          return (
+            <li key={n}>
+              <span className="ink">{anyCrashDate(c)}</span>
+              <span>{t.severity}{t.detail ? ` · ${t.detail}` : ""}{t.extras.length ? ` · ${t.extras.join(" · ")}` : ""}</span>
+              {t.where && <span className="muted">{t.where}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }
 

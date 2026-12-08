@@ -70,6 +70,9 @@
 .dot-red { background: var(--accent); }
 .dot-ink { background: #3d3b36; }
 .dot-ring { border: 2px solid var(--accent); width: 12px; height: 12px; }
+.dot-hurt { background: #ee7d73; width: 7px; height: 7px; margin: 0 1.5px; }
+.dot-nohurt { background: #b9b6ad; width: 7px; height: 7px; margin: 0 1.5px; }
+.all-crashes { display: grid; gap: 16px; }
 
 .maplibregl-ctrl-attrib { font-size: 12px; }
 

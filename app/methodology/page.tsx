@@ -5,7 +5,7 @@ import { getNational } from "@/lib/server-data";
 
 export const metadata: Metadata = {
   title: "How We Count · StreetCase",
-  description: "Where StreetCase's numbers come from, how deadly spots and patterns are found, and the limits of the data.",
+  description: "Where StreetCase's numbers come from, how deadly spots and patterns are found, Florida's full crash records, and the limits of the data.",
 };
 
 async function facts() {
@@ -18,7 +18,7 @@ export default async function Methodology() {
   const f = await facts();
   const fmt = (x: number) => x.toLocaleString("en-US");
   return (
-    <PageShell title="How We Count" intro="Every number on StreetCase comes from one public source, processed the same way for every place.">
+    <PageShell title="How We Count" intro="Every number on StreetCase comes from public government crash records, processed the same way for every place.">
       <h2>The Source</h2>
       <p>
         The <a href="https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars">Fatality Analysis Reporting System</a> (FARS), run by the National Highway
@@ -36,6 +36,24 @@ export default async function Methodology() {
       <p>
         NHTSA revises recent years as late reports arrive, so its published totals can differ slightly from these. We use the files NHTSA published as of{" "}
         {new Date(f.built + "T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" })}.
+      </p>
+      <h2>Every Reported Crash In Florida</h2>
+      <p>
+        Deaths are only part of the story, so for Florida StreetCase also shows every crash police reported, including crashes where people were hurt and crashes where no
+        one was. The records come from the{" "}
+        <a href="https://gis.fdot.gov/arcgis/rest/services/sso/ssogis/FeatureServer">Florida Department of Transportation&apos;s State Safety Office</a>, which publishes the
+        crash reports collected by the Florida Department of Highway Safety and Motor Vehicles. StreetCase uses 2014 through 2018, the newest years Florida publishes in
+        full: 2,073,194 crashes. Newer Florida crash records are limited to government agencies and their contractors.
+      </p>
+      <p>
+        Each crash is ranked by the most serious injury the officer recorded: killed, serious (incapacitating) injury, minor injury, possible injury, or no one hurt. Deaths that
+        were not caused by the crash, such as a medical emergency, are counted as crashes with no one hurt. Patterns in these crashes are compared with all Florida crashes in
+        similar (urban or rural) areas. Florida left the urban or rural field blank on about six in ten crashes, mostly on local streets; those take the most common value of
+        the coded crashes within the same few kilometers.
+      </p>
+      <p>
+        These crash dots appear on the map once you zoom in to street level, in light red when someone was hurt and grey when no one was. The two sources cover different years,
+        so a spot can show crashes from 2014 to 2018 and no deaths from {f.years[0]} to {f.years[f.years.length - 1]}, or the other way round.
       </p>
       <h2>Deadly Spots</h2>
       <p>
@@ -67,7 +85,8 @@ export default async function Methodology() {
       </p>
       <h2>Limits</h2>
       <ul>
-        <li>Deaths only. Serious injuries, which are far more common, are not in FARS.</li>
+        <li>Outside Florida, deaths only. Serious injuries, which are far more common, are not in FARS.</li>
+        <li>Florida&apos;s full crash records stop at 2018, and only crashes that police reported are in them. Minor crashes often go unreported.</li>
         <li>805 crashes (0.43%) have no usable location. They are left off the map but kept in each state&apos;s totals.</li>
         <li>City names come from police reports and are not always consistent. New York City is built from its five borough counties.</li>
         <li>No population or traffic volumes, so StreetCase compares counts, not rates.</li>

@@ -19,11 +19,14 @@ The real heat map of every US traffic death from 2020 to 2024, drawn from the sa
 - Basemap: OpenFreeMap Positron, quiet and light, so the crashes carry the color.
 - National view: a heat map from a 0.1° grid. It fades out as you zoom in and individual crashes take over.
 - Crashes: red dots when someone walking or biking died, near-black dots otherwise. The legend says this in words.
+- Every reported crash (Florida, 2014 to 2018): small dots from zoom 13, light red (#ee7d73) when someone was hurt and warm grey (#b9b6ad) when no one was, drawn under the fatal dots so deaths stay on top. The legend adds two lines only in Florida.
 - Deadly spots: a ring with the number of deaths inside it, named in plain words in the panel ("Broad St & Lehigh Ave"), never a risk score.
 
 ## The panel
 
 Facts first, in a strip of four that never moves: deaths, walking, on bikes and years for a state or place; deaths, walking or biking, fatal crashes and who runs the road for a spot or street. Then the pattern in sentences that name the comparison ("In similar areas nationwide it's 31%"), then who can fix it, then fixes with a track record, each with its FHWA figure and a source link, then every crash in a fold. One primary action, "Make the brief", plus "Copy link".
+
+In Florida, a spot with no deaths but reported crashes gets the same layout with crash facts (crashes, people hurt, seriously hurt, walking or biking) and patterns compared with "similar parts of Florida". A spot with deaths adds an "Every Reported Crash" section under the fatal crashes.
 
 ## The brief
 

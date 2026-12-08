@@ -1,8 +1,9 @@
 import { convertToModelMessages, createUIMessageStreamResponse, isStepCount, streamText, tool, toUIMessageStream, type UIMessage } from "ai";
 import { z } from "zod";
 import { crashDate, crashSentence, summarize, type Summary } from "@/lib/analyze";
-import { fromParams, resolve, toParams, type Resolved } from "@/lib/selection";
-import { getNational, getPlaces, getState } from "@/lib/server-data";
+import { anyCrashDate, anyCrashSentence, crashesAround, hasAllCrashes, summarizeCrashes } from "@/lib/crashes";
+import { cityNameOf, crashPointFor, fromParams, resolve, toParams, type Resolved } from "@/lib/selection";
+import { getCrashCell, getCrashMeta, getNational, getPlaces, getState } from "@/lib/server-data";
 import type { National, StateData } from "@/lib/types";
 
 export const maxDuration = 60;
@@ -52,6 +53,44 @@ function crashesOf(s: Summary) {
   });
 }
 
+/** Every police-reported crash near a spot or point, for states that publish them (Florida). */
+async function everyReportedCrash(r: Resolved) {
+  const abbr = r.data.state.abbr;
+  const pt = crashPointFor(r);
+  if (!pt || !hasAllCrashes(abbr)) return {};
+  try {
+    const meta = await getCrashMeta(abbr);
+    const list = await crashesAround(meta, (k) => getCrashCell(abbr, k), pt.lat, pt.lon, pt.radius);
+    const a = summarizeCrashes(list, meta, cityNameOf(r));
+    return {
+      everyReportedCrash: {
+        source: "Florida Department of Transportation crash data, from police crash reports. Includes crashes where people were hurt and where no one was hurt.",
+        years: a.years,
+        radiusMeters: pt.radius,
+        crashes: a.crashes,
+        crashesWithSomeoneHurt: a.injuryCrashes,
+        peopleHurt: a.injured,
+        peopleSeriouslyHurt: a.serious,
+        peopleKilled: a.killed,
+        crashesInvolvingSomeoneWalking: a.pedCrashes,
+        crashesInvolvingSomeoneOnABike: a.bikeCrashes,
+        crashesByYear: a.byYear,
+        county: a.county,
+        busiestStreets: a.streets.map((x) => ({ street: x.name, crashes: x.crashes, peopleHurt: x.injured })),
+        patterns: a.patterns.slice(0, 5).map((p) => p.sentence),
+        whoRunsTheRoad: a.owner?.sentence ?? "Different agencies run these roads.",
+        fixes: a.fixes.map((f) => ({ name: f.cm.name, whatItIs: f.cm.plain, fhwaFigure: f.cm.figure, source: f.cm.url })),
+        mostSeriousCrashes: a.list.slice(0, 12).map((c) => {
+          const t = anyCrashSentence(c);
+          return `${anyCrashDate(c)}: ${t.severity.toLowerCase()}${t.detail ? `, ${t.detail}` : ""}${t.extras.length ? ` (${t.extras.join(", ")})` : ""}${t.where ? ` on ${t.where}` : ""}`;
+        }),
+      },
+    };
+  } catch {
+    return { everyReportedCrash: { error: "Florida's full crash records did not load." } };
+  }
+}
+
 async function contextLine(search: string, nat: National) {
   try {
     const sel = fromParams(new URLSearchParams(search));
@@ -60,8 +99,8 @@ async function contextLine(search: string, nat: National) {
     if (sel.kind === "state") return `The person is looking at ${d.state.name} (state code ${d.state.abbr}).`;
     const r = resolve(sel, d, nat);
     if (!r) return "";
-    const id = sel.kind === "spot" ? ` spotId=${sel.spotId}` : sel.kind === "place" ? ` placeId=${sel.placeId}` : sel.kind === "street" ? ` placeId=${sel.placeId} street="${sel.street}"` : ` lat=${sel.lat} lon=${sel.lon}`;
-    return `The person is looking at "${r.title}" in ${r.where} (${sel.kind}${id}). Use the tools to get its numbers.`;
+    const id = sel.kind === "spot" ? ` spotId=${sel.spotId}` : sel.kind === "place" ? ` placeId=${sel.placeId}` : sel.kind === "street" ? ` placeId=${sel.placeId} street="${sel.street}"` : ` lat=${sel.lat} lon=${sel.lon} radiusMeters=${sel.r} state=${sel.state}`;
+    return `The person is looking at "${r.title}" in ${r.where} (${sel.kind}${id}). Use the tools to get its numbers${sel.kind === "near" ? ", with the same radius so they match the screen" : ""}.`;
   } catch {
     return "";
   }
@@ -89,6 +128,7 @@ export async function POST(req: Request) {
 Rules:
 - Get every number from a tool. Never state a figure, street, ranking or trend that is not in a tool result. If the tools don't have it, say so plainly.
 - FARS covers deaths only. It has no injuries, no near misses and no names of people killed. Never speculate about fault or about who the victims were.
+- Florida also has every police-reported crash, including injuries and crashes where no one was hurt, from 2014 to 2018 (the newest years the state publishes). In Florida, spotReport and areaReport return it as everyReportedCrash. Use it for questions about crashes or injuries, and always name its years, which differ from the death data. If no one was killed but everyReportedCrash has crashes, lead with those crashes. Other states have deaths only so far.
 - Fixes: only recommend the FHWA fixes returned by tools. Quote each fhwaFigure exactly, keeping "Up to" and the crash type, and say the figures come from studies at other sites, not a promise for this one. A crash reduction is not a reduction in deaths.
 - Write plainly, like a knowledgeable neighbor. Short sentences. No jargon, no exclamation marks. Never use em dashes or en dashes: write "2020 to 2024", and use commas or periods instead of dashes. Keep answers under 140 words unless asked for more.
 - Give shares as percentages next to the national figure, in the form "N% of those killed were walking, against M% in similar areas", with both numbers from the tool.
@@ -139,7 +179,7 @@ ${where}`,
           const d = await getState(spotId.split("-")[0].toUpperCase());
           const r = resolve({ kind: "spot", state: d.state.abbr, spotId }, d, nat);
           if (!r) return { error: "No spot with that id." };
-          return { ...report(r, nat), rankInState: r.spot?.rank, rankInUS: r.spot?.usRank, crashes: crashesOf(r.summary) };
+          return { ...report(r, nat), rankInState: r.spot?.rank, rankInUS: r.spot?.usRank, crashes: crashesOf(r.summary), ...(await everyReportedCrash(r)) };
         },
       }),
       streetReport: tool({
@@ -153,13 +193,13 @@ ${where}`,
         },
       }),
       areaReport: tool({
-        description: "Deaths within a radius of a point (latitude, longitude), for 'near me' or a specific location the person is looking at.",
+        description: "Deaths within a radius of a point (latitude, longitude), for 'near me' or a specific location the person is looking at. In Florida it also returns every reported crash, including injuries.",
         inputSchema: z.object({ lat: z.number().min(17).max(72), lon: z.number().min(-180).max(-60), radiusMeters: z.number().min(50).max(800).default(250), state: z.string().length(2) }),
         execute: async ({ lat, lon, radiusMeters, state }) => {
           const d = await getState(state.toUpperCase());
           const r = resolve({ kind: "near", state: d.state.abbr, lat, lon, r: radiusMeters }, d, nat);
           if (!r) return { error: "Nothing found." };
-          return { ...report(r, nat), crashes: crashesOf(r.summary) };
+          return { ...report(r, nat), crashes: crashesOf(r.summary), ...(await everyReportedCrash(r)) };
         },
       }),
       stateReport: tool({

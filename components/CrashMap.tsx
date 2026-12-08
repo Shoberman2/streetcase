@@ -2,7 +2,8 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef } from "react";
 import type { GeoJSONSource, Map as MLMap, MapMouseEvent } from "maplibre-gl";
-import { loadGrid, loadSpotIndex, loadState } from "@/lib/client-data";
+import { loadCrashCell, loadCrashMeta, loadGrid, loadSpotIndex, loadState } from "@/lib/client-data";
+import { CRASH_STATES, cellsInBox, decodeCell } from "@/lib/crashes";
 import type { StateData, StateSummary } from "@/lib/types";
 
 export type MapFocus = {
@@ -26,11 +27,17 @@ type Props = {
   showSpots?: boolean;
   className?: string;
   onReady?: (map: MLMap) => void;
+  /** Called after the every-crash dots (Florida) are drawn for the current view. */
+  onAllCrashes?: (count: number) => void;
 };
 
 const STYLE = "https://tiles.openfreemap.org/styles/positron";
 const ACCENT = "#d7261e";
 const EMPTY = { type: "FeatureCollection" as const, features: [] };
+/** Every reported crash (all-crash layer) shows from this zoom, where single streets are readable. */
+const ALL_MIN_ZOOM = 13;
+const ALL_MAX_CELLS = 16;
+type PointFeature = { type: "Feature"; properties: Record<string, number | string>; geometry: { type: "Point"; coordinates: [number, number] } };
 
 function circlePolygon(lat: number, lon: number, r: number) {
   const pts: [number, number][] = [];
@@ -65,6 +72,7 @@ export function CrashMap(props: Props) {
   const mapRef = useRef<MLMap | null>(null);
   const ready = useRef(false);
   const loaded = useRef(new Map<string, ReturnType<typeof crashFeatures>>());
+  const allCells = useRef(new Map<string, PointFeature[]>());
   const propsRef = useRef(props);
   propsRef.current = props;
 
@@ -122,6 +130,21 @@ export function CrashMap(props: Props) {
         map.addSource("ring", { type: "geojson", data: EMPTY });
         map.addLayer({ id: "ring-fill", type: "fill", source: "ring", paint: { "fill-color": ACCENT, "fill-opacity": 0.06 } }, firstSymbol);
         map.addLayer({ id: "ring-line", type: "line", source: "ring", paint: { "line-color": ACCENT, "line-width": 1.5, "line-dasharray": [2, 2] } });
+
+        map.addSource("all", { type: "geojson", data: EMPTY });
+        map.addLayer({
+          id: "all-crashes",
+          type: "circle",
+          source: "all",
+          minzoom: ALL_MIN_ZOOM,
+          paint: {
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], ALL_MIN_ZOOM, 2, 16, 4.2, 18, 6],
+            "circle-color": ["case", ["==", ["get", "h"], 1], "#ee7d73", "#b9b6ad"],
+            "circle-opacity": ["interpolate", ["linear"], ["zoom"], ALL_MIN_ZOOM, 0, ALL_MIN_ZOOM + 0.5, 0.8],
+            "circle-stroke-color": "#ffffff",
+            "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 14, 0, 16, 0.8],
+          },
+        });
 
         map.addSource("crashes", { type: "geojson", data: EMPTY });
         map.addLayer({
@@ -198,12 +221,16 @@ export function CrashMap(props: Props) {
         syncOverlays();
         applyFocus();
         loadVisibleStates();
+        loadVisibleAllCrashes();
         propsRef.current.onReady?.(map);
       });
 
-      map.on("moveend", () => loadVisibleStates());
+      map.on("moveend", () => {
+        loadVisibleStates();
+        loadVisibleAllCrashes();
+      });
 
-      const clickable = ["spots", "crashes"];
+      const clickable = ["spots", "crashes", "all-crashes"];
       for (const id of clickable) {
         map.on("mouseenter", id, () => map && (map.getCanvas().style.cursor = "pointer"));
         map.on("mouseleave", id, () => map && (map.getCanvas().style.cursor = ""));
@@ -211,11 +238,11 @@ export function CrashMap(props: Props) {
       map.on("click", (e: MapMouseEvent) => {
         if (!map) return;
         const pp = propsRef.current;
-        const layers = ["spots", "crashes"].filter((l) => map!.getLayer(l));
+        const layers = ["spots", "crashes", "all-crashes"].filter((l) => map!.getLayer(l));
         const hits = map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers });
         const spot = hits.find((h) => h.layer.id === "spots");
         if (spot && pp.onPickSpot) return pp.onPickSpot(String(spot.properties.id));
-        const crash = hits.find((h) => h.layer.id === "crashes");
+        const crash = hits.find((h) => h.layer.id === "crashes") ?? hits.find((h) => h.layer.id === "all-crashes");
         if (crash && pp.onPickPoint) {
           const [lon, lat] = (crash.geometry as GeoJSON.Point).coordinates;
           return pp.onPickPoint(lat, lon, String(crash.properties.s));
@@ -255,6 +282,57 @@ export function CrashMap(props: Props) {
       while (loaded.current.size > 10) loaded.current.delete(loaded.current.keys().next().value!);
       const all = [...loaded.current.values()].flatMap((fc) => fc.features);
       (m.getSource("crashes") as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features: all });
+    }
+
+    /** Every reported crash for states that publish them (Florida), only when zoomed in to street level. */
+    async function loadVisibleAllCrashes() {
+      const m = mapRef.current;
+      if (!m || !ready.current || m.getZoom() < ALL_MIN_ZOOM - 0.3) return;
+      const b = m.getBounds();
+      const box: [number, number, number, number] = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+      const states = propsRef.current.states.filter(
+        (s) => s.abbr in CRASH_STATES && !(s.bbox[2] < box[0] || s.bbox[0] > box[2] || s.bbox[3] < box[1] || s.bbox[1] > box[3]),
+      );
+      if (!states.length) {
+        (m.getSource("all") as GeoJSONSource | undefined)?.setData(EMPTY);
+        return;
+      }
+      try {
+        const want: string[] = [];
+        for (const s of states) {
+          const meta = await loadCrashMeta(s.abbr);
+          const keys = cellsInBox(meta, box).slice(0, ALL_MAX_CELLS);
+          await Promise.all(
+            keys.map(async (k) => {
+              const id = `${s.abbr}:${k}`;
+              want.push(id);
+              const cached = allCells.current.get(id);
+              if (cached) {
+                // most recently used goes last, so eviction drops cells out of view first
+                allCells.current.delete(id);
+                allCells.current.set(id, cached);
+                return;
+              }
+              const cell = await loadCrashCell(s.abbr, k);
+              allCells.current.set(
+                id,
+                decodeCell(cell, meta.epoch).map((c) => ({
+                  type: "Feature",
+                  properties: { s: s.abbr, h: c.sev >= 2 && c.sev <= 5 ? 1 : 0 },
+                  geometry: { type: "Point", coordinates: [c.lon, c.lat] },
+                })),
+              );
+            }),
+          );
+        }
+        // keep memory bounded: drop the oldest cells beyond 40
+        while (allCells.current.size > 40) allCells.current.delete(allCells.current.keys().next().value!);
+        const features = want.flatMap((id) => allCells.current.get(id) ?? []);
+        (m.getSource("all") as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features });
+        propsRef.current.onAllCrashes?.(features.length);
+      } catch {
+        // the fatal layer still works without it
+      }
     }
 
     return () => {
