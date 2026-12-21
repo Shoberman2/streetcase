@@ -68,15 +68,15 @@ export async function Home() {
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-inner">
           <h1>Find The Deadliest Streets Near You</h1>
-          <p className="hero-sub">Every traffic death in America from {years}, mapped down to the corner.</p>
+          <p className="hero-sub">Explore fatal crashes on US roads from {years}, down to the intersection.</p>
           <div className="hero-search"><HomeSearch states={nat.states} /></div>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap center">
-          <Reveal><h2>Every Death, Down To The Corner</h2></Reveal>
-          <Reveal delay={80}><p className="statement">Federal crash records place each death within a few meters. Zoom from the whole country to a single intersection.</p></Reveal>
+          <Reveal><h2>From the Country to One Intersection</h2></Reveal>
+          <Reveal delay={80}><p className="statement">Zoom in to see where fatal crashes happened. Crashes without a known location still count in the national totals.</p></Reveal>
         </div>
         <div className="wrap">
           <Reveal delay={120}><ZoomStory states={nat.states} to={{ lon: ex.spot!.lon, lat: ex.spot!.lat }} /></Reveal>
@@ -107,7 +107,7 @@ export async function Home() {
       <section className="section">
         <div className="wrap center">
           <Reveal><h2>Bring It To City Hall</h2></Reveal>
-          <Reveal delay={80}><p className="statement">One page with every crash, who runs the road and fixes with federal evidence behind them. Print it, email it or read it into the record.</p></Reveal>
+          <Reveal delay={80}><p className="statement">The brief shows crash patterns, who runs the road and which fixes have federal evidence behind them. Print it, email it or read it into the record.</p></Reveal>
         </div>
         <Reveal delay={150} className="brief-preview-wrap">
           <div className="brief-preview" aria-label="Example brief">

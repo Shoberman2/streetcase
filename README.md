@@ -1,8 +1,8 @@
 # StreetCase
 
-Every traffic death in the United States from 2020 to 2024, on one map, with the case for fixing each deadly street written for you.
+Explore fatal crashes in the United States from 2020 to 2024 and make the case for a safer street. National totals include 805 crashes without a mappable location.
 
-Pick a state, a city or a corner. StreetCase shows who died there, the pattern behind the crashes compared with similar places nationwide, which government owns the road, and the FHWA Proven Safety Countermeasures that fit that pattern. One click turns it into a one-page brief you can print, save as a PDF or paste into an email to the people who can change the street.
+Pick a state, a city or a corner. StreetCase shows how many people died there, the pattern behind the crashes compared with similar places nationwide, which government owns the road, and the FHWA Proven Safety Countermeasures that fit that pattern. One click turns it into a brief you can print, save as a PDF or paste into an email to the people who can change the street.
 
 ## What's in the data
 

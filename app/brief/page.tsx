@@ -4,7 +4,7 @@ import { BriefApp } from "@/components/BriefApp";
 
 export const metadata: Metadata = {
   title: "Brief · StreetCase",
-  description: "A one-page brief on a deadly street, with every fatal crash, the pattern, who runs the road and fixes that have worked.",
+  description: "Print a street safety brief with crash records, the agency responsible for the road and evidence for possible fixes.",
 };
 
 export default function BriefPage() {
