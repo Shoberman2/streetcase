@@ -13,7 +13,7 @@ export default function HowItWorks() {
       <h2>Find The Spot</h2>
       <p>
         Search your city or county, or press Use my location. Red dots are people killed while walking or on a bike; black dots are people killed in a vehicle. Red rings mark
-        deadly spots, where three or more fatal crashes happened within about two city blocks. Click any dot or any point on a street to see every death nearby.
+        deadly spots, where three or more fatal crashes happened within about two city blocks. Click any dot or any point on a street to see nearby deaths with a recorded location.
       </p>
       <h2>See The Pattern</h2>
       <p>
@@ -31,7 +31,7 @@ export default function HowItWorks() {
         result and a link to the federal source, so no one can wave it away as a wish list.
       </p>
       <h2>Send The Brief</h2>
-      <p>Press Make the brief on any spot or street. You get one page with the facts, the pattern, who decides, your ask and every fatal crash. Then:</p>
+      <p>Press Make the brief on any spot or street. You get a printable brief with the facts, the pattern, who decides, your ask and the crash records. Then:</p>
       <ul>
         <li>Email it to your council member, county commissioner or state legislator, with the map link.</li>
         <li>Print copies and read your ask during public comment at a council or transportation committee meeting. It becomes part of the public record.</li>

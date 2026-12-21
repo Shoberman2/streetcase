@@ -14,8 +14,8 @@ export default function About() {
         blocks. The records that show this are public, but they sit in federal spreadsheets that few people ever open.
       </p>
       <p>
-        StreetCase turns those records into something a neighbor can use: a map of every death, a plain-language read on why a spot keeps killing people, and a one-page brief
-        that goes to the agency that can fix it. Officials respond to evidence and to persistence. This gives residents the first and makes the second easier.
+        StreetCase turns those records into something a neighbor can use: a map of fatal crashes with known locations, a summary of patterns in the crashes, and a printable brief
+        that you can send to the agency that can fix it. Officials respond to evidence and to persistence. This gives residents the first and makes the second easier.
       </p>
       <p>
         StreetCase is not affiliated with any government agency, advocacy group or company. It has no ads and does not sell data. The code and the data are open for anyone to

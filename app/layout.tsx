@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://streetcase.vercel.app"),
   title: "StreetCase · Find The Deadliest Streets Near You",
   description:
-    "A free, open map of every US traffic death from 2020 to 2024. Find the deadliest spots in your city, see the pattern, and send your officials a one-page brief with proven fixes.",
+    "A free, open map of fatal crashes in the US from 2020 to 2024. Find the deadliest spots in your city, see the pattern, and send your officials a printable brief with proven fixes.",
   icons: { icon: "/favicon.svg" },
   openGraph: { siteName: "StreetCase", type: "website" },
 };

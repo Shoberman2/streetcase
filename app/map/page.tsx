@@ -4,7 +4,7 @@ import { MapApp } from "@/components/MapApp";
 
 export const metadata: Metadata = {
   title: "Map · StreetCase",
-  description: "Every US traffic death from 2020 to 2024 on one map, with the deadliest spots and streets in every city and county.",
+  description: "Explore fatal US crashes with known locations from 2020 to 2024. Find dangerous streets and intersections by city or county.",
 };
 
 export default function MapPage() {

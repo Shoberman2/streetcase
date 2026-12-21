@@ -253,7 +253,22 @@ export function BriefApp() {
               onAllCrashes={() => setAllDrawn(true)}
               onReady={(m: MLMap) => {
                 m.resize();
-                if (r.sel.kind === "street" && r.bbox) m.fitBounds([[r.bbox[0], r.bbox[1]], [r.bbox[2], r.bbox[3]]], { padding: 40, duration: 0, maxZoom: 16 });
+                // Frame the whole group, including points near the edge of a spot.
+                if (r.sel.kind === "spot") {
+                  const [x, y] = center;
+                  let west = x, east = x, south = y, north = y;
+                  const { lon, lat } = r.data.cols;
+                  for (const i of r.idx) {
+                    const lng = lon[i], latitude = lat[i];
+                    if (lng == null || latitude == null || !Number.isFinite(lng) || !Number.isFinite(latitude)) continue;
+                    west = Math.min(west, lng);
+                    east = Math.max(east, lng);
+                    south = Math.min(south, latitude);
+                    north = Math.max(north, latitude);
+                  }
+                  if (west === east && south === north) m.jumpTo({ center, zoom: 16 });
+                  else m.fitBounds([[west, south], [east, north]], { padding: 36, duration: 0, maxZoom: 16 });
+                } else if (r.sel.kind === "street" && r.bbox) m.fitBounds([[r.bbox[0], r.bbox[1]], [r.bbox[2], r.bbox[3]]], { padding: 40, duration: 0, maxZoom: 16 });
                 else m.jumpTo({ center, zoom: r.sel.kind === "near" ? 16 - Math.log2(r.sel.r / 150) : 16 });
                 const capture = () => {
                   try {
