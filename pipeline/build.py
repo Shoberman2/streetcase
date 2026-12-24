@@ -462,7 +462,8 @@ def main():
                "pedDeaths": sum(c["ped"] for c in cs), "bikeDeaths": sum(c["bike"] for c in cs),
                "motoDeaths": sum(c["moto"] for c in cs),
                "pedCrashes": sum(1 for c in cs if c["ped"] > 0),
-               "bikeCrashes": sum(1 for c in cs if c["bike"] > 0)}
+               "bikeCrashes": sum(1 for c in cs if c["bike"] > 0),
+               "motoCrashes": sum(1 for c in cs if c["moto"] > 0)}
         for b, name in enumerate(flag_names):
             out[name] = sum(1 for c in cs if c["flags"] & (1 << b))
         own = collections.Counter(c["own"] for c in cs)

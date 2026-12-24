@@ -124,8 +124,7 @@ const FACTORS: FactorDef[] = [
   {
     id: "motorcyclist", of: "deaths", count: (c) => c.moto, usCount: (b) => b.motoDeaths, usOf: (b) => b.deaths,
     sentence: (n, of, us) => `${n} of the ${of} people killed were on a motorcycle (${us} in similar areas).`,
-    // The baseline has motorcyclist deaths but not crashes. Deaths are the higher count, so this is the stricter test.
-    testOn: { hit: (c) => c.moto > 0, usCount: (b) => b.motoDeaths },
+    testOn: { hit: (c) => c.moto > 0, usCount: (b) => b.motoCrashes },
   },
   {
     id: "pedMidblock", of: "pedCrashes", count: (c) => has(c, F.pedMidblock), usCount: (b) => b.pedMidblock, usOf: (b) => b.pedCrashes,

@@ -25,7 +25,12 @@ function binomial({ of, p }: Group) {
   const out = new Float64Array(of + 1);
   if (p <= 0) out[0] = 1;
   else if (p >= 1) out[of] = 1;
-  else for (let k = 0; k <= of; k++) out[k] = Math.exp(logChoose(of, k) + k * Math.log(p) + (of - k) * Math.log1p(-p));
+  else {
+    let sum = 0;
+    for (let k = 0; k <= of; k++) sum += out[k] = Math.exp(logChoose(of, k) + k * Math.log(p) + (of - k) * Math.log1p(-p));
+    // With millions of crashes, rounding in the logs adds up. The probabilities always total 1.
+    for (let k = 0; k <= of; k++) out[k] /= sum;
+  }
   return out;
 }
 

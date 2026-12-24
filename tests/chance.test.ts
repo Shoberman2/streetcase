@@ -45,6 +45,10 @@ test("state-sized groups are right far below, near and far above the mean", () =
   near(chanceOfAtLeast(6600, [{ of: 9000, p: 0.32 }, { of: 11000, p: 0.32 }]), p, 1e-6);
 });
 
+test("rounding doesn't build up over millions of crashes", () => {
+  assert.ok(Math.abs(chanceOfAtLeast(500000, [{ of: 2073194, p: 0.3 }]) - 1) < 1e-9);
+});
+
 test("a tiny group is never a pattern, however lopsided", () => {
   for (let n = 1; n < MIN_CRASHES; n++) assert.equal(beatsChance({ count: n, groups: [{ of: n, p: 0.01 }], tested: 1 }), false);
 });

@@ -82,6 +82,28 @@ test("broken requests get an error, not a crash", () => {
   assert.ok(!post([ask("q"), answer("a")]).ok);
 });
 
+test("a blank question is refused, never answered with the one before it", () => {
+  for (const blank of [{ ...ask(""), parts: [] }, ask(""), ask("  \n"), { id: "u", role: "user", parts: [{ type: "file", url: "x" }] }, { role: "system", parts: [] }, null]) {
+    const r = post([ask("How many?"), answer("Three."), blank]);
+    assert.ok(!r.ok && r.status === 400, JSON.stringify(blank));
+  }
+});
+
+test("an earlier turn with too much in it is left out, and the new question still goes through", () => {
+  const long = { id: "a", role: "assistant", parts: Array.from({ length: 61 }, () => ({ type: "text", text: "x" })) };
+  const r = post([ask("one"), long, ask("two")]);
+  assert.ok(r.ok);
+  assert.deepEqual(r.messages.map((m) => m.role), ["user", "user"]);
+});
+
+test("odd ids and very deep nesting get an answer or a 400, not a crash", async () => {
+  const r = post([{ ...ask("Hi"), id: { toString: 1, valueOf: 1 } }]);
+  assert.ok(r.ok && typeof r.messages[0].id === "string");
+  const deep = `{"messages":[{"role":"user","parts":[{"type":"text","text":"a"}]},{"role":"assistant","parts":[{"type":"tool-x","input":${"[".repeat(100000)}${"]".repeat(100000)}}]},{"role":"user","parts":[{"type":"text","text":"b"}]}]}`;
+  const d = checkChat(deep);
+  assert.ok(d.ok ? (await toModelMessages(d.messages)) === null : d.status === 400);
+});
+
 test("an oversized body is refused, with or without a length header", async () => {
   const req = (body: BodyInit) => new Request("https://x.test", { method: "POST", body, duplex: "half" } as RequestInit);
   assert.equal(await readLimited(req("héllo"), 100), "héllo");

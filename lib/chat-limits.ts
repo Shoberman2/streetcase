@@ -66,23 +66,40 @@ export function checkChat(raw: string): Checked {
   if (!isObject(body) || !Array.isArray(body.messages)) return bad("The question could not be read.");
 
   const messages: UIMessage[] = [];
-  for (const m of body.messages.slice(-MAX_MESSAGES)) {
+  const recent = body.messages.slice(-MAX_MESSAGES);
+  for (const [i, m] of recent.entries()) {
+    const isQuestion = i === recent.length - 1;
     // Only the visitor and the assistant speak here. A posted "system" message would override the rules.
-    if (!isObject(m) || !Array.isArray(m.parts) || (m.role !== "user" && m.role !== "assistant")) continue;
-    if (m.parts.length > MAX_PARTS) return bad("Message too long.", 413);
+    if (!isObject(m) || !Array.isArray(m.parts) || (m.role !== "user" && m.role !== "assistant")) {
+      if (isQuestion) return bad("Ask a question first.");
+      continue;
+    }
+    // Something too long earlier in the chat is left out. Only the new question can be refused.
+    if (m.parts.length > MAX_PARTS) {
+      if (isQuestion) return bad("Message too long.", 413);
+      continue;
+    }
     const known = m.parts.filter(isObject);
     // A question is rebuilt from its text alone, so nothing else can ride along with it.
     const parts = (m.role === "user" ? known.filter(isText).map((p) => ({ type: "text", text: p.text })) : known.filter(isAssistantPart)) as UIMessage["parts"];
+    const text = parts.map((p) => (p.type === "text" ? p.text : "")).join("");
+    if (isQuestion && (m.role !== "user" || !text.trim())) return bad("Ask a question first.");
     if (!parts.length) continue;
-    if (m.role === "user") {
-      const chars = parts.reduce((a, p) => a + (p.type === "text" ? p.text.length : 0), 0);
-      if (chars > MAX_QUESTION_CHARS) return bad("Message too long.", 413);
+    if (m.role === "user" && text.length > MAX_QUESTION_CHARS) {
+      if (isQuestion) return bad("Message too long.", 413);
+      continue;
     }
-    messages.push({ id: String(m.id ?? messages.length).slice(0, 100), role: m.role, parts });
+    messages.push({ id: typeof m.id === "string" ? m.id.slice(0, 100) : String(i), role: m.role, parts });
   }
-  if (messages.at(-1)?.role !== "user") return bad("Ask a question first.");
+  if (!messages.length) return bad("Ask a question first.");
 
-  return { ok: true, messages: recentMessages(messages), search: typeof body.search === "string" ? body.search.slice(0, 300) : "" };
+  let short: UIMessage[];
+  try {
+    short = recentMessages(messages);
+  } catch {
+    return bad("The question could not be read."); // nested too deeply to measure
+  }
+  return { ok: true, messages: short, search: typeof body.search === "string" ? body.search.slice(0, 300) : "" };
 }
 
 /** One visitor. IPv6 connections can switch addresses freely inside a /64, so those count as one. */

@@ -90,6 +90,22 @@ function made(crashes: { deaths?: number; ped?: number; flags?: number; rural?: 
   return summarize({ ...states[0], strings: [""], cols } as unknown as StateData, crashes.map((_, i) => i), nat);
 }
 
+test("the national figures count crashes the same way the patterns do", () => {
+  for (const kind of ["all", "urban", "rural"] as const) {
+    const n = { pedCrashes: 0, bikeCrashes: 0, motoCrashes: 0 };
+    for (const { cols } of states) {
+      cols.f.forEach((f, i) => {
+        if (kind !== "all" && ((f & F.urban) !== 0) !== (kind === "urban")) return;
+        n.pedCrashes += Number(cols.ped[i] > 0);
+        n.bikeCrashes += Number(cols.bike[i] > 0);
+        n.motoCrashes += Number(cols.moto[i] > 0);
+      });
+    }
+    const { pedCrashes, bikeCrashes, motoCrashes } = nat[kind];
+    assert.deepEqual({ pedCrashes, bikeCrashes, motoCrashes }, n);
+  }
+});
+
 test("one crash that kills several people walking counts as one event, not several", () => {
   const s = made([{ deaths: 6, ped: 6 }, {}, {}, {}, {}]);
   assert.equal(s.ped, 6);
