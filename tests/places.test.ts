@@ -54,18 +54,25 @@ test("street links from before the merge still open the street", () => {
   // Half of St. Paul's reports on this route said one street, half another. It goes by its number, not by either.
   const paul = findPlace(state("MN"), "MN-ci-st-paul")!;
   for (const old of ["E Minnehaha Ave (SR-5)", "W 7th St (SR-5)"]) assert.equal(findStreet(paul, old)?.name, "SR-5");
+  // Two crashes on the east side and two on the west side do not make it East Maryland Avenue.
+  assert.equal(findStreet(paul, "Maryland Ave (CR-31)")?.name, "Maryland Ave (CR-31)");
 });
 
 test("no highway is named after a side road or a lane, and nothing is left without a name", () => {
   for (const d of states) {
     const streets = d.places.flatMap((p) => p.streets);
     for (const x of [...d.spots, ...streets]) assert.ok(x.name, d.state.abbr);
-    // Where on a highway a crash was, by direction, mile marker or section number, is never its name.
-    for (const x of [...d.spots, ...streets]) assert.doesNotMatch(x.name, /(^|& )([NSEW]b|\d+[A-Z]?( [NSEW]b?)?|[A-Z][A-Za-z]?\d+|(North|South|East|West)(bound)?|[^&]*\b(Mm|Mp|Mile ?(Marker|Post)) ?\d[^&]*) \(/, d.state.abbr);
+    // Where on a highway a crash was, by direction or mile marker, is never its name.
+    for (const x of [...d.spots, ...streets]) assert.doesNotMatch(x.name, /(^|& )([NSEW]b( \d+)?|(North|South|East|West)(bound)?|[^&]*\b(Mm|Mp|Mile ?(Marker|Post)) ?\d[^&]*) \(/, d.state.abbr);
     // A few crashes can really all be on a service road. A whole highway is not, and one misspelled report does not make it so.
     for (const t of streets.filter((x) => x.highway && x.crashes >= 5)) assert.doesNotMatch(t.name, /^(Reversible|Frontage|Fraontage|Frontage Rd|Svc Rd|Sv Rd|Service Road|Hov (Lane|Ln)|Outer Rd|Sb Expy) \(/);
   }
-  // A letter can be part of the route: I-69C is not I-69, and US-14A is not US-14.
+  // Arkansas reports add the road section to the route, I-30-23. No street, spot or crash shows it.
+  const ar = state("AR");
+  for (const name of [...ar.strings, ...ar.spots.map((x) => x.name), ...ar.places.flatMap((p) => p.streets.map((t) => t.name))]) assert.doesNotMatch(name, /(^|& )\d+[A-Z]? \(/i);
+  // Elsewhere a second number or a letter is part of the route: SR-1138-2, US-89/91, I-69C, US-14A.
+  assert.ok(findPlace(state("LA"), "LA-ci-lake-charles")!.streets.some((t) => t.name === "2 (SR-1138)"));
+  assert.ok(findPlace(state("UT"), "UT-ci-wellsville")!.streets.some((t) => t.name === "91 (US-89)"));
   assert.ok(findPlace(state("TX"), "TX-ci-edinburg")!.streets.some((t) => t.name === "C (I-69)"));
   assert.ok(findPlace(state("SD"), "SD-co-lawrence-county")!.streets.some((t) => t.name === "A (US-14)"));
 });

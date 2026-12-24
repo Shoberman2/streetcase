@@ -163,19 +163,22 @@ def parse_street(raw):
 
 
 ROUTE_SUFFIX = {"ALT", "BUS", "BYPASS", "BYP", "LOOP", "RAMP", "SPUR", "CONN", "EXT", "TRUCK", "FRONTAGE RD", "SERVICE RD", "ACCESS RD"}
-# A direction of travel, a mile marker or a section number says where on a route a crash was. It is never the route's name.
-SECTION = r"\d+[A-Z]?(?: [NSEW]B?)?|[A-Z]{1,2}\d+"
+# A direction of travel or a mile marker says where on a route a crash was. It is never the route's name.
 ROUTE_POINT = re.compile(
-    rf"^(?:(?:[NSEW]B )?(?:{SECTION})|[NSEW]B|(?:NORTH|SOUTH|EAST|WEST)(?:BOUND)?|HW"
+    r"^(?:[NSEW]B(?: \d+)?|(?:NORTH|SOUTH|EAST|WEST)(?:BOUND)?|HW"
     r"|(?:.* )?(?:(?:MM|MP|MILE ?(?:MARKER|POST)) ?\d|\d[\d.]* ?(?:MM|MP)\b).*)$")
+# Arkansas writes I-30 in section 23 as I-30-23. Elsewhere the second number is part of the route: SR-1138-2, US-89/91.
+SECTION = re.compile(r"^\d+[A-Z]?$")
+SECTION_STATES = {5}
 # A lane or a side road names the group only when every report says the same.
 ROUTE_SIDE = re.compile(
     r"^(?:BU|BUSINESS|REVERSIBLE|EXPRESS(?: (?:LANES?|LN))?|HOV(?: (?:LANES?|LN))?"
     r"|(?:(?:N|S|E|W|(?:NORTH|SOUTH|EAST|WEST)(?:BOUND)?) )?(?:(?:FRONTAGE|FRNTG|SERVICE|SVC|SV|ACCESS|OUTER)(?: (?:RD|ROAD))?|SVC?RD)(?: (?:[NS]?[EW]?|[NSEW]B|NORTH|SOUTH|EAST|WEST))?)$")
 
 
-def names_no_route(name):
-    return bool(ROUTE_POINT.match(name.upper()) or ROUTE_SIDE.match(name.upper()))
+def names_no_route(name, st=None):
+    n = name.upper()
+    return bool(ROUTE_POINT.match(n) or ROUTE_SIDE.match(n) or (st in SECTION_STATES and SECTION.match(n)))
 
 
 STREET_TYPES = {"ST", "AVE", "RD", "BLVD", "DR", "HWY", "LN", "PL", "WAY", "PKWY", "CT", "STREET", "ROAD", "AVENUE", "N", "S", "E", "W"}
@@ -208,13 +211,13 @@ def bare_name(name):
     return u
 
 
-def pretty_street(raw):
+def pretty_street(raw, st=None):
     """Return (group_key, display_name) for a FARS TWAY_ID, or (None, None)."""
     code, name = parse_street(raw)
     if not code and not name:
         return None, None
-    if code and name and "/" not in raw and re.fullmatch(SECTION, name.upper()):
-        name = None  # Arkansas adds its section number: I-30 23
+    if code and name and st in SECTION_STATES and SECTION.match(name.upper()):
+        name = None
     return (code or name.upper()), street_display(code, name)
 
 
@@ -224,6 +227,7 @@ class StreetResolver:
 
     def __init__(self, crashes, idx):
         self.alias = {}
+        self.st = crashes[idx[0]]["st"] if len(idx) else None
         names = collections.defaultdict(collections.Counter)
         for i in idx:
             for raw in (crashes[i]["tway"], crashes[i]["tway2"]):
@@ -267,12 +271,13 @@ class StreetResolver:
         best = self.reported_name(raws)
         named = [(code, name, street_display(code, name)) for code, name in map(parse_street, raws) if code or name]
         said = next(((code, name.upper()) for code, name, shown in named if shown == best and code and name), None)
-        if not said or not names_no_route(said[1]):
+        if not said or not names_no_route(said[1], self.st):
             return best
         if ROUTE_SIDE.match(said[1]) and all(shown == best for _, _, shown in named):
             return best
         plain = sum(1 for _, name, _ in named if not name)
-        good = collections.Counter(shown for code, name, shown in named if code and name and len(name) > 2 and not names_no_route(name))
+        good = collections.Counter(shown for code, name, shown in named
+                                   if code and name and re.match(r"(?!\d+[A-Z]? ).*[A-Z]{3}", name.upper()) and not names_no_route(name, self.st))
         for shown, n in good.most_common():
             # "I-44 ramp" also has to beat the reports that just say I-44.
             if n > (max(1, plain) if shown.startswith(said[0] + " ") else 1):
@@ -568,12 +573,15 @@ def keep_street_links(cs, idx, kind, streets, shown):
             if now["name"] != old["name"] and old["name"] not in now.get("aliases", []):
                 now.setdefault("aliases", []).append(old["name"])
                 # Each half of the town may have known this route by another street's name. Then neither fits all of it, so
-                # use the number. If it is one name written two ways (Florida, Florida Turnpike), keep the fuller one.
+                # use the number. If it is one name written two ways (Florida, Florida Turnpike), keep the fuller one, but
+                # E Maryland Ave and Maryland Ave together are Maryland Ave.
                 was, is_ = (re.match(r"^(.+) \((.+)\)$", t["name"]) for t in (old, now))
                 if len(by_spelling) > 1 and was and is_ and was[2] == is_[2] and not names_no_route(was[1]):
                     x, y = bare_name(was[1]).split(), bare_name(is_[1]).split()
                     same = len(x) > 1 and x[:-1] == y[:-1] or x[: len(y)] == y or y[: len(x)] == x
                     best = max(was[0], is_[0], key=len) if same else is_[2]
+                    if x == y:
+                        best = street_display(is_[2], pretty_name(" ".join(x)))
                     if best != now["name"]:
                         now["aliases"] = [a for a in [*now["aliases"], now["name"]] if a != best]
                         now["name"] = best
@@ -662,8 +670,8 @@ def main():
         cols = {k: [] for k in ("lat", "lon", "y", "m", "d", "w", "h", "k", "ped", "bike", "moto",
                                  "f", "own", "fs", "st1", "st2", "city", "county")}
         for c in cs:
-            k1, d1 = pretty_street(c["tway"])
-            k2, d2 = pretty_street(c["tway2"])
+            k1, d1 = pretty_street(c["tway"], st)
+            k2, d2 = pretty_street(c["tway2"], st)
             cols["lat"].append(round(c["lat"], 5) if c["lat"] is not None else None)
             cols["lon"].append(round(c["lon"], 5) if c["lon"] is not None else None)
             cols["y"].append(c["year"]); cols["m"].append(c["month"]); cols["d"].append(c["day"])
