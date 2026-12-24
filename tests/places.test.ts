@@ -60,6 +60,8 @@ test("no highway is named after a side road or a lane, and nothing is left witho
   for (const d of states) {
     const streets = d.places.flatMap((p) => p.streets);
     for (const x of [...d.spots, ...streets]) assert.ok(x.name, d.state.abbr);
+    // Where on a highway a crash was, by direction or mile marker, is never its name.
+    for (const x of [...d.spots, ...streets]) assert.doesNotMatch(x.name, /(^|& )([NSEW]b|(North|South|East|West)bound|[^&]*\b(Mm|Mp|Mile ?(Marker|Post)) ?\d[^&]*) \(/, d.state.abbr);
     // A few crashes can really all be on a service road. A whole highway is not.
     for (const t of streets.filter((x) => x.highway && x.crashes >= 5)) assert.doesNotMatch(t.name, /^(Reversible|Frontage|Frontage Rd|Svc Rd|Service Road|Hov Lane|Outer Rd) \(/);
   }
@@ -79,6 +81,10 @@ test("search finds a place however it is typed, at every letter", () => {
   assert.ok(first("mount pl", "SC").includes("Mount Pleasant") && first("mt pl", "SC").includes("Mount Pleasant"));
   for (const q of ["saratoga spgs", "saratoga springs"]) assert.deepEqual(first(q, "NY"), ["Saratoga Springs"]);
   for (const q of ["muskegon hts", "muskegon heights"]) assert.deepEqual(first(q, "MI"), ["Muskegon Heights"]);
+  for (const q of ["mt holly springs", "mount holly spgs", "mt holly spgs", "mount holly springs"]) assert.deepEqual(first(q, "PA"), ["Mt Holly Spgs"]);
+  // A town typed the way an old page spelled it comes before longer names that start the same.
+  assert.ok(placeMatch("Southlake", "south lake") === 0 && placeMatch("South Lake Tahoe", "south lake") === 1);
+  assert.ok(placeMatch("St. Louis", "stlouis") === 0 && placeMatch("St. Louis County", "stlouis") !== 0);
   assert.ok(first("ofallon", "MO").includes("O'Fallon"));
   assert.ok(placeMatch("St. Louis", "saint louis") === 0 && placeMatch("St. Louis County", "saint louis") === 1); // the city itself comes first
   assert.ok(placeMatch("O'Fallon", "o fallon") >= 0 && placeMatch("Peñasco", "penasco") === 0 && placeMatch("Haleʻiwa", "haleiwa") === 0);

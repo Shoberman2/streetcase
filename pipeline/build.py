@@ -163,9 +163,12 @@ def parse_street(raw):
 
 
 ROUTE_SUFFIX = {"ALT", "BUS", "BYPASS", "BYP", "LOOP", "RAMP", "SPUR", "CONN", "EXT", "TRUCK", "FRONTAGE RD", "SERVICE RD", "ACCESS RD"}
-# These describe a lane or a side road of a route. One report that uses them must not name the whole highway.
+KIND_OF_ROUTE = ROUTE_SUFFIX | {"LP"}  # part of which road it is: Loop 288 in Texas is not SR-288
+# A direction of travel or a mile marker says where on a route a crash was. It is never the route's name.
+ROUTE_POINT = r"[NSEW]B|(?:NORTH|SOUTH|EAST|WEST)BOUND|(?:.* )?(?:(?:MM|MP|MILE ?(?:MARKER|POST)) ?\d|\d[\d.]* ?(?:MM|MP)\b).*"
+# These describe a lane or a side road of a route. Those outside KIND_OF_ROUTE name it only when every report says the same.
 ROUTE_PART = re.compile(
-    r"^(?:" + "|".join(sorted(ROUTE_SUFFIX)) + r"|LP|BUSINESS|[NSEW]B|(?:NORTH|SOUTH|EAST|WEST)BOUND|REVERSIBLE|EXPRESS(?: LANES?)?|HOV(?: LANES?)?"
+    r"^(?:" + "|".join(sorted(ROUTE_SUFFIX)) + "|" + ROUTE_POINT + r"|LP|BUSINESS|REVERSIBLE|EXPRESS(?: LANES?)?|HOV(?: LANES?)?"
     r"|(?:(?:N|S|E|W|(?:NORTH|SOUTH|EAST|WEST)(?:BOUND)?) )?(?:FRONTAGE|SERVICE|SVC|ACCESS|OUTER)(?: (?:RD|ROAD))?(?: [NS]?[EW]?)?)$")
 STREET_TYPES = {"ST", "AVE", "RD", "BLVD", "DR", "HWY", "LN", "PL", "WAY", "PKWY", "CT", "STREET", "ROAD", "AVENUE", "N", "S", "E", "W"}
 DIRECTIONS = r"(?:N|S|E|W|NE|NW|SE|SW|NORTH|SOUTH|EAST|WEST|NB|SB|EB|WB)"
@@ -229,20 +232,26 @@ class StreetResolver:
             return self.alias.get(b, b)
         return None
 
-    def display(self, raws, parts=ROUTE_PART.match):
-        """Best display name for a group of raw TWAY_IDs."""
+    def display(self, raws, old=False):
+        """Best display name for a group of raw TWAY_IDs. old: the name the site gave it before ROUTE_PART existed."""
         both = collections.Counter()
         any_ = collections.Counter()
+        whole = collections.Counter()  # the same, with lanes, side roads and mile markers counted as the route itself
+        point = False
         bare = set()
         for raw in raws:
             code, name = parse_street(raw)
             if name:
                 bare.add(name.upper())
-            if code and name and not parts(name.upper()):
+            part = code and name and (name.upper() in ROUTE_SUFFIX if old else ROUTE_PART.match(name.upper()))
+            if code and name and not part:
                 both[street_display(code, name)] += 1
             if code or name:
                 any_[street_display(code, name)] += 1
-        best = both.most_common(1)[0][0] if both else (any_.most_common(1)[0][0] if any_ else "Unnamed road")
+                whole[code if part and name.upper() not in KIND_OF_ROUTE else street_display(code, name)] += 1
+            point = point or bool(part and re.fullmatch(ROUTE_POINT, name.upper()))
+        names = both or (any_ if old or (len(any_) == 1 and not point) else whole)
+        best = names.most_common(1)[0][0] if names else "Unnamed road"
         # W Thomas Rd and E Thomas Rd in one group: show "Thomas Rd"
         if len(bare) > 1 and len({bare_name(b) for b in bare}) == 1 and not both:
             best = pretty_name(bare_name(next(iter(bare))))
@@ -496,7 +505,7 @@ def merge_places(cs, field, abbr):
     return {spelled[k]: [name for name, _ in v.most_common()] for k, v in groups.items()}
 
 
-def streets_of(cs, idx, parts=ROUTE_PART.match):
+def streets_of(cs, idx, old=False):
     """Every street in one place with at least two fatal crashes, deadliest first."""
     res = StreetResolver(cs, idx)
     streets = collections.defaultdict(list)
@@ -508,7 +517,7 @@ def streets_of(cs, idx, parts=ROUTE_PART.match):
     for sidxs in streets.values():
         if len(sidxs) < 2:
             continue
-        out.append({"name": res.display([cs[i]["tway"] for i in sidxs], parts), "highway": is_highway(cs, sidxs), "crashes": len(sidxs),
+        out.append({"name": res.display([cs[i]["tway"] for i in sidxs], old), "highway": is_highway(cs, sidxs), "crashes": len(sidxs),
                     "deaths": sum(cs[i]["k"] for i in sidxs),
                     "ped": sum(cs[i]["ped"] for i in sidxs), "idx": sorted(sidxs)})
     out.sort(key=lambda t: (-t["deaths"], -t["crashes"]))
@@ -528,7 +537,7 @@ def keep_street_links(cs, idx, kind, streets, shown):
         by_spelling[cs[i][kind + "_reported"]].append(i)
     # Spellings that only differ in dots and hyphens shared one address, so either page could be the one behind a link.
     for part in by_spelling.values():
-        for old in shown_streets(streets_of(cs, part, ROUTE_SUFFIX.__contains__)):
+        for old in shown_streets(streets_of(cs, part, old=True)):
             if any(old["name"] == t["name"] for t in shown + more):
                 continue
             now = max(streets, key=lambda t: len(set(t["idx"]) & set(old["idx"])))

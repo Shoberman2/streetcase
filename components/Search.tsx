@@ -72,7 +72,6 @@ export function Search({ states, onPick, autoFocus, size = "normal", placeholder
         pick: { kind: "place", placeId: p.id, state: p.state },
         score: prefix + p.deaths,
       });
-      if (out.length > 400) break;
     }
     return out.sort((a, b) => b.score - a.score).slice(0, 8);
   }, [q, places, states, byAbbr]);

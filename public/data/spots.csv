@@ -145,7 +145,7 @@ AL-2,143,2,3rd Ave W (US-11) & 14th St W,Birmingham,AL,33.50512,-86.86103,5,6,3,
 AZ-11,144,11,SR-202,Tempe,AZ,33.43612,-111.92048,5,6,0,0,1,https://streetcase.vercel.app/map?spot=AZ-11
 CA-27,145,27,San Bernardino Fwy (I-10),Pomona,CA,34.06395,-117.81125,5,6,3,0,1,https://streetcase.vercel.app/map?spot=CA-27
 CA-28,146,28,Olympic Bl & Ditman Ave,Los Angeles County,CA,34.01939,-118.18902,5,6,2,0,0,https://streetcase.vercel.app/map?spot=CA-28
-CA-29,147,29,I-5 ramp & SR-4 ramp,Stockton,CA,37.94934,-121.30133,5,6,2,0,1,https://streetcase.vercel.app/map?spot=CA-29
+CA-29,147,29,I-5 & SR-4 ramp,Stockton,CA,37.94934,-121.30133,5,6,2,0,1,https://streetcase.vercel.app/map?spot=CA-29
 CA-30,148,30,SR-51,Sacramento,CA,38.62325,-121.4188,5,6,1,0,1,https://streetcase.vercel.app/map?spot=CA-30
 CA-31,149,31,Eastshore Fwy (I-80),San Pablo,CA,37.95535,-122.32962,5,6,2,0,1,https://streetcase.vercel.app/map?spot=CA-31
 CA-32,150,32,Sonny Bono Mem Fwy (I-10),Riverside County,CA,33.91875,-116.6262,5,6,0,0,1,https://streetcase.vercel.app/map?spot=CA-32
@@ -1395,7 +1395,7 @@ AZ-80,1393,80,SR-587 & Rainbows End St,Sacaton,AZ,33.1858,-111.84098,3,3,1,0,0,h
 AZ-81,1394,81,Alma School Rd & 8th Ave,Mesa,AZ,33.40095,-111.857,3,3,3,0,0,https://streetcase.vercel.app/map?spot=AZ-81
 AZ-82,1395,82,Greenway Pkwy & Waltman Ln,Phoenix,AZ,33.62785,-112.02488,3,3,2,0,0,https://streetcase.vercel.app/map?spot=AZ-82
 AZ-83,1396,83,Indian School Rd & Litchfield Rd,Goodyear,AZ,33.48578,-112.36256,3,3,0,0,0,https://streetcase.vercel.app/map?spot=AZ-83
-AZ-84,1397,84,Frontage (I-10) & Silverlake Rd,Tucson,AZ,32.19934,-110.9792,3,3,0,0,1,https://streetcase.vercel.app/map?spot=AZ-84
+AZ-84,1397,84,I-10 & Silverlake Rd,Tucson,AZ,32.19934,-110.9792,3,3,0,0,1,https://streetcase.vercel.app/map?spot=AZ-84
 AZ-85,1398,85,Glendale Ave & N 76th Ave,Glendale,AZ,33.5379,-112.22333,3,3,1,0,0,https://streetcase.vercel.app/map?spot=AZ-85
 AZ-86,1399,86,7th St & Dunlap Ave,Phoenix,AZ,33.5688,-112.06517,3,3,0,0,0,https://streetcase.vercel.app/map?spot=AZ-86
 AZ-87,1400,87,19th Ave & Peoria Ave,Phoenix,AZ,33.58212,-112.09973,3,3,2,0,0,https://streetcase.vercel.app/map?spot=AZ-87
@@ -1559,7 +1559,7 @@ CA-293,1557,293,Huntington Dr & Portola Ave,Los Angeles,CA,34.08946,-118.17053,3
 CA-294,1558,294,Byron Hwy & J-4,Contra Costa County,CA,37.83513,-121.60927,3,3,0,0,0,https://streetcase.vercel.app/map?spot=CA-294
 CA-295,1559,295,I-80,Hercules,CA,38.02599,-122.25937,3,3,1,0,1,https://streetcase.vercel.app/map?spot=CA-295
 CA-296,1560,296,Monte Vista Ave & Richton St,Montclair,CA,34.09487,-117.6984,3,3,0,1,0,https://streetcase.vercel.app/map?spot=CA-296
-CA-297,1561,297,SR-57 ramp,Placentia,CA,33.86306,-117.87784,3,3,0,0,1,https://streetcase.vercel.app/map?spot=CA-297
+CA-297,1561,297,SR-57,Placentia,CA,33.86306,-117.87784,3,3,0,0,1,https://streetcase.vercel.app/map?spot=CA-297
 CA-298,1562,298,SR-74 & Riverside St,Lake Elsinore,CA,33.71112,-117.31212,3,3,0,0,0,https://streetcase.vercel.app/map?spot=CA-298
 CA-299,1563,299,Mission Blvd & Wineville Rd,Jurupa Valley,CA,34.02454,-117.54125,3,3,1,0,0,https://streetcase.vercel.app/map?spot=CA-299
 CA-300,1564,300,I-5,Los Angeles,CA,34.22754,-118.39058,3,3,2,0,1,https://streetcase.vercel.app/map?spot=CA-300
@@ -2461,7 +2461,7 @@ LA-40,2459,40,I-12,St. Tammany County,LA,30.42244,-90.05755,3,3,0,0,1,https://st
 LA-41,2460,41,Ames Blvd,Marrero,LA,29.86639,-90.11091,3,3,1,0,0,https://streetcase.vercel.app/map?spot=LA-41
 LA-42,2461,42,I-10 & I-12,New Orleans,LA,30.0205,-90.01373,3,3,0,1,1,https://streetcase.vercel.app/map?spot=LA-42
 LA-43,2462,43,SR-415 & Commercial Drive,West Baton Rouge County,LA,30.44981,-91.24482,3,3,0,0,0,https://streetcase.vercel.app/map?spot=LA-43
-LA-44,2463,44,Business (US-90) & 6th Avenue,Lake Charles,LA,30.22751,-93.18821,3,3,0,1,0,https://streetcase.vercel.app/map?spot=LA-44
+LA-44,2463,44,US-90 & 6th Avenue,Lake Charles,LA,30.22751,-93.18821,3,3,0,1,0,https://streetcase.vercel.app/map?spot=LA-44
 LA-45,2464,45,SR-1,Shreveport,LA,32.50549,-93.73863,3,3,0,0,0,https://streetcase.vercel.app/map?spot=LA-45
 LA-46,2465,46,SR-67 & Hollywood St,Baton Rouge,LA,30.50004,-91.15235,3,3,3,0,0,https://streetcase.vercel.app/map?spot=LA-46
 LA-47,2466,47,I-10 & I-10 Service Road,New Orleans,LA,30.0297,-89.99389,3,3,1,0,1,https://streetcase.vercel.app/map?spot=LA-47
@@ -2660,7 +2660,7 @@ NV-35,2658,35,I-80 & Sparks Blvd,Washoe County,NV,39.52806,-119.7161,3,3,2,0,1,h
 NV-36,2659,36,US-50 & US-95A,Silver Springs,NV,39.41619,-119.22496,3,3,0,0,0,https://streetcase.vercel.app/map?spot=NV-36
 NV-37,2660,37,SR-592 & Lindell Rd,Clark County,NV,36.11504,-115.21641,3,3,1,0,0,https://streetcase.vercel.app/map?spot=NV-37
 NV-38,2661,38,S Las Vegas Blvd & Agate Ave,Clark County,NV,36.02463,-115.17237,3,3,0,0,0,https://streetcase.vercel.app/map?spot=NV-38
-NV-39,2662,39,I-15 ramp & Sahara Ave (SR-589),Clark County,NV,36.14536,-115.16987,3,3,2,0,1,https://streetcase.vercel.app/map?spot=NV-39
+NV-39,2662,39,I-15 & Sahara Ave (SR-589),Clark County,NV,36.14536,-115.16987,3,3,2,0,1,https://streetcase.vercel.app/map?spot=NV-39
 NV-40,2663,40,W Charleston Blvd,Las Vegas,NV,36.15906,-115.27734,3,3,1,0,0,https://streetcase.vercel.app/map?spot=NV-40
 NV-41,2664,41,E Charleston Blvd & S 10th St,Las Vegas,NV,36.15885,-115.14023,3,3,3,0,0,https://streetcase.vercel.app/map?spot=NV-41
 NV-42,2665,42,SR-592 & S Decatur Blvd,Clark County,NV,36.11583,-115.20876,3,3,0,0,0,https://streetcase.vercel.app/map?spot=NV-42
@@ -2711,7 +2711,7 @@ NJ-48,2709,48,US-9,Freehold,NJ,40.24487,-74.28177,3,3,3,0,0,https://streetcase.v
 NJ-49,2710,49,Springfield Ave (CR-603) & South 18th Street,Newark,NJ,40.73012,-74.2114,3,3,3,0,0,https://streetcase.vercel.app/map?spot=NJ-49
 NM-12,2711,12,Central Ave,Albuquerque,NM,35.0754,-106.56397,3,3,2,0,0,https://streetcase.vercel.app/map?spot=NM-12
 NM-13,2712,13,I-40,Albuquerque,NM,35.1042,-106.59874,3,3,2,0,1,https://streetcase.vercel.app/map?spot=NM-13
-NM-14,2713,14,Sb (I-25) & Pan American,Albuquerque,NM,35.12288,-106.62197,3,3,2,0,1,https://streetcase.vercel.app/map?spot=NM-14
+NM-14,2713,14,I-25 & Pan American,Albuquerque,NM,35.12288,-106.62197,3,3,2,0,1,https://streetcase.vercel.app/map?spot=NM-14
 NM-15,2714,15,Peter V Domenici Blvd (SR-136) & McNutt Rd (SR-273),Sunland Park,NM,31.8769,-106.64991,3,3,0,0,0,https://streetcase.vercel.app/map?spot=NM-15
 NM-16,2715,16,Central Ave & 90th St,Albuquerque,NM,35.07436,-106.73361,3,3,0,2,0,https://streetcase.vercel.app/map?spot=NM-16
 NM-17,2716,17,SR-45 & I-40,Albuquerque,NM,35.10437,-106.70583,3,3,2,0,0,https://streetcase.vercel.app/map?spot=NM-17
@@ -3314,7 +3314,7 @@ TX-473,3312,473,Gessner Dr,Houston,TX,29.71302,-95.53889,3,3,2,0,0,https://stree
 TX-474,3313,474,West Fwy (I-30),Fort Worth,TX,32.72104,-97.54911,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-474
 TX-475,3314,475,Antoine Dr,Houston,TX,29.8428,-95.47314,3,3,1,0,0,https://streetcase.vercel.app/map?spot=TX-475
 TX-476,3315,476,I-45 & Spring Cypress Rd (FM 2920),Harris County,TX,30.07582,-95.43619,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-476
-TX-477,3316,477,Svc Rd (I-35),Austin,TX,30.38251,-97.67389,3,3,2,0,1,https://streetcase.vercel.app/map?spot=TX-477
+TX-477,3316,477,I-35,Austin,TX,30.38251,-97.67389,3,3,2,0,1,https://streetcase.vercel.app/map?spot=TX-477
 UT-3,3317,3,SR-171,South Salt Lake,UT,40.69941,-111.92108,3,3,2,0,0,https://streetcase.vercel.app/map?spot=UT-3
 UT-4,3318,4,Washington Blvd (US-89) & 26th St,Ogden,UT,41.21852,-111.97052,3,3,1,0,0,https://streetcase.vercel.app/map?spot=UT-4
 UT-5,3319,5,SR-126 & South,Roy,UT,41.17623,-112.02605,3,3,0,0,0,https://streetcase.vercel.app/map?spot=UT-5
