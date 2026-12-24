@@ -170,8 +170,10 @@ export function BriefApp() {
       `${where}. ${years}.`,
       "",
       a ? `${allSentence} No one was killed here from ${s.firstYear} to ${s.lastYear} in federal death records.` : `${fmt(s.deaths)} people died in ${fmt(s.crashes)} crashes here${walkingBiking ? `, ${walkingBiking} of them walking or on a bike` : ""}.`,
-      few ? fewNote((a ?? s).crashes) : "",
-      ...[...patterns.slice(0, 4), ...facts].map((p) => `- ${p.sentence}`),
+      ...patterns.slice(0, 4).map((p) => `- ${p.sentence}`),
+      facts.length || few ? "" : null,
+      few ? fewNote((a ?? s).crashes) : facts.length ? "Also in the reports:" : null,
+      ...facts.map((p) => `- ${p.sentence}`),
       !a && all ? `\n${allSentence}` : "",
       "",
       owner ? owner.sentence : "",
@@ -187,7 +189,7 @@ export function BriefApp() {
       "",
       from ? `${from}` : "",
     ];
-    return lines.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n");
+    return lines.filter((l) => l !== null).filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n");
   }
 
   return (
@@ -316,12 +318,11 @@ export function BriefApp() {
           <section>
             <h2>The Pattern</h2>
             <ul>{patterns.slice(0, 5).map((p) => <li key={p.id}>{p.sentence}</li>)}</ul>
-            {facts.map((p) => <p key={p.id}>{p.sentence}</p>)}
           </section>
         )}
-        {!patterns.length && (few || facts.length > 0) && (
+        {(few || facts.length > 0) && (
           <section>
-            <h2>What The Reports Say</h2>
+            <h2>{few ? "What The Reports Say" : "Also In The Reports"}</h2>
             {few && <p>{fewNote((a ?? s).crashes)}</p>}
             {facts.length > 0 && <ul>{facts.map((p) => <li key={p.id}>{p.sentence}</li>)}</ul>}
           </section>
@@ -381,7 +382,7 @@ export function BriefApp() {
         <footer className="brief-foot">
           Source: NHTSA Fatality Analysis Reporting System, {nat.years[0]} to {nat.years[nat.years.length - 1]}. It counts every traffic death in the US{all ? "" : "; serious injuries are not included, so the full toll here is higher"}.
           {all && ` Every reported crash: Florida Department of Transportation crash data from police crash reports, ${all.years}. Newer years are not public yet, and crashes no one reported are not counted.`}{" "}
-          Fix figures are study results from other sites, not a promise for this one. See every crash: {link.replace(/^https?:\/\//, "")}
+          {fixes.length > 0 && "Fix figures are study results from other sites, not a promise for this one. "}See every crash: {link.replace(/^https?:\/\//, "")}
         </footer>
       </article>
     </div>

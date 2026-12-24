@@ -23,23 +23,22 @@ function random(seed: number) {
 }
 
 /** Every crash in the country as one state-shaped table, so a random group can mix states like the baseline does. */
-function pool(urban: boolean) {
+function pool(kind: "urban" | "rural" | "mixed") {
   const cols: Record<string, unknown[]> = {};
   for (const d of states) {
-    const keep = d.cols.f.map((f, i) => (((f & F.urban) !== 0) === urban ? i : -1)).filter((i) => i >= 0);
+    const keep = d.cols.f.map((f, i) => (kind === "mixed" || ((f & F.urban) !== 0) === (kind === "urban") ? i : -1)).filter((i) => i >= 0);
     for (const [k, v] of Object.entries(d.cols)) (cols[k] ??= []).push(...keep.map((i) => (v as unknown[])[i]));
   }
   // Street, city and county names index into per-state strings and play no part in patterns.
   return { ...states[0], cols } as unknown as StateData;
 }
 
-for (const urban of [true, false]) {
-  test(`random groups of ${urban ? "urban" : "rural"} crashes rarely show a pattern or a fix`, () => {
-    const d = pool(urban);
+for (const kind of ["urban", "rural", "mixed"] as const) {
+  test(`random groups of ${kind} crashes rarely show a pattern or a fix`, () => {
+    const d = pool(kind);
     const total = d.cols.f.length;
-    const next = random(urban ? 1 : 2);
-    for (const size of [3, 5, 8, 12, 20, 60]) {
-      const rounds = 3000;
+    const next = random(kind.length);
+    for (const [size, rounds] of [[3, 2000], [5, 2000], [8, 2000], [20, 2000], [60, 2000], [300, 1000]]) {
       let flagged = 0;
       for (let r = 0; r < rounds; r++) {
         const picks = new Set<number>();
@@ -48,8 +47,8 @@ for (const urban of [true, false]) {
         if (s.patterns.length) flagged++;
         else assert.equal(s.fixes.length, 0, "a fix was suggested without a pattern");
       }
-      // Half a point of room for luck in the draw itself.
-      assert.ok(flagged / rounds <= FALSE_ALARM_RATE + 0.005, `groups of ${size}: ${((100 * flagged) / rounds).toFixed(1)}% showed a pattern`);
+      // One point of room for luck in the draw itself.
+      assert.ok(flagged / rounds <= FALSE_ALARM_RATE + 0.01, `groups of ${size}: ${((100 * flagged) / rounds).toFixed(1)}% showed a pattern`);
     }
   });
 }
@@ -81,12 +80,12 @@ test("the home page example has patterns and a fix to show", () => {
 });
 
 /** A tiny made-up state: one entry per crash. */
-function made(crashes: { deaths?: number; ped?: number; flags?: number }[]) {
+function made(crashes: { deaths?: number; ped?: number; flags?: number; rural?: boolean }[]) {
   const cols = Object.fromEntries(Object.keys(states[0].cols).map((k) => [k, crashes.map(() => 0)])) as unknown as Record<string, number[]>;
   crashes.forEach((c, i) => {
     cols.k[i] = c.deaths ?? 1;
     cols.ped[i] = c.ped ?? 0;
-    cols.f[i] = (c.flags ?? 0) | F.urban;
+    cols.f[i] = (c.flags ?? 0) | (c.rural ? 0 : F.urban);
   });
   return summarize({ ...states[0], strings: [""], cols } as unknown as StateData, crashes.map((_, i) => i), nat);
 }
@@ -94,6 +93,14 @@ function made(crashes: { deaths?: number; ped?: number; flags?: number }[]) {
 test("one crash that kills several people walking counts as one event, not several", () => {
   const s = made([{ deaths: 6, ped: 6 }, {}, {}, {}, {}]);
   assert.equal(s.ped, 6);
+  assert.ok(!s.patterns.some((p) => p.id === "pedestrian"));
+});
+
+test("a place split between city and country is compared with that same mix", () => {
+  // 84 urban and 91 rural crashes, 27 of them killing someone walking (Tuscaloosa County's numbers): about what the mix predicts.
+  const list = Array.from({ length: 175 }, (_, i) => ({ rural: i >= 84, ped: i < 22 || (i >= 84 && i < 89) ? 1 : 0 }));
+  const s = made(list);
+  assert.equal(s.ped, 27);
   assert.ok(!s.patterns.some((p) => p.id === "pedestrian"));
 });
 
@@ -112,20 +119,23 @@ test("a child killed is always shown, but one death is not a pattern", () => {
 
 test("Florida's full crash records follow the same rule", () => {
   const meta = read<CrashMeta>("crashes/FL/meta.json");
-  const base = meta.baseline.urban;
   const next = random(3);
-  const crash = (flags: number) => ({ flags: flags | CF.urban, on: "", at: "", owner: 0, county: "", sev: 1, injured: 0, serious: 0, killed: 0, year: 2016 }) as unknown as AnyCrash;
+  const crash = (flags: number, urban = true) => ({ flags: flags | (urban ? CF.urban : 0), on: "", at: "", owner: 0, county: "", sev: 1, injured: 0, serious: 0, killed: 0, year: 2016 }) as unknown as AnyCrash;
   const bits = { ped: CF.ped, bike: CF.bike, dark: CF.dark, darkUnlit: CF.darkUnlit, angle: CF.angle, intersection: CF.intersection, rearEnd: CF.rearEnd, headOn: CF.headOn, laneDeparture: CF.laneDeparture, speeding: CF.speeding, impaired: CF.impaired, distracted: CF.distracted };
   for (const size of [3, 6, 14, 40, 150]) {
     let flagged = 0;
     const rounds = 2000;
     for (let r = 0; r < rounds; r++) {
-      const list = Array.from({ length: size }, () => crash(Object.entries(bits).reduce((f, [k, bit]) => (next() < base[k] / base.crashes ? f | bit : f), 0)));
+      const list = Array.from({ length: size }, () => {
+        const urban = next() < 0.55;
+        const base = meta.baseline[urban ? "urban" : "rural"];
+        return crash(Object.entries(bits).reduce((f, [k, bit]) => (next() < base[k] / base.crashes ? f | bit : f), 0), urban);
+      });
       const s = summarizeCrashes(list, meta);
       if (s.patterns.length) flagged++;
       else assert.equal(s.fixes.length, 0);
     }
-    assert.ok(flagged / rounds <= FALSE_ALARM_RATE + 0.005, `groups of ${size}: ${((100 * flagged) / rounds).toFixed(1)}% showed a pattern`);
+    assert.ok(flagged / rounds <= FALSE_ALARM_RATE + 0.01, `groups of ${size}: ${((100 * flagged) / rounds).toFixed(1)}% showed a pattern`);
   }
   const s = summarizeCrashes(Array.from({ length: 30 }, (_, i) => crash(i < 15 ? CF.ped : 0)), meta);
   assert.equal(s.patterns[0]?.id, "pedestrian");

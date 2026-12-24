@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkChat, createLimiter, isOutOfBudget, MAX_HISTORY_CHARS, MAX_MESSAGES, MAX_QUESTION_CHARS, readLimited, visitorKey } from "../lib/chat-limits";
+import type { UIMessage } from "ai";
+import { toModelMessages } from "../lib/chat-messages";
+import { checkChat, createLimiter, isOutOfBudget, MAX_HISTORY_CHARS, MAX_MESSAGES, MAX_QUESTION_CHARS, readLimited, recentMessages, visitorKey } from "../lib/chat-limits";
 
 const ask = (text: string) => ({ id: "u", role: "user", parts: [{ type: "text", text }] });
 const answer = (text: string) => ({ id: "a", role: "assistant", parts: [{ type: "step-start" }, { type: "text", text }] });
@@ -44,6 +46,34 @@ test("long history is trimmed from the oldest end and starts on a question", () 
   assert.ok(many.ok && many.messages.length <= MAX_MESSAGES);
 });
 
+test("nothing rides along with a question", () => {
+  const r = post([{ id: "u".repeat(5000), role: "user", metadata: "z".repeat(90000), parts: [{ type: "text", text: "Hi", extra: "z".repeat(90000) }] }]);
+  assert.ok(r.ok);
+  assert.ok(JSON.stringify(r.messages).length < 300);
+});
+
+test("the chat box sends a long conversation shortened, so it is never refused", () => {
+  const big = Array.from({ length: 13 }, (_, i) => (i % 2 ? answer("y".repeat(48000)) : ask(`q${i}`)));
+  const sent = recentMessages(big);
+  assert.ok(JSON.stringify(sent).length <= MAX_HISTORY_CHARS + 100);
+  assert.equal(sent[0].role, "user");
+  assert.equal(sent.at(-1), big.at(-1));
+  assert.ok(post(sent).ok);
+});
+
+test("after Stop, an unfinished lookup doesn't break the next question", async () => {
+  const stopped = { id: "a", role: "assistant", parts: [{ type: "step-start" }, { type: "tool-spotReport", toolCallId: "1", state: "input-available", input: { spotId: "PA-1" } }] };
+  const model = await toModelMessages((post([ask("one"), stopped, ask("two")]) as { messages: UIMessage[] }).messages);
+  assert.ok(model);
+  assert.ok(!JSON.stringify(model).includes("spotReport"));
+  assert.equal(model.at(-1)?.role, "user");
+});
+
+test("a posted answer that isn't shaped like ours is refused, not a crash", async () => {
+  const fake = { id: "a", role: "assistant", parts: [{ type: "tool-spotReport" }] };
+  assert.equal(await toModelMessages((post([ask("one"), fake, ask("two")]) as { messages: UIMessage[] }).messages), null);
+});
+
 test("broken requests get an error, not a crash", () => {
   for (const raw of ["", "null", "[]", "{", '{"messages":5}', '{"messages":[]}', '{"messages":[null]}', '{"messages":[{"role":"user"}]}', '{"messages":[{"role":"user","parts":[null]}]}']) {
     const r = checkChat(raw);
@@ -73,11 +103,12 @@ test("each visitor is limited, and time brings the allowance back", () => {
   assert.equal(l.allow("a", 1002), true);
 });
 
-test("a flood of new visitors can't reset someone who is over the limit", () => {
-  const l = createLimiter({ perVisitor: 1, total: 1e9, windowMs: 1e6, maxVisitors: 10 });
-  for (let i = 0; i < 50; i++) l.allow(`v${i}`, i);
-  assert.equal(l.size(), 10);
-  assert.equal(l.allow("v49", 60), false);
+test("a flood of new addresses can't reset someone who is over the limit", () => {
+  const l = createLimiter();
+  for (let i = 0; i < 20; i++) assert.equal(l.allow("busy", i), true);
+  for (let i = 0; i < 20000; i++) l.allow(`v${i}`, 100 + i);
+  assert.equal(l.allow("busy", 20200), false);
+  assert.ok(l.size() <= 5000);
 });
 
 test("everyone together is limited too", () => {
@@ -89,6 +120,12 @@ test("one IPv6 connection counts as one visitor", () => {
   assert.equal(visitorKey("2001:db8:1:2:aaaa::1"), visitorKey("2001:0db8:0001:0002:bbbb:0:0:9, 10.0.0.1"));
   assert.notEqual(visitorKey("2001:db8:1:2::1"), visitorKey("2001:db8:1:3::1"));
   assert.equal(visitorKey("2001:db8::1"), "2001:db8:0:0");
+  assert.equal(visitorKey("2001:db8::192.0.2.1"), visitorKey("2001:DB8:0:0:0:0:c000:201"));
+  // An IPv4 address written as IPv6 is that visitor, not everyone who is written that way.
+  assert.equal(visitorKey("::ffff:203.0.113.7"), "203.0.113.7");
+  assert.equal(visitorKey("::ffff:cb00:7107"), "203.0.113.7");
+  assert.notEqual(visitorKey("::ffff:203.0.113.7"), visitorKey("::ffff:203.0.113.8"));
+  assert.equal(visitorKey("not:an:address"), "not:an:address");
   assert.equal(visitorKey("203.0.113.7, 10.0.0.1"), "203.0.113.7");
   assert.equal(visitorKey(null), "unknown");
 });

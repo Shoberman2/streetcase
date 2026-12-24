@@ -1,8 +1,9 @@
-import { convertToModelMessages, createUIMessageStreamResponse, isStepCount, streamText, tool, toUIMessageStream } from "ai";
+import { createUIMessageStreamResponse, isStepCount, streamText, tool, toUIMessageStream } from "ai";
 import { z } from "zod";
 import { crashDate, crashSentence, summarize, type Summary } from "@/lib/analyze";
 import { fewNote, tooFewToTell } from "@/lib/chance";
 import { checkChat, createLimiter, isOutOfBudget, OUT_OF_BUDGET, readLimited, visitorKey } from "@/lib/chat-limits";
+import { toModelMessages } from "@/lib/chat-messages";
 import { anyCrashDate, anyCrashSentence, crashesAround, hasAllCrashes, summarizeCrashes } from "@/lib/crashes";
 import { cityNameOf, crashPointFor, fromParams, resolve, toParams, type Resolved } from "@/lib/selection";
 import { getCrashCell, getCrashMeta, getNational, getPlaces, getState } from "@/lib/server-data";
@@ -113,10 +114,12 @@ export async function POST(req: Request) {
   if (!limiter.allow(visitorKey(req.headers.get("x-forwarded-for")))) {
     return new Response("Too many questions. Try again in a few minutes.", { status: 429 });
   }
-  const raw = await readLimited(req);
+  const raw = await readLimited(req).catch(() => ""); // the visitor hung up halfway
   if (raw === null) return new Response("Message too long.", { status: 413 });
   const chat = checkChat(raw);
   if (!chat.ok) return new Response(chat.message, { status: chat.status });
+  const messages = await toModelMessages(chat.messages);
+  if (!messages) return new Response("The question could not be read.", { status: 400 });
 
   const nat = await getNational();
   const where = await contextLine(chat.search, nat);
@@ -142,7 +145,7 @@ Rules:
 - Population rates are not in the data, so don't compare places per person. You can compare counts and say bigger places have more deaths.
 - If the question is unrelated to traffic safety or StreetCase, briefly say what you can help with.
 ${where}`,
-    messages: await convertToModelMessages(chat.messages),
+    messages,
     tools: {
       findPlaces: tool({
         description: "Find cities, counties or states by name. Returns ids to use with the other tools.",

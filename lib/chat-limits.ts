@@ -11,6 +11,20 @@ export const MAX_MESSAGES = 12;
 export const MAX_HISTORY_CHARS = 60_000;
 export const MAX_PARTS = 60;
 
+/**
+ * The latest messages that fit, starting on a question so no answer is left without one. The chat box sends
+ * only these and the server applies the same rule, so a long chat is shortened, never refused.
+ */
+export function recentMessages<T extends { role: string }>(messages: T[]): T[] {
+  const last = messages.slice(-MAX_MESSAGES);
+  const sizes = last.map((m) => JSON.stringify(m).length);
+  let total = sizes.reduce((a, n) => a + n, 0);
+  let from = 0;
+  while (total > MAX_HISTORY_CHARS && from < last.length - 1) total -= sizes[from++];
+  while (from < last.length - 1 && last[from].role !== "user") from++;
+  return last.slice(from);
+}
+
 /** Read a request body, giving up as soon as it passes the limit. Returns null when it is too big. */
 export async function readLimited(req: Request, max = MAX_BODY_BYTES): Promise<string | null> {
   if (Number(req.headers.get("content-length") ?? 0) > max) return null;
@@ -56,43 +70,47 @@ export function checkChat(raw: string): Checked {
     // Only the visitor and the assistant speak here. A posted "system" message would override the rules.
     if (!isObject(m) || !Array.isArray(m.parts) || (m.role !== "user" && m.role !== "assistant")) continue;
     if (m.parts.length > MAX_PARTS) return bad("Message too long.", 413);
-    const keep = m.role === "user" ? isText : isAssistantPart;
-    const parts = m.parts.filter((p) => isObject(p) && keep(p)) as UIMessage["parts"];
+    const known = m.parts.filter(isObject);
+    // A question is rebuilt from its text alone, so nothing else can ride along with it.
+    const parts = (m.role === "user" ? known.filter(isText).map((p) => ({ type: "text", text: p.text })) : known.filter(isAssistantPart)) as UIMessage["parts"];
     if (!parts.length) continue;
     if (m.role === "user") {
       const chars = parts.reduce((a, p) => a + (p.type === "text" ? p.text.length : 0), 0);
       if (chars > MAX_QUESTION_CHARS) return bad("Message too long.", 413);
     }
-    messages.push({ id: String(m.id ?? messages.length), role: m.role, parts });
+    messages.push({ id: String(m.id ?? messages.length).slice(0, 100), role: m.role, parts });
   }
   if (messages.at(-1)?.role !== "user") return bad("Ask a question first.");
 
-  // Drop the oldest messages until the rest fits. The question itself always does.
-  const sizes = messages.map((m) => JSON.stringify(m).length);
-  let total = sizes.reduce((a, n) => a + n, 0);
-  let from = 0;
-  while (total > MAX_HISTORY_CHARS && from < messages.length - 1) total -= sizes[from++];
-  // Start on a question, so no answer is left without one.
-  while (messages[from].role !== "user") from++;
-
-  return { ok: true, messages: messages.slice(from), search: typeof body.search === "string" ? body.search.slice(0, 300) : "" };
+  return { ok: true, messages: recentMessages(messages), search: typeof body.search === "string" ? body.search.slice(0, 300) : "" };
 }
 
 /** One visitor. IPv6 connections can switch addresses freely inside a /64, so those count as one. */
 export function visitorKey(forwardedFor: string | null) {
-  const ip = forwardedFor?.split(",")[0]?.trim() || "unknown";
-  if (!ip.includes(":") || ip.includes(".")) return ip;
-  const [head, tail] = ip.toLowerCase().split("::");
+  const ip = forwardedFor?.split(",")[0]?.trim().slice(0, 100) || "unknown";
+  if (!ip.includes(":")) return ip;
+  let host: string;
+  try {
+    // The URL parser writes every spelling of an IPv6 address the same way.
+    host = new URL(`http://[${ip}]`).hostname.slice(1, -1);
+  } catch {
+    return ip;
+  }
+  const [head, tail] = host.split("::");
   const left = head ? head.split(":") : [];
-  if (tail === undefined) return left.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, "")).join(":");
   const right = tail ? tail.split(":") : [];
-  const full = [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];
-  return full.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, "")).join(":");
+  const full = [...left, ...Array(8 - left.length - right.length).fill("0"), ...right];
+  // An IPv4 address written as IPv6 (::ffff:203.0.113.7) is that IPv4 visitor.
+  if (full.slice(0, 5).every((x) => x === "0") && full[5] === "ffff") {
+    return full.slice(6).flatMap((x) => [parseInt(x, 16) >> 8, parseInt(x, 16) & 255]).join(".");
+  }
+  return full.slice(0, 4).join(":");
 }
 
 /**
  * Sliding-window limiter for one server. `perVisitor` questions each, `total` for everyone together.
- * Refused questions don't count, and a flood of new visitors only ever pushes out the ones idle longest.
+ * Refused questions don't count. `total` is far below `maxVisitors`, so a flood of new addresses
+ * runs into the shared limit before it can push anyone's history out.
  */
 export function createLimiter({ perVisitor = 20, total = 300, windowMs = 10 * 60 * 1000, maxVisitors = 5000 } = {}) {
   const visitors = new Map<string, number[]>();

@@ -1,7 +1,7 @@
 // Every reported crash (not only fatal ones), for states that publish them. Florida is the pilot.
 // Files are written by pipeline/build_crashes.py. Shared by the map, the brief and the assistant.
 import { ownerInfo, pickFixes, type OwnerInfo, type Pattern } from "./analyze";
-import { beatsChance, dropRepeatedDark, isCommonHere, tooFewToTell } from "./chance";
+import { beatsChance, dropRepeatedDark, expectedShare, isCommonHere, tooFewToTell } from "./chance";
 import type { Countermeasure } from "./countermeasures";
 
 /** States with an all-crash layer, and the years it covers. */
@@ -179,8 +179,8 @@ const pct = (n: number) => `${Math.round(n * 100)}%`;
 
 export function summarizeCrashes(list: AnyCrash[], meta: CrashMeta, placeName = ""): CrashSummary {
   const crashes = list.length;
-  const urban = list.filter((c) => c.flags & CF.urban).length * 2 >= crashes;
-  const base = meta.baseline[urban ? "urban" : "rural"];
+  const urbanCrashes = list.filter((c) => c.flags & CF.urban).length;
+  const urban = urbanCrashes * 2 >= crashes;
   const byYear: Record<number, number> = {};
   for (const y of meta.years) byYear[y] = 0;
   for (const c of list) if (c.year) byYear[c.year] = (byYear[c.year] ?? 0) + 1;
@@ -191,9 +191,14 @@ export function summarizeCrashes(list: AnyCrash[], meta: CrashMeta, placeName = 
     const count = list.filter((c) => c.flags & f.bit).length;
     if (!count) continue;
     const share = count / crashes;
-    const usShare = (base[f.base] ?? 0) / Math.max(1, base.crashes ?? 1);
+    const { urban: u, rural: r } = meta.baseline;
+    const groups = [
+      { of: urbanCrashes, p: (u[f.base] ?? 0) / Math.max(1, u.crashes ?? 1) },
+      { of: crashes - urbanCrashes, p: (r[f.base] ?? 0) / Math.max(1, r.crashes ?? 1) },
+    ];
+    const usShare = expectedShare(groups);
     const lift = usShare > 0 ? share / usShare : 0;
-    const real = beatsChance({ count, of: crashes, baseline: usShare, tested: FACTORS.length });
+    const real = beatsChance({ count, groups, tested: FACTORS.length });
     (real ? patterns : rest).push({ id: f.id, count, of: crashes, share, usShare, lift, sentence: f.sentence(count, crashes, pct(usShare)) });
   }
   dropRepeatedDark(patterns);

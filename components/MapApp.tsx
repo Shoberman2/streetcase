@@ -3,7 +3,7 @@ import "./mapapp.css";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { crashDate, crashSentence, crashesNear, type Summary } from "@/lib/analyze";
+import { crashDate, crashSentence, crashesNear, type Pattern, type Summary } from "@/lib/analyze";
 import { fewNote, tooFewToTell } from "@/lib/chance";
 import { loadNational, loadState } from "@/lib/client-data";
 import { leadFigure, type Countermeasure } from "@/lib/countermeasures";
@@ -276,21 +276,26 @@ function SpotRows({ spots, go }: { spots: StateData["spots"]; go: (s: Selection)
   );
 }
 
+function Lines({ of }: { of: Pattern[] }) {
+  return (
+    <ul className="patterns">
+      {of.map((p) => (
+        <li key={p.id}>{p.sentence}</li>
+      ))}
+    </ul>
+  );
+}
+
 /** What stands out, or for a small group with no pattern, a plain note and what the reports have in common. */
 function WhatStandsOut({ s, among = "similar places nationwide", heading = true }: { s: Pick<Summary, "crashes" | "patterns" | "facts">; among?: string; heading?: boolean }) {
   const few = tooFewToTell(s);
-  const lines = [...s.patterns.slice(0, 5), ...s.facts];
   return (
     <>
       {heading && <h2 className="panel-h">{few ? "What The Reports Say" : "What Stands Out"}</h2>}
       {few ? <p>{fewNote(s.crashes)}</p> : !s.patterns.length && <p>No single pattern stands out here compared with {among}.</p>}
-      {lines.length > 0 && (
-        <ul className="patterns">
-          {lines.map((p) => (
-            <li key={p.id}>{p.sentence}</li>
-          ))}
-        </ul>
-      )}
+      {s.patterns.length > 0 && <Lines of={s.patterns.slice(0, 5)} />}
+      {s.facts.length > 0 && !few && <h2 className="panel-h">Also In The Reports</h2>}
+      {s.facts.length > 0 && <Lines of={s.facts} />}
     </>
   );
 }

@@ -5,7 +5,7 @@ import { DefaultChatTransport } from "ai";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { MAX_MESSAGES, OUT_OF_BUDGET } from "@/lib/chat-limits";
+import { OUT_OF_BUDGET, recentMessages } from "@/lib/chat-limits";
 import { track } from "@/lib/track";
 import { LogoMark } from "./Logo";
 
@@ -98,7 +98,7 @@ export function Assistant() {
         api: "/api/chat",
         body: () => ({ search: typeof window !== "undefined" ? window.location.search.slice(1) : "" }),
         // The assistant only reads the latest messages, so a long chat doesn't resend all of it.
-        prepareSendMessagesRequest: ({ id, messages, body, trigger, messageId }) => ({ body: { ...body, id, trigger, messageId, messages: messages.slice(-MAX_MESSAGES) } }),
+        prepareSendMessagesRequest: ({ id, messages, body, trigger, messageId }) => ({ body: { ...body, id, trigger, messageId, messages: recentMessages(messages) } }),
       }),
     [],
   );

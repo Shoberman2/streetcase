@@ -1,6 +1,6 @@
 // Pattern analysis. Every number in a sentence comes straight from the crash records;
 // nothing here estimates or invents. Shared by the map, the brief and the assistant.
-import { beatsChance, dropRepeatedDark, isCommonHere, tooFewToTell } from "./chance";
+import { beatsChance, dropRepeatedDark, expectedShare, isCommonHere, tooFewToTell, type Group } from "./chance";
 import { COUNTERMEASURES, type Countermeasure } from "./countermeasures";
 import { crashAt, F, type Baseline, type Crash, type National, type StateData } from "./types";
 
@@ -133,7 +133,7 @@ const FACTORS: FactorDef[] = [
   },
   {
     id: "pedAlong", of: "pedCrashes", count: (c) => has(c, F.pedAlong), usCount: (b) => b.pedAlong, usOf: (b) => b.pedCrashes,
-    sentence: (n, of) => `${n} of the ${of} people walking were hit while walking along the road, not crossing it.`,
+    sentence: (n, of) => `${n} of the ${of} crashes that killed someone walking happened while they walked along the road, not across it.`,
   },
   {
     id: "darkUnlit", of: "crashes", count: (c) => has(c, F.darkUnlit), usCount: (b) => b.darkUnlit, usOf: (b) => b.crashes,
@@ -208,30 +208,34 @@ export function summarize(d: StateData, idx: number[], nat: National, placeName 
   const ped = list.reduce((a, c) => a + c.ped, 0);
   const bike = list.reduce((a, c) => a + c.bike, 0);
   const moto = list.reduce((a, c) => a + c.moto, 0);
-  const pedCrashes = list.filter((c) => c.ped > 0).length;
-  const urbanCount = list.filter((c) => c.flags & F.urban).length;
-  const urban = urbanCount * 2 >= crashes;
-  const base = urban ? nat.urban : nat.rural;
+  const inUrban = list.filter((c) => c.flags & F.urban);
+  const inRural = list.filter((c) => !(c.flags & F.urban));
+  const urban = inUrban.length * 2 >= crashes;
   const byYear: Record<number, number> = {};
   for (const y of nat.years) byYear[y] = 0;
   for (const c of list) byYear[c.year] = (byYear[c.year] ?? 0) + c.deaths;
 
-  const denom = { crashes, deaths, pedCrashes };
+  // Urban crashes are compared with urban ones and rural with rural, however the two mix here.
+  const units = { crashes: () => 1, deaths: (c: Crash) => c.deaths, pedCrashes: (c: Crash) => (c.ped > 0 ? 1 : 0) };
+  const compare = (unit: (c: Crash) => number, usCount: (b: Baseline) => number, usOf: (b: Baseline) => number): Group[] =>
+    [{ part: inUrban, b: nat.urban }, { part: inRural, b: nat.rural }].map(({ part, b }) => ({
+      of: part.reduce((a, c) => a + unit(c), 0),
+      p: Math.min(1, usCount(b) / Math.max(1, usOf(b))),
+    }));
+
   const patterns: Pattern[] = [];
   const rest: Pattern[] = [];
   for (const f of FACTORS) {
     const count = list.reduce((a, c) => a + f.count(c), 0);
-    const of = denom[f.of];
+    const groups = compare(units[f.of], f.usCount, f.usOf);
+    const of = groups[0].of + groups[1].of;
     if (!of || !count) continue;
     const share = count / of;
-    const usShare = f.usCount(base) / Math.max(1, f.usOf(base));
+    const usShare = expectedShare(groups);
     const lift = usShare > 0 ? share / usShare : 0;
-    const real = beatsChance({
-      count: f.testOn ? list.filter(f.testOn.hit).length : count,
-      of: f.testOn ? crashes : of,
-      baseline: f.testOn ? f.testOn.usCount(base) / Math.max(1, base.crashes) : usShare,
-      tested: FACTORS.length,
-    });
+    const real = f.testOn
+      ? beatsChance({ count: list.filter(f.testOn.hit).length, groups: compare(units.crashes, f.testOn.usCount, (b) => b.crashes), tested: FACTORS.length })
+      : beatsChance({ count, groups, tested: FACTORS.length });
     (real ? patterns : rest).push({ id: f.id, count, of, share, usShare, lift, sentence: f.sentence(count, of, pct(usShare)) });
   }
   dropRepeatedDark(patterns);
