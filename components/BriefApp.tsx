@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MLMap } from "maplibre-gl";
 import { crashDate, crashSentence } from "@/lib/analyze";
+import { fewNote, tooFewToTell } from "@/lib/chance";
 import { loadNational, loadState } from "@/lib/client-data";
 import { anyCrashDate, anyCrashSentence, hasAllCrashes, killedClause, nameFromCrashes, type AnyCrash, type CrashSummary } from "@/lib/crashes";
 import { cityNameOf, crashPointFor, fromParams, resolve, toParams, type Resolved } from "@/lib/selection";
@@ -152,6 +153,8 @@ export function BriefApp() {
   const where = a?.county ? `${a.county} County, ${r.data.state.name}` : r.where;
   const years = a ? a.years : `${s.firstYear} to ${s.lastYear}`;
   const patterns = a ? a.patterns : s.patterns;
+  const facts = a ? a.facts : s.facts;
+  const few = tooFewToTell(a ?? s);
   const fixes = a ? a.fixes : s.fixes;
   const showAllLayer = hasAllCrashes(r.data.state.abbr);
   const allSentence = all
@@ -167,7 +170,8 @@ export function BriefApp() {
       `${where}. ${years}.`,
       "",
       a ? `${allSentence} No one was killed here from ${s.firstYear} to ${s.lastYear} in federal death records.` : `${fmt(s.deaths)} people died in ${fmt(s.crashes)} crashes here${walkingBiking ? `, ${walkingBiking} of them walking or on a bike` : ""}.`,
-      ...patterns.slice(0, 4).map((p) => `- ${p.sentence}`),
+      few ? fewNote((a ?? s).crashes) : "",
+      ...[...patterns.slice(0, 4), ...facts].map((p) => `- ${p.sentence}`),
       !a && all ? `\n${allSentence}` : "",
       "",
       owner ? owner.sentence : "",
@@ -312,6 +316,14 @@ export function BriefApp() {
           <section>
             <h2>The Pattern</h2>
             <ul>{patterns.slice(0, 5).map((p) => <li key={p.id}>{p.sentence}</li>)}</ul>
+            {facts.map((p) => <p key={p.id}>{p.sentence}</p>)}
+          </section>
+        )}
+        {!patterns.length && (few || facts.length > 0) && (
+          <section>
+            <h2>What The Reports Say</h2>
+            {few && <p>{fewNote((a ?? s).crashes)}</p>}
+            {facts.length > 0 && <ul>{facts.map((p) => <li key={p.id}>{p.sentence}</li>)}</ul>}
           </section>
         )}
         <section>

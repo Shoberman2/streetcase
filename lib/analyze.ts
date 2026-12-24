@@ -1,5 +1,6 @@
 // Pattern analysis. Every number in a sentence comes straight from the crash records;
 // nothing here estimates or invents. Shared by the map, the brief and the assistant.
+import { beatsChance, dropRepeatedDark, isCommonHere, tooFewToTell } from "./chance";
 import { COUNTERMEASURES, type Countermeasure } from "./countermeasures";
 import { crashAt, F, type Baseline, type Crash, type National, type StateData } from "./types";
 
@@ -33,7 +34,10 @@ export type Summary = {
   years: number[];
   byYear: Record<number, number>;
   urban: boolean;
+  /** Factors clearly more common here than chance would explain. The only source of suggested fixes. */
   patterns: Pattern[];
+  /** Plain counts worth showing that are not patterns: what a small group has in common, and any child killed. */
+  facts: Pattern[];
   owner: OwnerInfo | null;
   fixes: { cm: Countermeasure; because: string }[];
   list: Crash[];
@@ -100,7 +104,8 @@ type FactorDef = {
   usCount: (b: Baseline) => number;
   usOf: (b: Baseline) => number;
   sentence: (n: number, of: number, us: string) => string;
-  min?: number;
+  /** Deaths in one crash are one event, not several, so death factors are tested on crashes. */
+  testOn?: { hit: (c: Crash) => boolean; usCount: (b: Baseline) => number };
 };
 
 const has = (c: Crash, f: number) => ((c.flags & f) !== 0 ? 1 : 0);
@@ -109,14 +114,18 @@ const FACTORS: FactorDef[] = [
   {
     id: "pedestrian", of: "deaths", count: (c) => c.ped, usCount: (b) => b.pedDeaths, usOf: (b) => b.deaths,
     sentence: (n, of, us) => `${n} of the ${of} people killed were walking. In similar areas nationwide it's ${us}.`,
+    testOn: { hit: (c) => c.ped > 0, usCount: (b) => b.pedCrashes },
   },
   {
     id: "bicyclist", of: "deaths", count: (c) => c.bike, usCount: (b) => b.bikeDeaths, usOf: (b) => b.deaths,
     sentence: (n, of, us) => `${n} of the ${of} people killed were on a bike. In similar areas nationwide it's ${us}.`,
+    testOn: { hit: (c) => c.bike > 0, usCount: (b) => b.bikeCrashes },
   },
   {
     id: "motorcyclist", of: "deaths", count: (c) => c.moto, usCount: (b) => b.motoDeaths, usOf: (b) => b.deaths,
     sentence: (n, of, us) => `${n} of the ${of} people killed were on a motorcycle (${us} in similar areas).`,
+    // The baseline has motorcyclist deaths but not crashes. Deaths are the higher count, so this is the stricter test.
+    testOn: { hit: (c) => c.moto > 0, usCount: (b) => b.motoDeaths },
   },
   {
     id: "pedMidblock", of: "pedCrashes", count: (c) => has(c, F.pedMidblock), usCount: (b) => b.pedMidblock, usOf: (b) => b.pedCrashes,
@@ -169,7 +178,6 @@ const FACTORS: FactorDef[] = [
   {
     id: "child", of: "crashes", count: (c) => has(c, F.child), usCount: (b) => b.child, usOf: (b) => b.crashes,
     sentence: (n) => `${n === 1 ? "One crash" : `${n} crashes`} killed a child under 16.`,
-    min: 1,
   },
 ];
 
@@ -209,25 +217,32 @@ export function summarize(d: StateData, idx: number[], nat: National, placeName 
   for (const c of list) byYear[c.year] = (byYear[c.year] ?? 0) + c.deaths;
 
   const denom = { crashes, deaths, pedCrashes };
-  const small = crashes < 15;
   const patterns: Pattern[] = [];
+  const rest: Pattern[] = [];
   for (const f of FACTORS) {
     const count = list.reduce((a, c) => a + f.count(c), 0);
     const of = denom[f.of];
-    if (!of || count < (f.min ?? 2)) continue;
+    if (!of || !count) continue;
     const share = count / of;
     const usShare = f.usCount(base) / Math.max(1, f.usOf(base));
     const lift = usShare > 0 ? share / usShare : 0;
-    // Small samples: report what's common here. Large samples: report what's unusually common.
-    const notable = f.id === "child" || (small ? share >= 0.4 && lift >= 1.05 : share >= 0.15 && lift >= 1.2);
-    if (!notable) continue;
-    patterns.push({ id: f.id, count, of, share, usShare, lift, sentence: f.sentence(count, of, pct(usShare)) });
+    const real = beatsChance({
+      count: f.testOn ? list.filter(f.testOn.hit).length : count,
+      of: f.testOn ? crashes : of,
+      baseline: f.testOn ? f.testOn.usCount(base) / Math.max(1, base.crashes) : usShare,
+      tested: FACTORS.length,
+    });
+    (real ? patterns : rest).push({ id: f.id, count, of, share, usShare, lift, sentence: f.sentence(count, of, pct(usShare)) });
   }
-  // dark and darkUnlit say the same thing twice; keep the stronger one
-  const du = patterns.find((p) => p.id === "darkUnlit");
-  const dk = patterns.find((p) => p.id === "dark");
-  if (du && dk) patterns.splice(patterns.indexOf(du.count >= dk.count * 0.6 ? dk : du), 1);
+  dropRepeatedDark(patterns);
   patterns.sort((a, b) => b.lift * Math.sqrt(b.count) - a.lift * Math.sqrt(a.count));
+
+  // A small group with no pattern still has facts worth reading, most common first. A child killed is always shown.
+  const facts = tooFewToTell({ crashes, patterns }) ? rest.filter((p) => p.id !== "child" && isCommonHere(p)) : [];
+  dropRepeatedDark(facts);
+  facts.sort((a, b) => b.share - a.share || b.count - a.count);
+  facts.splice(4);
+  facts.push(...rest.filter((p) => p.id === "child"));
 
   // who runs the road: the most common owner among these crashes
   const owners = new Map<number, number>();
@@ -245,7 +260,7 @@ export function summarize(d: StateData, idx: number[], nat: National, placeName 
   return {
     crashes, deaths, ped, bike, moto, occupants: deaths - ped - bike,
     firstYear: nat.years[0], lastYear: nat.years[nat.years.length - 1], years, byYear, urban,
-    patterns, owner, fixes,
+    patterns, facts, owner, fixes,
     list: list.sort((a, b) => b.year - a.year || b.month - a.month || b.day - a.day),
   };
 }

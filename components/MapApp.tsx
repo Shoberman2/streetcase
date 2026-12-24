@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { crashDate, crashSentence, crashesNear, type Summary } from "@/lib/analyze";
+import { fewNote, tooFewToTell } from "@/lib/chance";
 import { loadNational, loadState } from "@/lib/client-data";
 import { leadFigure, type Countermeasure } from "@/lib/countermeasures";
 import { anyCrashDate, anyCrashSentence, CRASH_STATES, hasAllCrashes, killedClause, nameFromCrashes, type CrashSummary } from "@/lib/crashes";
@@ -275,14 +276,22 @@ function SpotRows({ spots, go }: { spots: StateData["spots"]; go: (s: Selection)
   );
 }
 
-function Patterns({ s, none = "No single pattern stands out here compared with similar places nationwide." }: { s: Pick<Summary, "patterns">; none?: string }) {
-  if (!s.patterns.length) return <p>{none}</p>;
+/** What stands out, or for a small group with no pattern, a plain note and what the reports have in common. */
+function WhatStandsOut({ s, among = "similar places nationwide", heading = true }: { s: Pick<Summary, "crashes" | "patterns" | "facts">; among?: string; heading?: boolean }) {
+  const few = tooFewToTell(s);
+  const lines = [...s.patterns.slice(0, 5), ...s.facts];
   return (
-    <ul className="patterns">
-      {s.patterns.slice(0, 5).map((p) => (
-        <li key={p.id}>{p.sentence}</li>
-      ))}
-    </ul>
+    <>
+      {heading && <h2 className="panel-h">{few ? "What The Reports Say" : "What Stands Out"}</h2>}
+      {few ? <p>{fewNote(s.crashes)}</p> : !s.patterns.length && <p>No single pattern stands out here compared with {among}.</p>}
+      {lines.length > 0 && (
+        <ul className="patterns">
+          {lines.map((p) => (
+            <li key={p.id}>{p.sentence}</li>
+          ))}
+        </ul>
+      )}
+    </>
   );
 }
 
@@ -305,8 +314,7 @@ function PlaceView({ r, go }: { r: Resolved; go: (s: Selection) => void }) {
         ]}
       />
       <section>
-        <h2 className="panel-h">What Stands Out</h2>
-        <Patterns s={s} />
+        <WhatStandsOut s={s} />
       </section>
       {streets.length > 0 && (
         <section>
@@ -410,8 +418,7 @@ function SpotView({ r, go }: { r: Resolved; go: (s: Selection) => void }) {
         ]}
       />
       <section>
-        <h2 className="panel-h">What Stands Out</h2>
-        <Patterns s={s} />
+        <WhatStandsOut s={s} />
       </section>
       <section>
         <h2 className="panel-h">Who Can Fix It</h2>
@@ -438,7 +445,7 @@ function SpotView({ r, go }: { r: Resolved; go: (s: Selection) => void }) {
           <h2 className="panel-h">Every Reported Crash, {all.years}</h2>
           <p>Florida&apos;s crash reports also count the crashes where people were hurt or no one was hurt, within {radius} meters.</p>
           <AllCrashFacts a={all} />
-          <Patterns s={all} none="No single pattern stands out in these crashes compared with similar parts of Florida." />
+          <WhatStandsOut s={all} among="similar parts of Florida" heading={false} />
           <AllCrashList a={all} />
         </section>
       )}
@@ -513,8 +520,7 @@ function AllCrashBody({ a }: { a: CrashSummary }) {
   return (
     <>
       <section>
-        <h2 className="panel-h">What Stands Out</h2>
-        <Patterns s={a} none="No single pattern stands out in these crashes compared with similar parts of Florida." />
+        <WhatStandsOut s={a} among="similar parts of Florida" />
       </section>
       <section>
         <h2 className="panel-h">Who Can Fix It</h2>

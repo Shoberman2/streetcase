@@ -37,16 +37,19 @@ export const FAQ = [
   },
 ];
 
+const EXAMPLE_SPOT = "NM-1";
+
 // Everything the home page needs, read once at build time from the data files.
 async function homeData() {
   "use cache";
   const nat = await getNational();
-  const pa = await getState("PA");
-  const r = resolve({ kind: "spot", state: "PA", spotId: "PA-1" }, pa, nat)!;
+  // The example has to be a spot whose patterns beat chance (tests/patterns.test.ts checks this one still does).
+  const d = await getState(EXAMPLE_SPOT.split("-")[0]);
+  const r = resolve({ kind: "spot", state: d.state.abbr, spotId: EXAMPLE_SPOT }, d, nat)!;
   const { list, ...summary } = r.summary;
   return {
     nat: { states: nat.states, years: nat.years, all: { deaths: nat.all.deaths } },
-    ex: { title: r.title, spot: { lon: r.spot!.lon, lat: r.spot!.lat } },
+    ex: { title: r.title, city: r.spot!.place, where: r.where, spot: { lon: r.spot!.lon, lat: r.spot!.lat } },
     s: { ...summary, list: list.slice(0, 4) },
   };
 }
@@ -80,7 +83,7 @@ export async function Home() {
         </div>
         <div className="wrap">
           <Reveal delay={120}><ZoomStory states={nat.states} to={{ lon: ex.spot!.lon, lat: ex.spot!.lat }} /></Reveal>
-          <p className="caption">{ex.title}, Philadelphia. {s.deaths} people killed, {years}.</p>
+          <p className="caption">{ex.title}, {ex.city}. {s.deaths} people killed, {years}.</p>
         </div>
         <div className="center"><Link href="/map" className="btn btn-ghost">Open the map</Link></div>
       </section>
@@ -93,7 +96,7 @@ export async function Home() {
           </div>
           <div className="pattern-card">
             <p className="pc-title">{ex.title}</p>
-            <p className="pc-where">Philadelphia · {years}</p>
+            <p className="pc-where">{ex.city} · {years}</p>
             <ul>
               {s.patterns.slice(0, 3).map((p, i) => (
                 <Reveal key={p.id} delay={200 + i * 260}><li>{p.sentence}</li></Reveal>
@@ -113,7 +116,7 @@ export async function Home() {
           <div className="brief-preview" aria-label="Example brief">
             <p className="bp-head">StreetCase · Street safety brief</p>
             <p className="bp-title">{s.deaths} People Killed At {ex.title}</p>
-            <p className="bp-where">Philadelphia, Pennsylvania · {years}</p>
+            <p className="bp-where">{ex.where} · {years}</p>
             <p className="bp-to">To: {s.owner?.who}</p>
             <p className="bp-h">The Pattern</p>
             <ul>{s.patterns.slice(0, 3).map((p) => <li key={p.id}>{p.sentence}</li>)}</ul>
@@ -125,7 +128,7 @@ export async function Home() {
             </ul>
           </div>
         </Reveal>
-        <div className="center" style={{ marginTop: 40 }}><Link href="/brief?spot=PA-1" className="btn btn-ghost">See this brief</Link></div>
+        <div className="center" style={{ marginTop: 40 }}><Link href={`/brief?spot=${EXAMPLE_SPOT}`} className="btn btn-ghost">See this brief</Link></div>
       </section>
 
       <section className="section section-dim">

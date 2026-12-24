@@ -5,6 +5,7 @@ import { DefaultChatTransport } from "ai";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { MAX_MESSAGES, OUT_OF_BUDGET } from "@/lib/chat-limits";
 import { track } from "@/lib/track";
 import { LogoMark } from "./Logo";
 
@@ -53,6 +54,13 @@ function inline(raw: string, key: string): ReactNode[] {
   return out;
 }
 
+function errorText(message: string) {
+  if (message.includes(OUT_OF_BUDGET)) return "The assistant has answered all it can today. It's back tomorrow, and the map and briefs still work.";
+  if (/429|Too many/.test(message)) return "That's a lot of questions. Try again in a few minutes.";
+  if (/too long/i.test(message)) return "That question is too long. Try a shorter one.";
+  return "Something went wrong. Try asking again.";
+}
+
 const LIST_ITEM = /^\s*(?:[-*]|\d+\.) /;
 
 function Markdown({ text }: { text: string }) {
@@ -85,7 +93,13 @@ export function Assistant() {
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const transport = useMemo(
-    () => new DefaultChatTransport({ api: "/api/chat", body: () => ({ search: typeof window !== "undefined" ? window.location.search.slice(1) : "" }) }),
+    () =>
+      new DefaultChatTransport({
+        api: "/api/chat",
+        body: () => ({ search: typeof window !== "undefined" ? window.location.search.slice(1) : "" }),
+        // The assistant only reads the latest messages, so a long chat doesn't resend all of it.
+        prepareSendMessagesRequest: ({ id, messages, body, trigger, messageId }) => ({ body: { ...body, id, trigger, messageId, messages: messages.slice(-MAX_MESSAGES) } }),
+      }),
     [],
   );
   const { messages, sendMessage, status, error, stop } = useChat({ transport });
@@ -182,7 +196,7 @@ export function Assistant() {
           {status === "submitted" && (
             <ul className="steps as-steps"><li className="active"><span className="tick" />Thinking</li></ul>
           )}
-          {error && <p className="as-error">{/429|Too many/.test(String(error.message)) ? "That's a lot of questions. Try again in a few minutes." : "Something went wrong. Try asking again."}</p>}
+          {error && <p className="as-error">{errorText(String(error.message))}</p>}
         </div>
         <form
           className="as-compose"

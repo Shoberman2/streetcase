@@ -24,7 +24,7 @@ The real heat map of every US traffic death from 2020 to 2024, drawn from the sa
 
 ## The panel
 
-Facts first, in a strip of four that never moves: deaths, walking, on bikes and years for a state or place; deaths, walking or biking, fatal crashes and who runs the road for a spot or street. Then the pattern in sentences that name the comparison ("In similar areas nationwide it's 31%"), then who can fix it, then fixes with a track record, each with its FHWA figure and a source link, then every crash in a fold. One primary action, "Make the brief", plus "Copy link".
+Facts first, in a strip of four that never moves: deaths, walking, on bikes and years for a state or place; deaths, walking or biking, fatal crashes and who runs the road for a spot or street. Then the pattern in sentences that name the comparison ("In similar areas nationwide it's 31%"), then who can fix it, then, when there is a pattern, fixes with a track record, each with its FHWA figure and a source link, then every crash in a fold. One primary action, "Make the brief", plus "Copy link".
 
 In Florida, a spot with no deaths but reported crashes gets the same layout with crash facts (crashes, people hurt, seriously hurt, walking or biking) and patterns compared with "similar parts of Florida". A spot with deaths adds an "Every Reported Crash" section under the fatal crashes.
 
@@ -37,7 +37,7 @@ A document, not a web page: letter-sized, printable, black on white, with the ma
 - Show the years and the source wherever totals appear. The methodology page says how many crashes have no location and are left off the map.
 - Never blur observed deaths with modeled risk. StreetCase reports what happened, not a prediction.
 - FHWA figures keep their wording ("up to", the crash type, the setting). A crash reduction is never described as a reduction in deaths.
-- A pattern is only called a pattern when it clearly exceeds the national baseline for similar (urban or rural) areas.
+- A pattern is only called a pattern when it clearly exceeds the national baseline for similar (urban or rural) areas and is unlikely to be chance. Spots with too few crashes to tell say so, list plain counts under "What The Reports Say", and get no suggested fix.
 
 ## Adopted from sector research
 

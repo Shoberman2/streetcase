@@ -1,6 +1,7 @@
 // Every reported crash (not only fatal ones), for states that publish them. Florida is the pilot.
 // Files are written by pipeline/build_crashes.py. Shared by the map, the brief and the assistant.
 import { ownerInfo, pickFixes, type OwnerInfo, type Pattern } from "./analyze";
+import { beatsChance, dropRepeatedDark, isCommonHere, tooFewToTell } from "./chance";
 import type { Countermeasure } from "./countermeasures";
 
 /** States with an all-crash layer, and the years it covers. */
@@ -146,7 +147,9 @@ export type CrashSummary = {
   walkBikeCrashes: number;
   byYear: Record<number, number>;
   urban: boolean;
+  /** Same meaning as in lib/analyze.ts: patterns beat chance, facts are plain counts. */
   patterns: Pattern[];
+  facts: Pattern[];
   owner: OwnerInfo | null;
   fixes: { cm: Countermeasure; because: string }[];
   streets: { name: string; crashes: number; injured: number }[];
@@ -182,22 +185,24 @@ export function summarizeCrashes(list: AnyCrash[], meta: CrashMeta, placeName = 
   for (const y of meta.years) byYear[y] = 0;
   for (const c of list) if (c.year) byYear[c.year] = (byYear[c.year] ?? 0) + 1;
 
-  const small = crashes < 15;
   const patterns: Pattern[] = [];
+  const rest: Pattern[] = [];
   for (const f of FACTORS) {
     const count = list.filter((c) => c.flags & f.bit).length;
-    if (!crashes || count < 2) continue;
+    if (!count) continue;
     const share = count / crashes;
     const usShare = (base[f.base] ?? 0) / Math.max(1, base.crashes ?? 1);
     const lift = usShare > 0 ? share / usShare : 0;
-    const notable = small ? share >= 0.4 && lift >= 1.05 : share >= 0.15 && lift >= 1.2;
-    if (!notable) continue;
-    patterns.push({ id: f.id, count, of: crashes, share, usShare, lift, sentence: f.sentence(count, crashes, pct(usShare)) });
+    const real = beatsChance({ count, of: crashes, baseline: usShare, tested: FACTORS.length });
+    (real ? patterns : rest).push({ id: f.id, count, of: crashes, share, usShare, lift, sentence: f.sentence(count, crashes, pct(usShare)) });
   }
-  const du = patterns.find((p) => p.id === "darkUnlit");
-  const dk = patterns.find((p) => p.id === "dark");
-  if (du && dk) patterns.splice(patterns.indexOf(du.count >= dk.count * 0.6 ? dk : du), 1);
+  dropRepeatedDark(patterns);
   patterns.sort((a, b) => b.lift * Math.sqrt(b.count) - a.lift * Math.sqrt(a.count));
+
+  const facts = tooFewToTell({ crashes, patterns }) ? rest.filter(isCommonHere) : [];
+  dropRepeatedDark(facts);
+  facts.sort((a, b) => b.share - a.share || b.count - a.count);
+  facts.splice(4);
 
   const owners = new Map<number, number>();
   for (const c of list) if (c.owner) owners.set(c.owner, (owners.get(c.owner) ?? 0) + 1);
@@ -233,6 +238,7 @@ export function summarizeCrashes(list: AnyCrash[], meta: CrashMeta, placeName = 
     byYear,
     urban,
     patterns,
+    facts,
     owner,
     fixes,
     streets: [...streetMap.entries()].map(([n, v]) => ({ name: n, ...v })).sort((a, b) => b.crashes - a.crashes).slice(0, 5),
