@@ -50,7 +50,7 @@ export function defaultAsk(r: Resolved, all?: CrashSummary | null) {
   const base = `We ask you to order a road safety review of ${place} this year`;
   return fixes.length
     ? `${base}, and to commit to proven fixes such as ${joinList(fixes)}, with a public timeline for when the work will be done.`
-    : `${base} and to publish a plan, with a timeline, to ${allMode ? "prevent these crashes" : "stop these deaths"}.`;
+    : `${base} and to publish a plan, with a timeline, to ${allMode ? "prevent these crashes" : r.summary.deaths ? "stop these deaths" : "prevent crashes here"}.`;
 }
 
 const TABLE_CAP = 150;
@@ -132,7 +132,8 @@ export function BriefApp() {
     );
   }
   if (error) return <p className="read section">{error}</p>;
-  const waitingForAll = !!r && r.summary.crashes === 0 && ac.status === "loading";
+  // Print and copy only once it is known whether every crash is in, so neither can go out short without saying so.
+  const waitingForAll = !!r && ac.status === "loading";
   if (!r || !nat || waitingForAll) {
     return (
       <div className="read section">
@@ -296,7 +297,7 @@ export function BriefApp() {
           )}
           <span className="brief-credit">
             Map © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors. Red: person walking or on a bike killed. Black: person in a vehicle killed.
-            {showAllLayer && !missing && ` Small light red dots: any reported crash where someone was hurt (${all?.years ?? "2014 to 2018"}). Small grey dots: no one hurt.`}
+            {showAllLayer && allDrawn && ` Small light red dots: any reported crash where someone was hurt (${all?.years ?? "2014 to 2018"}). Small grey dots: no one hurt.`}
           </span>
         </div>
 
