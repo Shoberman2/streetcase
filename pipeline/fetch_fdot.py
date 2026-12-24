@@ -91,10 +91,11 @@ def fetch_year(year, out_dir):
             if got % 50000 < PAGE:
                 log(f"{year}: {got:,} / {expected:,}")
             time.sleep(0.2)  # be gentle with a public server
-    os.replace(tmp, path)
-    log(f"{year}: done, {got:,} rows (service reported {expected:,})")
     if got != expected:
-        log(f"{year}: WARNING row count differs from the service count")
+        # Only a complete year gets its final name: the next run skips years that have one.
+        raise RuntimeError(f"got {got:,} rows but the service reported {expected:,}. Run again to retry this year.")
+    os.replace(tmp, path)
+    log(f"{year}: done, {got:,} rows")
 
 
 def main():
@@ -107,6 +108,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     years = [y for y in range(lo, hi + 1) if not os.path.exists(os.path.join(a.out, f"{y}.ndjson.gz"))]
     pending = list(years)
+    failed = []
 
     def worker():
         while True:
@@ -114,13 +116,20 @@ def main():
                 if not pending:
                     return
                 y = pending.pop(0)
-            fetch_year(y, a.out)
+            try:
+                fetch_year(y, a.out)
+            except Exception as e:
+                failed.append(y)
+                log(f"{y}: FAILED, {e}")
 
     threads = [threading.Thread(target=worker) for _ in range(max(1, min(a.workers, len(years))))]
     for t in threads:
         t.start()
     for t in threads:
         t.join()
+    if failed:
+        log(f"not complete: {', '.join(map(str, sorted(failed)))}")
+        return 1
     log("all years done")
 
 

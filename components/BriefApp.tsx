@@ -160,6 +160,8 @@ export function BriefApp() {
   const allSentence = all
     ? `${r.data.state.name}'s crash reports show ${fmt(all.crashes)} crashes within ${pt?.radius ?? 200} meters from ${all.years}: ${all.injured ? `${fmt(all.injured)} ${all.injured === 1 ? "person" : "people"} hurt, ${all.serious ? `${fmt(all.serious)} of them seriously` : "none seriously"}` : "no one hurt"}${killedClause(all)}.${all.walkBikeCrashes ? ` ${fmt(all.walkBikeCrashes)} of the crashes involved someone walking or on a bike.` : ""}`
     : "";
+  // Said in print and in the email too: whoever gets the brief can't tell otherwise.
+  const missing = ac.status === "error" ? `${r.data.state.name}'s full crash records did not load, so this brief only covers deaths.` : "";
   const center: [number, number] = r.sel.kind === "near" ? [r.sel.lon, r.sel.lat] : r.spot ? [r.spot.lon, r.spot.lat] : r.center;
 
   function emailText() {
@@ -175,6 +177,7 @@ export function BriefApp() {
       few ? fewNote((a ?? s).crashes) : facts.length ? "Also in the reports:" : null,
       ...facts.map((p) => `- ${p.sentence}`),
       !a && all ? `\n${allSentence}` : "",
+      missing && `\n${missing}`,
       "",
       owner ? owner.sentence : "",
       "",
@@ -293,7 +296,7 @@ export function BriefApp() {
           )}
           <span className="brief-credit">
             Map © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors. Red: person walking or on a bike killed. Black: person in a vehicle killed.
-            {showAllLayer && ` Small light red dots: any reported crash where someone was hurt (${all?.years ?? "2014 to 2018"}). Small grey dots: no one hurt.`}
+            {showAllLayer && !missing && ` Small light red dots: any reported crash where someone was hurt (${all?.years ?? "2014 to 2018"}). Small grey dots: no one hurt.`}
           </span>
         </div>
 
@@ -312,6 +315,7 @@ export function BriefApp() {
             <div><dt>Runs the road</dt><dd className="txt">{s.owner ? s.owner.label : "Unclear"}</dd></div>
           </dl>
         )}
+        {missing && <p className="brief-note" role="status">{missing}<span className="no-print"> Reload to try again.</span></p>}
         {a && <p className="brief-note">{allSentence} No one was killed here from {s.firstYear} to {s.lastYear} in federal death records.</p>}
 
         {patterns.length > 0 && (
