@@ -61,10 +61,13 @@ test("no highway is named after a side road or a lane, and nothing is left witho
     const streets = d.places.flatMap((p) => p.streets);
     for (const x of [...d.spots, ...streets]) assert.ok(x.name, d.state.abbr);
     // Where on a highway a crash was, by direction, mile marker or section number, is never its name.
-    for (const x of [...d.spots, ...streets]) assert.doesNotMatch(x.name, /(^|& )([NSEW]b|\d+|[A-Z]\d*|(North|South|East|West)(bound)?|[^&]*\b(Mm|Mp|Mile ?(Marker|Post)) ?\d[^&]*) \(/, d.state.abbr);
-    // A few crashes can really all be on a service road. A whole highway is not.
-    for (const t of streets.filter((x) => x.highway && x.crashes >= 5)) assert.doesNotMatch(t.name, /^(Reversible|Frontage|Frontage Rd|Svc Rd|Service Road|Hov (Lane|Ln)|Outer Rd) \(/);
+    for (const x of [...d.spots, ...streets]) assert.doesNotMatch(x.name, /(^|& )([NSEW]b|\d+[A-Z]?( [NSEW]b?)?|[A-Z][A-Za-z]?\d+|(North|South|East|West)(bound)?|[^&]*\b(Mm|Mp|Mile ?(Marker|Post)) ?\d[^&]*) \(/, d.state.abbr);
+    // A few crashes can really all be on a service road. A whole highway is not, and one misspelled report does not make it so.
+    for (const t of streets.filter((x) => x.highway && x.crashes >= 5)) assert.doesNotMatch(t.name, /^(Reversible|Frontage|Fraontage|Frontage Rd|Svc Rd|Sv Rd|Service Road|Hov (Lane|Ln)|Outer Rd|Sb Expy) \(/);
   }
+  // A letter can be part of the route: I-69C is not I-69, and US-14A is not US-14.
+  assert.ok(findPlace(state("TX"), "TX-ci-edinburg")!.streets.some((t) => t.name === "C (I-69)"));
+  assert.ok(findPlace(state("SD"), "SD-co-lawrence-county")!.streets.some((t) => t.name === "A (US-14)"));
 });
 
 test("merging places loses no crash", () => {

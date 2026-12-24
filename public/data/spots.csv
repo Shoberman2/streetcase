@@ -20,7 +20,7 @@ MI-1,18,1,SR-10 ramp & John C Lodge Fwy Ramp 105A,Detroit,MI,42.40529,-83.16044,
 FL-5,19,5,N Ridgewood Ave (US-1) & Mason Ave (CR-430),Daytona Beach,FL,29.22659,-81.03124,7,8,1,0,0,https://streetcase.vercel.app/map?spot=FL-5
 TX-4,20,4,Tx Hill Country Trl (I-410) & Fredericksburg Rd,San Antonio,TX,29.49471,-98.5542,7,8,6,0,1,https://streetcase.vercel.app/map?spot=TX-4
 AZ-1,21,1,US-93 & Tony Ave,Kingman,AZ,35.68416,-114.46795,6,8,0,0,0,https://streetcase.vercel.app/map?spot=AZ-1
-GA-2,22,2,85 Nb (I-75) & Route 128903,Atlanta,GA,33.72258,-84.39438,6,8,1,0,1,https://streetcase.vercel.app/map?spot=GA-2
+GA-2,22,2,I-75 & Route 128903,Atlanta,GA,33.72258,-84.39438,6,8,1,0,1,https://streetcase.vercel.app/map?spot=GA-2
 IL-1,23,1,I-57,Chicago,IL,41.71365,-87.65097,6,8,2,0,1,https://streetcase.vercel.app/map?spot=IL-1
 TN-4,24,4,S Third St (US-61) & Weaver Rd,Memphis,TN,35.01214,-90.09669,6,8,0,0,0,https://streetcase.vercel.app/map?spot=TN-4
 WA-1,25,1,SR-99 & Airport Rd,Everett,WA,47.8898,-122.25839,6,8,6,0,0,https://streetcase.vercel.app/map?spot=WA-1
@@ -162,7 +162,7 @@ FL-26,160,26,Federal Hwy (US-1) & 13th St,Fort Lauderdale,FL,26.10468,-80.1369,5
 FL-27,161,27,SR-809,Palm Beach County,FL,26.64762,-80.11233,5,6,3,1,0,https://streetcase.vercel.app/map?spot=FL-27
 FL-28,162,28,W Colonial Dr (SR-50) & Powers Dr,Orange County,FL,28.55191,-81.46678,5,6,6,0,0,https://streetcase.vercel.app/map?spot=FL-28
 GA-11,163,11,CR-610 & I-20,Lithonia,GA,33.70289,-84.15408,5,6,3,0,0,https://streetcase.vercel.app/map?spot=GA-11
-GA-12,164,12,85 Sb Expy (I-75) & Fulton St,Atlanta,GA,33.74214,-84.39183,5,6,1,0,1,https://streetcase.vercel.app/map?spot=GA-12
+GA-12,164,12,I-75 & Fulton St,Atlanta,GA,33.74214,-84.39183,5,6,1,0,1,https://streetcase.vercel.app/map?spot=GA-12
 GA-13,165,13,Nb Chamblee Tucker Rd (I-85),Atlanta,GA,33.87902,-84.27257,5,6,3,0,1,https://streetcase.vercel.app/map?spot=GA-13
 IL-4,166,4,Harrison St & Independence Blvd,Chicago,IL,41.87334,-87.72004,5,6,2,1,0,https://streetcase.vercel.app/map?spot=IL-4
 IL-5,167,5,Wb To 47th St (I-94),Chicago,IL,41.80579,-87.63146,5,6,2,0,1,https://streetcase.vercel.app/map?spot=IL-5
@@ -464,7 +464,7 @@ TX-69,462,69,McAlister (US-281),San Antonio,TX,29.46605,-98.47382,4,5,2,0,1,http
 TX-70,463,70,I-10 & Hausman Rd,San Antonio,TX,29.57419,-98.59451,4,5,0,0,1,https://streetcase.vercel.app/map?spot=TX-70
 TX-71,464,71,Gateway North (US-54) & Edge Of Texas,El Paso,TX,32.00121,-106.32674,4,5,0,0,0,https://streetcase.vercel.app/map?spot=TX-71
 TX-72,465,72,US-271 & CR-4114,Pittsburg,TX,33.03185,-94.96173,4,5,1,0,0,https://streetcase.vercel.app/map?spot=TX-72
-TX-73,466,73,Svrd (I-35) & 7th St,Austin,TX,30.26528,-97.73451,4,5,1,0,0,https://streetcase.vercel.app/map?spot=TX-73
+TX-73,466,73,I-35 & 7th St,Austin,TX,30.26528,-97.73451,4,5,1,0,0,https://streetcase.vercel.app/map?spot=TX-73
 TX-74,467,74,Rl Thornton Fwy (I-30) & Good Latimer Expy,Dallas,TX,32.77834,-96.78257,4,5,1,0,1,https://streetcase.vercel.app/map?spot=TX-74
 TX-75,468,75,I-10 & Freeport St,Harris County,TX,29.77069,-95.17778,4,5,2,0,1,https://streetcase.vercel.app/map?spot=TX-75
 TX-76,469,76,US-75 & Plano Pkwy,Plano,TX,33.00439,-96.7076,4,5,0,0,1,https://streetcase.vercel.app/map?spot=TX-76
@@ -641,7 +641,7 @@ CA-148,639,148,E Santa Clara St & N 10th St,San Jose,CA,37.34089,-121.88082,4,4,
 CA-149,640,149,US-101 & Via Ferrari,San Jose,CA,37.33541,-121.84952,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-149
 CA-150,641,150,I-80 & Oliver Rd,Fairfield,CA,38.25313,-122.06688,4,4,2,1,1,https://streetcase.vercel.app/map?spot=CA-150
 CA-151,642,151,Compton Blvd & S Lime Ave,Los Angeles County,CA,33.89589,-118.19239,4,4,3,0,0,https://streetcase.vercel.app/map?spot=CA-151
-CA-152,643,152,San Diego Fwy (I-405),Hawthorne,CA,33.91722,-118.36977,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-152
+CA-152,643,152,I-405,Hawthorne,CA,33.91722,-118.36977,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-152
 CA-153,644,153,1st St & Harbor Blvd,Santa Ana,CA,33.7452,-117.91874,4,4,2,1,0,https://streetcase.vercel.app/map?spot=CA-153
 CA-154,645,154,Santa Ana Freeway (US-101),Los Angeles,CA,34.0537,-118.23492,4,4,3,0,1,https://streetcase.vercel.app/map?spot=CA-154
 CA-155,646,155,I-605 ramp & SR-60,Industry,CA,34.03284,-118.02588,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-155
@@ -652,7 +652,7 @@ CA-159,650,159,SR-60 & I-215,Riverside,CA,33.94373,-117.2903,4,4,0,0,1,https://s
 CA-160,651,160,Florence Ave & Figueroa St,Los Angeles,CA,33.97443,-118.28225,4,4,3,0,0,https://streetcase.vercel.app/map?spot=CA-160
 CA-161,652,161,Sonoma Bl (SR-29) & Yolano Dr,Vallejo,CA,38.13175,-122.25596,4,4,4,0,0,https://streetcase.vercel.app/map?spot=CA-161
 CA-162,653,162,I-805 ramp,San Diego,CA,32.7131,-117.102,4,4,0,0,1,https://streetcase.vercel.app/map?spot=CA-162
-CA-163,654,163,Golden State Hwy (SR-99),San Joaquin County,CA,37.99757,-121.25494,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-163
+CA-163,654,163,SR-99,San Joaquin County,CA,37.99757,-121.25494,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-163
 CA-164,655,164,Blackstone Ave & Magill Ave,Fresno,CA,36.83677,-119.79027,4,4,1,1,0,https://streetcase.vercel.app/map?spot=CA-164
 CA-165,656,165,Vineland Ave & Vineland Av,Los Angeles,CA,34.19732,-118.37033,4,4,2,0,0,https://streetcase.vercel.app/map?spot=CA-165
 CA-166,657,166,Manchester Ave (SR-42) & Cimarron St,Los Angeles,CA,33.95999,-118.31608,4,4,3,1,0,https://streetcase.vercel.app/map?spot=CA-166
@@ -840,7 +840,7 @@ KY-8,838,8,Eastern Parkway (US-60) & Barret Ave,Louisville,KY,38.2264,-85.72094,
 KY-9,839,9,W High St (US-60) & Oliver Lewis Way (SR-922),Lexington-Fayette,KY,38.05053,-84.50802,4,4,0,1,0,https://streetcase.vercel.app/map?spot=KY-9
 KY-10,840,10,W Broadway & S 35th St,Louisville,KY,38.24999,-85.80901,4,4,3,0,0,https://streetcase.vercel.app/map?spot=KY-10
 LA-12,841,12,US-90 & Alcee Fortier Blvd,New Orleans,LA,30.03633,-89.91185,4,4,2,0,0,https://streetcase.vercel.app/map?spot=LA-12
-LA-13,842,13,US-61 & Atkinson,Baton Rouge,LA,30.45017,-91.16007,4,4,4,0,0,https://streetcase.vercel.app/map?spot=LA-13
+LA-13,842,13,X (US-61) & Atkinson,Baton Rouge,LA,30.45017,-91.16007,4,4,4,0,0,https://streetcase.vercel.app/map?spot=LA-13
 LA-14,843,14,I-10 & Ray Ave,New Orleans,LA,30.01057,-90.0128,4,4,1,0,1,https://streetcase.vercel.app/map?spot=LA-14
 LA-15,844,15,SR-67 & SR-3006,Baker,LA,30.57445,-91.12846,4,4,3,0,0,https://streetcase.vercel.app/map?spot=LA-15
 LA-16,845,16,I-12,Baton Rouge,LA,30.418,-91.1062,4,4,1,0,1,https://streetcase.vercel.app/map?spot=LA-16
@@ -978,11 +978,11 @@ TN-50,976,50,Unnamed road,Memphis,TN,35.10941,-90.01561,4,4,0,0,0,https://street
 TN-51,977,51,70 SR-1 Summer Ave (US-64) & White Station Rd,Memphis,TN,35.1533,-89.88831,4,4,2,0,0,https://streetcase.vercel.app/map?spot=TN-51
 TN-52,978,52,SR-46 & E Christy Dr,Dickson,TN,36.02248,-87.33949,4,4,4,0,0,https://streetcase.vercel.app/map?spot=TN-52
 TN-53,979,53,Thomas St (US-51) & Whitney Ave,Memphis,TN,35.2101,-90.03262,4,4,1,0,0,https://streetcase.vercel.app/map?spot=TN-53
-TX-87,980,87,Sv Rd (I-45) & Greens Rd,Houston,TX,29.94903,-95.41718,4,4,1,0,1,https://streetcase.vercel.app/map?spot=TX-87
+TX-87,980,87,I-45 & Greens Rd,Houston,TX,29.94903,-95.41718,4,4,1,0,1,https://streetcase.vercel.app/map?spot=TX-87
 TX-88,981,88,I-35 & I-35W,Fort Worth,TX,32.8794,-97.31727,4,4,1,0,1,https://streetcase.vercel.app/map?spot=TX-88
 TX-89,982,89,US-90,San Antonio,TX,29.40063,-98.53533,4,4,1,0,1,https://streetcase.vercel.app/map?spot=TX-89
 TX-90,983,90,Svc Rd/Katy Fwy (I-10) & Gessner Dr,Houston,TX,29.78397,-95.5435,4,4,1,0,0,https://streetcase.vercel.app/map?spot=TX-90
-TX-91,984,91,SR-281 loop,Longview,TX,32.52858,-94.70219,4,4,1,0,0,https://streetcase.vercel.app/map?spot=TX-91
+TX-91,984,91,Lp (SR-281),Longview,TX,32.52858,-94.70219,4,4,1,0,0,https://streetcase.vercel.app/map?spot=TX-91
 TX-92,985,92,I-35W ramp & I-820,Fort Worth,TX,32.66792,-97.32103,4,4,1,0,0,https://streetcase.vercel.app/map?spot=TX-92
 TX-93,986,93,I-20 & Beltline Rd,Balch Springs,TX,32.70445,-96.58603,4,4,0,0,0,https://streetcase.vercel.app/map?spot=TX-93
 TX-94,987,94,Westheimer Rd (FM 1093) & Old Farm Rd,Houston,TX,29.73754,-95.51055,4,4,4,0,0,https://streetcase.vercel.app/map?spot=TX-94
@@ -1025,7 +1025,7 @@ TX-130,1023,130,R L Thornton Fwy (I-35) & Rl Thornton Fwy (I-35E),Dallas,TX,32.7
 TX-131,1024,131,Culebra Rd & Ingram Rd,San Antonio,TX,29.45803,-98.63735,4,4,2,0,0,https://streetcase.vercel.app/map?spot=TX-131
 TX-132,1025,132,I-35 & 11th St,Austin,TX,30.26969,-97.73307,4,4,2,0,1,https://streetcase.vercel.app/map?spot=TX-132
 TX-133,1026,133,I-10 & SR-375,El Paso,TX,31.76068,-106.50442,4,4,4,0,1,https://streetcase.vercel.app/map?spot=TX-133
-TX-134,1027,134,I-45 ramp & Loop Frontage/Sam Houston (SR-8),Houston,TX,29.9399,-95.41227,4,4,0,0,0,https://streetcase.vercel.app/map?spot=TX-134
+TX-134,1027,134,I-45 ramp & SR-8,Houston,TX,29.9399,-95.41227,4,4,0,0,0,https://streetcase.vercel.app/map?spot=TX-134
 TX-135,1028,135,Frontage/Airport Fwy (SR-183) & Frontage/Walton Walker (SR-12),Irving,TX,32.83701,-96.91486,4,4,2,0,1,https://streetcase.vercel.app/map?spot=TX-135
 TX-136,1029,136,I-45,Houston,TX,29.75099,-95.37346,4,4,1,0,1,https://streetcase.vercel.app/map?spot=TX-136
 TX-137,1030,137,Alief Clodine Rd,Harris County,TX,29.71162,-95.63372,4,4,2,0,0,https://streetcase.vercel.app/map?spot=TX-137
@@ -1349,7 +1349,7 @@ TX-202,1347,202,Beechnut St & Wilcrest Dr,Houston,TX,29.68826,-95.56949,3,4,2,0,
 TX-203,1348,203,Hollyhock Ave (FM 554) & Cottonwood Rd,Ector County,TX,32.00694,-102.3706,3,4,0,0,0,https://streetcase.vercel.app/map?spot=TX-203
 TX-204,1349,204,Lp Mopac Expy (SR-1) & Lp Capital Of Texas Hwy (SR-360),Austin,TX,30.39092,-97.73372,3,4,1,0,1,https://streetcase.vercel.app/map?spot=TX-204
 TX-205,1350,205,Purple Heart Trl (I-35) & CR-234,San Marcos,TX,29.82879,-97.98452,3,4,0,0,1,https://streetcase.vercel.app/map?spot=TX-205
-TX-206,1351,206,US-84,Nolan County,TX,32.45301,-100.55227,3,4,0,0,0,https://streetcase.vercel.app/map?spot=TX-206
+TX-206,1351,206,J (US-84),Nolan County,TX,32.45301,-100.55227,3,4,0,0,0,https://streetcase.vercel.app/map?spot=TX-206
 TX-207,1352,207,SR-158 & CR-1135,Midland County,TX,31.9646,-101.97382,3,4,0,0,0,https://streetcase.vercel.app/map?spot=TX-207
 TX-208,1353,208,FM 1716,Rusk County,TX,32.34025,-94.63306,3,4,0,0,0,https://streetcase.vercel.app/map?spot=TX-208
 TX-209,1354,209,I-410 & I 410 Service Rd,San Antonio,TX,29.52058,-98.51317,3,4,0,0,1,https://streetcase.vercel.app/map?spot=TX-209
@@ -1559,7 +1559,7 @@ CA-293,1557,293,Huntington Dr & Portola Ave,Los Angeles,CA,34.08946,-118.17053,3
 CA-294,1558,294,Byron Hwy & J-4,Contra Costa County,CA,37.83513,-121.60927,3,3,0,0,0,https://streetcase.vercel.app/map?spot=CA-294
 CA-295,1559,295,I-80,Hercules,CA,38.02599,-122.25937,3,3,1,0,1,https://streetcase.vercel.app/map?spot=CA-295
 CA-296,1560,296,Monte Vista Ave & Richton St,Montclair,CA,34.09487,-117.6984,3,3,0,1,0,https://streetcase.vercel.app/map?spot=CA-296
-CA-297,1561,297,SR-57 ramp,Placentia,CA,33.86306,-117.87784,3,3,0,0,1,https://streetcase.vercel.app/map?spot=CA-297
+CA-297,1561,297,SR-57,Placentia,CA,33.86306,-117.87784,3,3,0,0,1,https://streetcase.vercel.app/map?spot=CA-297
 CA-298,1562,298,SR-74 & Riverside St,Lake Elsinore,CA,33.71112,-117.31212,3,3,0,0,0,https://streetcase.vercel.app/map?spot=CA-298
 CA-299,1563,299,Mission Blvd & Wineville Rd,Jurupa Valley,CA,34.02454,-117.54125,3,3,1,0,0,https://streetcase.vercel.app/map?spot=CA-299
 CA-300,1564,300,I-5,Los Angeles,CA,34.22754,-118.39058,3,3,2,0,1,https://streetcase.vercel.app/map?spot=CA-300
@@ -2450,7 +2450,7 @@ LA-29,2448,29,US-61 & US-61X,Baton Rouge,LA,30.45118,-91.12936,3,3,3,0,0,https:/
 LA-30,2449,30,SR-73 & SR-3064,Baton Rouge,LA,30.41935,-91.09609,3,3,0,0,0,https://streetcase.vercel.app/map?spot=LA-30
 LA-31,2450,31,SR-511 & SR-523,Shreveport,LA,32.44196,-93.74599,3,3,3,0,0,https://streetcase.vercel.app/map?spot=LA-31
 LA-32,2451,32,I-12 & Oneal Lane,Baton Rouge,LA,30.44299,-91.00692,3,3,0,0,1,https://streetcase.vercel.app/map?spot=LA-32
-LA-33,2452,33,US-90 & Terry Parkway,Gretna,LA,29.92571,-90.04011,3,3,1,0,0,https://streetcase.vercel.app/map?spot=LA-33
+LA-33,2452,33,Z (US-90) & Terry Parkway,Gretna,LA,29.92571,-90.04011,3,3,1,0,0,https://streetcase.vercel.app/map?spot=LA-33
 LA-34,2453,34,US-61 & Prescott Rd,Baton Rouge,LA,30.4884,-91.12121,3,3,2,0,0,https://streetcase.vercel.app/map?spot=LA-34
 LA-35,2454,35,SR-431 & SR-341,Ascension County,LA,30.28548,-90.85396,3,3,0,0,0,https://streetcase.vercel.app/map?spot=LA-35
 LA-36,2455,36,I-20,Bienville County,LA,32.5619,-93.15051,3,3,0,0,1,https://streetcase.vercel.app/map?spot=LA-36
@@ -2466,9 +2466,9 @@ LA-45,2464,45,SR-1,Shreveport,LA,32.50549,-93.73863,3,3,0,0,0,https://streetcase
 LA-46,2465,46,SR-67 & Hollywood St,Baton Rouge,LA,30.50004,-91.15235,3,3,3,0,0,https://streetcase.vercel.app/map?spot=LA-46
 LA-47,2466,47,I-10 & I-10 Service Road,New Orleans,LA,30.0297,-89.99389,3,3,1,0,1,https://streetcase.vercel.app/map?spot=LA-47
 LA-48,2467,48,SR-3025 & Bertrand Blvd,Lafayette,LA,30.21451,-92.04666,3,3,0,1,0,https://streetcase.vercel.app/map?spot=LA-48
-LA-49,2468,49,US-90,New Orleans,LA,29.93474,-90.03773,3,3,0,0,1,https://streetcase.vercel.app/map?spot=LA-49
+LA-49,2468,49,Z (US-90),New Orleans,LA,29.93474,-90.03773,3,3,0,0,1,https://streetcase.vercel.app/map?spot=LA-49
 LA-50,2469,50,Bourbon St & Iberville Street,New Orleans,LA,29.95396,-90.06934,3,3,3,0,0,https://streetcase.vercel.app/map?spot=LA-50
-LA-51,2470,51,US-90 & Westbank Expy (SR-23),Gretna,LA,29.91345,-90.05037,3,3,2,0,1,https://streetcase.vercel.app/map?spot=LA-51
+LA-51,2470,51,Z (US-90) & Westbank Expy (SR-23),Gretna,LA,29.91345,-90.05037,3,3,2,0,1,https://streetcase.vercel.app/map?spot=LA-51
 LA-52,2471,52,I-12 & Drusilla Lane,Baton Rouge,LA,30.4187,-91.08757,3,3,0,0,1,https://streetcase.vercel.app/map?spot=LA-52
 LA-53,2472,53,SR-1 & W 57th Street,Lafourche County,LA,29.53285,-90.33663,3,3,0,0,0,https://streetcase.vercel.app/map?spot=LA-53
 LA-54,2473,54,Clyde Fant Memorial Pkwy & Island Park Blvd,Shreveport,LA,32.46867,-93.68729,3,3,0,0,0,https://streetcase.vercel.app/map?spot=LA-54
@@ -2660,7 +2660,7 @@ NV-35,2658,35,I-80 & Sparks Blvd,Washoe County,NV,39.52806,-119.7161,3,3,2,0,1,h
 NV-36,2659,36,US-50 & US-95A,Silver Springs,NV,39.41619,-119.22496,3,3,0,0,0,https://streetcase.vercel.app/map?spot=NV-36
 NV-37,2660,37,SR-592 & Lindell Rd,Clark County,NV,36.11504,-115.21641,3,3,1,0,0,https://streetcase.vercel.app/map?spot=NV-37
 NV-38,2661,38,S Las Vegas Blvd & Agate Ave,Clark County,NV,36.02463,-115.17237,3,3,0,0,0,https://streetcase.vercel.app/map?spot=NV-38
-NV-39,2662,39,I-15 ramp & Sahara Ave (SR-589),Clark County,NV,36.14536,-115.16987,3,3,2,0,1,https://streetcase.vercel.app/map?spot=NV-39
+NV-39,2662,39,I-15 & Sahara Ave (SR-589),Clark County,NV,36.14536,-115.16987,3,3,2,0,1,https://streetcase.vercel.app/map?spot=NV-39
 NV-40,2663,40,W Charleston Blvd,Las Vegas,NV,36.15906,-115.27734,3,3,1,0,0,https://streetcase.vercel.app/map?spot=NV-40
 NV-41,2664,41,E Charleston Blvd & S 10th St,Las Vegas,NV,36.15885,-115.14023,3,3,3,0,0,https://streetcase.vercel.app/map?spot=NV-41
 NV-42,2665,42,SR-592 & S Decatur Blvd,Clark County,NV,36.11583,-115.20876,3,3,0,0,0,https://streetcase.vercel.app/map?spot=NV-42
@@ -2983,7 +2983,7 @@ SC-45,2981,45,US-17,Berkeley County,SC,33.28853,-79.82135,3,3,0,0,0,https://stre
 SC-46,2982,46,S Kings Hwy (US-17) & 16th Ave S (SSR-200),Myrtle Beach,SC,33.67582,-78.90444,3,3,2,0,0,https://streetcase.vercel.app/map?spot=SC-46
 SC-47,2983,47,N Hwy 52 (US-17) & Rembert C Dennis Blvd (SR-1094),Moncks Corner,SC,33.20854,-79.98297,3,3,2,0,0,https://streetcase.vercel.app/map?spot=SC-47
 SC-48,2984,48,Jefferson Davis Hwy (US-1),North Augusta,SC,33.48419,-81.94613,3,3,1,0,0,https://streetcase.vercel.app/map?spot=SC-48
-SD-1,2985,1,US-14 & US-14A,Lawrence County,SD,44.33217,-103.78873,3,3,0,0,0,https://streetcase.vercel.app/map?spot=SD-1
+SD-1,2985,1,A (US-14) & US-14A,Lawrence County,SD,44.33217,-103.78873,3,3,0,0,0,https://streetcase.vercel.app/map?spot=SD-1
 TN-64,2986,64,Shelby Dr (SR-175),Memphis,TN,35.02065,-89.93837,3,3,2,0,0,https://streetcase.vercel.app/map?spot=TN-64
 TN-65,2987,65,Lamar Ave (US-78) & Private Drive,Memphis,TN,35.08878,-89.96483,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TN-65
 TN-66,2988,66,Jackson Ave (SR-14) & N McConnel St,Memphis,TN,35.15802,-89.97675,3,3,2,0,0,https://streetcase.vercel.app/map?spot=TN-66
@@ -3057,7 +3057,7 @@ TX-216,3055,216,SR-146 & FM 519,Texas City,TX,29.35826,-94.94584,3,3,0,0,0,https
 TX-217,3056,217,Purple Heart Trl (I-35),Austin,TX,30.22295,-97.7478,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-217
 TX-218,3057,218,North Fwy (I-45) & I45 Frontage,Houston,TX,29.83323,-95.38409,3,3,3,0,1,https://streetcase.vercel.app/map?spot=TX-218
 TX-219,3058,219,Westheimer Rd (FM 1093) & Voss Rd,Houston,TX,29.73755,-95.50109,3,3,2,0,0,https://streetcase.vercel.app/map?spot=TX-219
-TX-220,3059,220,Airport Fwy (SR-121) & SR-183,Bedford,TX,32.83673,-97.1305,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-220
+TX-220,3059,220,SR-121 & SR-183,Bedford,TX,32.83673,-97.1305,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-220
 TX-221,3060,221,Division Ave & Pleasanton Rd,San Antonio,TX,29.37964,-98.50428,3,3,1,0,0,https://streetcase.vercel.app/map?spot=TX-221
 TX-222,3061,222,Julius Schepps Fwy (I-45) & Good Latimer Expy,Dallas,TX,32.77588,-96.78019,3,3,0,1,1,https://streetcase.vercel.app/map?spot=TX-222
 TX-223,3062,223,Jensen Dr & Turner Dr,Houston,TX,29.8487,-95.34278,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-223
@@ -3099,7 +3099,7 @@ TX-258,3097,258,Fuqua St & Beamer Rd,Houston,TX,29.61135,-95.22895,3,3,1,0,0,htt
 TX-259,3098,259,East Fwy (I-10),Houston,TX,29.77378,-95.23662,3,3,2,0,1,https://streetcase.vercel.app/map?spot=TX-259
 TX-260,3099,260,I-610 & Alabama St,Houston,TX,29.7384,-95.45879,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-260
 TX-261,3100,261,SR-6,Fort Bend County,TX,29.68095,-95.64352,3,3,2,0,0,https://streetcase.vercel.app/map?spot=TX-261
-TX-262,3101,262,Svrd (I-40) & Soncy Rd,Amarillo,TX,35.18731,-101.93752,3,3,0,0,1,https://streetcase.vercel.app/map?spot=TX-262
+TX-262,3101,262,I-40 & Soncy Rd,Amarillo,TX,35.18731,-101.93752,3,3,0,0,1,https://streetcase.vercel.app/map?spot=TX-262
 TX-263,3102,263,Northwest Hwy (SR-12) & Lombardy Ln,Dallas,TX,32.8635,-96.89687,3,3,1,0,0,https://streetcase.vercel.app/map?spot=TX-263
 TX-264,3103,264,I-10 & SR-304,Gonzales County,TX,29.65885,-97.41437,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-264
 TX-265,3104,265,I-30,Garland,TX,32.84166,-96.59174,3,3,2,0,1,https://streetcase.vercel.app/map?spot=TX-265
@@ -3111,7 +3111,7 @@ TX-270,3109,270,Spur/Decker Dr (SR-330) & Airhart Dr,Baytown,TX,29.74869,-94.987
 TX-271,3110,271,I-10 & I10 Frontage,Houston,TX,29.78503,-95.60431,3,3,0,0,1,https://streetcase.vercel.app/map?spot=TX-271
 TX-272,3111,272,Business/Tomball Pkwy (US-249) & Hirschfield Rd,Tomball,TX,30.08287,-95.63071,3,3,2,1,0,https://streetcase.vercel.app/map?spot=TX-272
 TX-273,3112,273,Purple Heart Trl (I-35),Temple,TX,31.11701,-97.35396,3,3,2,0,1,https://streetcase.vercel.app/map?spot=TX-273
-TX-274,3113,274,Sv Rd (I-35) & Business/SR-46 (BI-35),New Braunfels,TX,29.69606,-98.10005,3,3,0,0,1,https://streetcase.vercel.app/map?spot=TX-274
+TX-274,3113,274,I-35 & Business/SR-46 (BI-35),New Braunfels,TX,29.69606,-98.10005,3,3,0,0,1,https://streetcase.vercel.app/map?spot=TX-274
 TX-275,3114,275,Stemmons Fwy (I-35),Dallas,TX,32.89441,-96.89817,3,3,0,0,1,https://streetcase.vercel.app/map?spot=TX-275
 TX-276,3115,276,Illinois Ave & Hampton Rd,Dallas,TX,32.72077,-96.85709,3,3,3,0,0,https://streetcase.vercel.app/map?spot=TX-276
 TX-277,3116,277,SR-87 & 37th,Galveston,TX,29.29589,-94.80796,3,3,0,1,0,https://streetcase.vercel.app/map?spot=TX-277
@@ -3129,8 +3129,8 @@ TX-288,3127,288,Ben White Blvd (SR-71) & E Ben White Blvd Svrd Eb Blvd,Austin,TX
 TX-289,3128,289,Loop Military Dr (SR-13) & Five Palms Dr,San Antonio,TX,29.37749,-98.61421,3,3,2,0,0,https://streetcase.vercel.app/map?spot=TX-289
 TX-290,3129,290,Lyndon B Johnson Fwy (I-635),Dallas,TX,32.92594,-96.827,3,3,0,0,1,https://streetcase.vercel.app/map?spot=TX-290
 TX-291,3130,291,I-35 & Thousand Oaks Dr,San Antonio,TX,29.53276,-98.38987,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-291
-TX-292,3131,292,US-190,Bell County,TX,31.00972,-97.29681,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-292
-TX-293,3132,293,US-183 & Svrd (SR-45),Travis County,TX,30.08119,-97.69241,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-293
+TX-292,3131,292,J (US-190),Bell County,TX,31.00972,-97.29681,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-292
+TX-293,3132,293,US-183 & SR-45,Travis County,TX,30.08119,-97.69241,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-293
 TX-294,3133,294,42nd St (SR-191) & Tanglewood Ln,Odessa,TX,31.89165,-102.34232,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-294
 TX-295,3134,295,Lp Svrd/Sam Houston Pky (SR-8) & Lake Houston Pkwy,Harris County,TX,29.89639,-95.20363,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-295
 TX-296,3135,296,I-45 ramp & I45 Frontage,Houston,TX,29.62375,-95.22453,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-296
@@ -3240,7 +3240,7 @@ TX-399,3238,399,Mesa St (SR-20) & Kern Dr,El Paso,TX,31.78217,-106.50527,3,3,2,0
 TX-400,3239,400,Zarzamora St & Monterey St,San Antonio,TX,29.42593,-98.52685,3,3,0,1,0,https://streetcase.vercel.app/map?spot=TX-400
 TX-401,3240,401,I-410 & I410 Frontage,San Antonio,TX,29.51584,-98.43717,3,3,0,1,1,https://streetcase.vercel.app/map?spot=TX-401
 TX-402,3241,402,Telephone Rd (SR-35) & Swiftwater Ln,Houston,TX,29.61979,-95.28534,3,3,3,0,0,https://streetcase.vercel.app/map?spot=TX-402
-TX-403,3242,403,Sv Rd (I-45) & SR-105,Conroe,TX,30.31568,-95.47198,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-403
+TX-403,3242,403,I-45 & SR-105,Conroe,TX,30.31568,-95.47198,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-403
 TX-404,3243,404,Bastrop Hwy Nb (US-183) & Loop Airport Blvd (SR-111),Austin,TX,30.24879,-97.69079,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-404
 TX-405,3244,405,Kirkwood Rd & Meadowglen Ln,Houston,TX,29.73494,-95.58873,3,3,2,1,0,https://streetcase.vercel.app/map?spot=TX-405
 TX-406,3245,406,East Fwy (I-10),Houston,TX,29.77369,-95.25089,3,3,2,0,1,https://streetcase.vercel.app/map?spot=TX-406
@@ -3274,7 +3274,7 @@ TX-433,3272,433,Flores St & White Ave,San Antonio,TX,29.36558,-98.4947,3,3,2,0,0
 TX-434,3273,434,Svrd/Monarch Hwy (I-35) & SR-218,Live Oak,TX,29.56247,-98.33943,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-434
 TX-435,3274,435,I-35W & South Fwy (I-35),Fort Worth,TX,32.74245,-97.31969,3,3,0,0,1,https://streetcase.vercel.app/map?spot=TX-435
 TX-436,3275,436,Stemmons Fwy (I-35) & Fwy (I-35E),Dallas,TX,32.80635,-96.83989,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-436
-TX-437,3276,437,Svrd (I-30),Fort Worth,TX,32.73615,-97.43699,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-437
+TX-437,3276,437,I-30,Fort Worth,TX,32.73615,-97.43699,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-437
 TX-438,3277,438,I-10 ramp & Lyons Ave,Houston,TX,29.77561,-95.2972,3,3,2,0,1,https://streetcase.vercel.app/map?spot=TX-438
 TX-439,3278,439,Lp/Walton Walker Blvd (SR-12),Dallas,TX,32.77931,-96.91721,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-439
 TX-440,3279,440,Palm Valley Blvd (US-79),Round Rock,TX,30.51737,-97.66078,3,3,2,0,0,https://streetcase.vercel.app/map?spot=TX-440
@@ -3293,7 +3293,7 @@ TX-452,3291,452,Lamar Blvd & Ken St,Austin,TX,30.36954,-97.6934,3,3,3,0,0,https:
 TX-453,3292,453,Dairy Ashford Rd & Bissonnet St,Houston,TX,29.67886,-95.60277,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-453
 TX-454,3293,454,Spur/Shepherd Dr (SR-261) & Tidwell Rd,Houston,TX,29.84752,-95.41116,3,3,2,0,0,https://streetcase.vercel.app/map?spot=TX-454
 TX-455,3294,455,Stemmons Fwy (I-35),Dallas,TX,32.81452,-96.86617,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-455
-TX-456,3295,456,Svrd Sb (I-35) & Braker Ln,Austin,TX,30.37739,-97.67633,3,3,3,0,1,https://streetcase.vercel.app/map?spot=TX-456
+TX-456,3295,456,I-35 & Braker Ln,Austin,TX,30.37739,-97.67633,3,3,3,0,1,https://streetcase.vercel.app/map?spot=TX-456
 TX-457,3296,457,Blue Mound Rd (FM 156),Haslet,TX,32.96593,-97.3536,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-457
 TX-458,3297,458,Lyndon B Johnson Fwy (I-20) & I 20 Frontage,Dallas,TX,32.65447,-96.7532,3,3,0,0,1,https://streetcase.vercel.app/map?spot=TX-458
 TX-459,3298,459,US-59 & FM 2517,Panola County,TX,32.10131,-94.32163,3,3,1,0,0,https://streetcase.vercel.app/map?spot=TX-459
@@ -3304,7 +3304,7 @@ TX-463,3302,463,I-410,San Antonio,TX,29.31572,-98.60094,3,3,0,0,1,https://street
 TX-464,3303,464,I-45 & I45 Frontage,Conroe,TX,30.22839,-95.45784,3,3,0,0,1,https://streetcase.vercel.app/map?spot=TX-464
 TX-465,3304,465,Beechnut St & Corporate Dr,Houston,TX,29.69014,-95.55108,3,3,3,0,0,https://streetcase.vercel.app/map?spot=TX-465
 TX-466,3305,466,Westpark Tollway & Westpark Dr,Houston,TX,29.72194,-95.51228,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-466
-TX-467,3306,467,SR-338 & Yukon Rd,Odessa,TX,31.92354,-102.34704,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-467
+TX-467,3306,467,Lp (SR-338) & Yukon Rd,Odessa,TX,31.92354,-102.34704,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-467
 TX-468,3307,468,I-45,Oak Ridge North,TX,30.15841,-95.44956,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-468
 TX-469,3308,469,West Lp (I-610),Houston,TX,29.78679,-95.45193,3,3,1,0,1,https://streetcase.vercel.app/map?spot=TX-469
 TX-470,3309,470,Spur/Pioneer Pkwy (SR-303) & Forum Dr,Arlington,TX,32.7123,-97.0514,3,3,1,0,0,https://streetcase.vercel.app/map?spot=TX-470
