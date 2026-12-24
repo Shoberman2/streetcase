@@ -64,7 +64,7 @@ export function Search({ states, onPick, autoFocus, size = "normal", placeholder
       if (stateFilter && p.state !== stateFilter) continue;
       const at = placeMatch(p.name, term);
       if (at < 0) continue;
-      const prefix = [2e6, 1e6, 0][at];
+      const prefix = [2.5e6, 2e6, 1e6, 0][at]; // states come first, at 3e6
       out.push({
         key: p.id,
         label: p.name,

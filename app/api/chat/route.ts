@@ -157,7 +157,7 @@ ${where}`,
           const states = nat.states.filter((s) => s.name.toLowerCase() === q || s.abbr.toLowerCase() === q).map((s) => ({ kind: "state", state: s.abbr, name: s.name, deaths: s.deaths, mapLink: link(`state=${s.abbr}`) }));
           const places = (await getPlaces())
             .filter((p) => (!st || p.state === st) && placeMatch(p.name, q) >= 0)
-            .sort((a, b) => Number(placeMatch(b.name, q) === 0) - Number(placeMatch(a.name, q) === 0) || b.deaths - a.deaths)
+            .sort((a, b) => Math.min(placeMatch(a.name, q), 2) - Math.min(placeMatch(b.name, q), 2) || b.deaths - a.deaths)
             .slice(0, 6)
             .map((p) => ({ kind: p.kind, placeId: p.id, name: p.name, state: p.state, deaths: p.deaths, walkingDeaths: p.ped, mapLink: link(`place=${p.id}`) }));
           return { states, places };

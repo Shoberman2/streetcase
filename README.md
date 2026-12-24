@@ -12,7 +12,7 @@ Pick a state, a city or a corner. StreetCase shows how many people died there, t
 | Years | 2020 to 2024 |
 | Deaths | 205,237 in 189,208 fatal crashes (each year matches NHTSA's published totals) |
 | Deadly spots | 3,390 places where 3 or more fatal crashes fell within 200 meters |
-| Places | 14,557 cities and counties |
+| Places | 14,551 cities and counties |
 | Without a location | 805 crashes (0.43%), counted in totals but not on the map |
 
 FARS covers deaths only. For Florida, StreetCase also has every police-reported crash, including injury crashes and crashes where no one was hurt:

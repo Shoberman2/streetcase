@@ -22,15 +22,16 @@ function spellings(name: string) {
   return forms;
 }
 
-/** Where `query` sits in `name`: 0 at the start, 1 at the start of a later word, 2 inside a word, -1 not there. */
+/** How well `query` fits `name`: 0 the whole name, 1 its start, 2 the start of a later word, 3 inside a word, -1 not at all. */
 export function placeMatch(name: string, query: string) {
   const q = plain(query);
   if (!q) return -1;
   const forms = spellings(name);
-  if (forms.some((n) => n.startsWith(q))) return 0;
-  if (forms.some((n) => n.includes(` ${q}`))) return 1;
-  if (forms.some((n) => n.includes(q))) return 2;
+  if (forms.includes(q)) return 0;
+  if (forms.some((n) => n.startsWith(q))) return 1;
+  if (forms.some((n) => n.includes(` ${q}`))) return 2;
+  if (forms.some((n) => n.includes(q))) return 3;
   // "o fallon" and "ofallon", "mc carr" and "mccarr"
   const joined = q.replace(/ /g, "");
-  return forms.some((n) => n.replace(/ /g, "").startsWith(joined)) ? 1 : -1;
+  return forms.some((n) => n.replace(/ /g, "").startsWith(joined)) ? 2 : -1;
 }

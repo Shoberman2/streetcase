@@ -77,6 +77,11 @@ export function findPlace(d: StateData, placeId: string) {
   return d.places.find((p) => p.id === placeId) ?? d.places.find((p) => p.aliases?.includes(placeId));
 }
 
+export function findStreet(place: Place, name: string) {
+  const all = [...place.streets, ...(place.moreStreets ?? [])];
+  return all.find((s) => s.name === name) ?? all.find((s) => s.aliases?.includes(name));
+}
+
 /** Resolve any selection except "us" and "state" (those are summaries, handled by the panel). */
 export function resolve(sel: Selection, d: StateData, nat: National): Resolved | null {
   const stateName = d.state.name;
@@ -102,7 +107,7 @@ export function resolve(sel: Selection, d: StateData, nat: National): Resolved |
   }
   if (sel.kind === "street") {
     const place = findPlace(d, sel.placeId);
-    const street = place?.streets.find((s) => s.name === sel.street);
+    const street = place && findStreet(place, sel.street);
     if (!place || !street) return null;
     const pts = street.idx.map((i) => [d.cols.lon[i], d.cols.lat[i]]).filter((p): p is [number, number] => p[0] != null && p[1] != null);
     const lons = pts.map((p) => p[0]);

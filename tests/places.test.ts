@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { placeMatch } from "../lib/place-name";
-import { findPlace } from "../lib/selection";
+import { findPlace, findStreet } from "../lib/selection";
 import type { National, PlaceIndexEntry, StateData } from "../lib/types";
 
 const DATA = path.join(import.meta.dirname, "../public/data");
@@ -43,6 +43,25 @@ test("the city of St. Louis has all its deaths on one page, old links included",
   assert.equal(findPlace(mo, "MO-co-st-louis-county")?.deaths, 512);
 });
 
+test("street links from before the merge still open the street", () => {
+  const mo = state("MO");
+  const city = findPlace(mo, "MO-ci-saint-louis")!;
+  // Too small for the merged city's list, but the old page linked to it.
+  assert.ok(!city.streets.some((s) => s.name === "Cass Ave") && findStreet(city, "Cass Ave")!.deaths >= 2);
+  // One report out of 16 said "Reversible", which became the name of the whole interstate.
+  assert.equal(findStreet(city, "Reversible (I-44)")?.name, "I-44");
+  assert.equal(findStreet(city, "No Such St"), undefined);
+});
+
+test("no highway is named after a side road or a lane, and nothing is left without a name", () => {
+  for (const d of states) {
+    const streets = d.places.flatMap((p) => p.streets);
+    for (const x of [...d.spots, ...streets]) assert.ok(x.name, d.state.abbr);
+    // A few crashes can really all be on a service road. A whole highway is not.
+    for (const t of streets.filter((x) => x.highway && x.crashes >= 5)) assert.doesNotMatch(t.name, /^(Reversible|Frontage|Frontage Rd|Svc Rd|Service Road|Hov Lane|Outer Rd) \(/);
+  }
+});
+
 test("merging places loses no crash", () => {
   const nat = read<National>("national.json");
   assert.equal(nat.all.deaths, 205237);
@@ -50,13 +69,14 @@ test("merging places loses no crash", () => {
 });
 
 test("search finds a place however it is typed, at every letter", () => {
-  const first = (q: string, st: string) => index.filter((p) => p.state === st && placeMatch(p.name, q) === 0).map((p) => p.name);
+  const first = (q: string, st: string) => index.filter((p) => p.state === st && [0, 1].includes(placeMatch(p.name, q))).map((p) => p.name);
   for (const full of ["saint louis", "st louis", "st. louis", "St Louis"]) {
     for (let n = 1; n <= full.length; n++) assert.ok(first(full.slice(0, n), "MO").includes("St. Louis"), full.slice(0, n));
   }
   assert.ok(first("mount pl", "SC").includes("Mount Pleasant") && first("mt pl", "SC").includes("Mount Pleasant"));
   assert.ok(first("ofallon", "MO").includes("O'Fallon"));
+  assert.ok(placeMatch("St. Louis", "saint louis") === 0 && placeMatch("St. Louis County", "saint louis") === 1); // the city itself comes first
   assert.ok(placeMatch("O'Fallon", "o fallon") >= 0 && placeMatch("Peñasco", "penasco") === 0 && placeMatch("Haleʻiwa", "haleiwa") === 0);
-  assert.equal(placeMatch("Lake Saint Louis", "st louis"), 1);
+  assert.equal(placeMatch("Lake Saint Louis", "st louis"), 2);
   assert.equal(placeMatch("Chicago", "saint"), -1);
 });

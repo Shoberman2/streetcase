@@ -66,6 +66,8 @@ export type Spot = {
 
 export type Street = {
   name: string;
+  /** Names this street had here before, so old links still open it. */
+  aliases?: string[];
   highway: boolean;
   crashes: number;
   deaths: number;
@@ -87,6 +89,8 @@ export type Place = {
   ped: number;
   bike: number;
   streets: Street[];
+  /** Streets too small for the list above that an older link can still point to. */
+  moreStreets?: Street[];
 };
 
 export type PlaceIndexEntry = Pick<Place, "id" | "name" | "kind" | "state" | "center" | "bbox" | "deaths" | "ped">;

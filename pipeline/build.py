@@ -163,6 +163,10 @@ def parse_street(raw):
 
 
 ROUTE_SUFFIX = {"ALT", "BUS", "BYPASS", "BYP", "LOOP", "RAMP", "SPUR", "CONN", "EXT", "TRUCK", "FRONTAGE RD", "SERVICE RD", "ACCESS RD"}
+# These describe a lane or a side road of a route. One report that uses them must not name the whole highway.
+ROUTE_PART = re.compile(
+    r"^(?:" + "|".join(sorted(ROUTE_SUFFIX)) + r"|LP|REVERSIBLE|EXPRESS(?: LANES?)?|HOV(?: LANES?)?"
+    r"|(?:(?:N|S|E|W|(?:NORTH|SOUTH|EAST|WEST)(?:BOUND)?) )?(?:FRONTAGE|SERVICE|SVC|ACCESS|OUTER)(?: (?:RD|ROAD))?(?: [NS]?[EW]?)?)$")
 STREET_TYPES = {"ST", "AVE", "RD", "BLVD", "DR", "HWY", "LN", "PL", "WAY", "PKWY", "CT", "STREET", "ROAD", "AVENUE", "N", "S", "E", "W"}
 DIRECTIONS = r"(?:N|S|E|W|NE|NW|SE|SW|NORTH|SOUTH|EAST|WEST|NB|SB|EB|WB)"
 
@@ -225,7 +229,7 @@ class StreetResolver:
             return self.alias.get(b, b)
         return None
 
-    def display(self, raws):
+    def display(self, raws, parts=ROUTE_PART.match):
         """Best display name for a group of raw TWAY_IDs."""
         both = collections.Counter()
         any_ = collections.Counter()
@@ -234,7 +238,7 @@ class StreetResolver:
             code, name = parse_street(raw)
             if name:
                 bare.add(name.upper())
-            if code and name and name.upper() not in ROUTE_SUFFIX:
+            if code and name and not parts(name.upper()):
                 both[street_display(code, name)] += 1
             if code or name:
                 any_[street_display(code, name)] += 1
@@ -242,7 +246,7 @@ class StreetResolver:
         # W Thomas Rd and E Thomas Rd in one group: show "Thomas Rd"
         if len(bare) > 1 and len({bare_name(b) for b in bare}) == 1 and not both:
             best = pretty_name(bare_name(next(iter(bare))))
-        return best
+        return best or "Unnamed road"
 
 
 # ---------- geo helpers ----------
@@ -450,6 +454,8 @@ def place_key(name):
     t = re.sub(r"\b(SAINT|ST)\b\.?", "ST", t)
     t = re.sub(r"\b(SAINTE|STE)\b\.?", "STE", t)
     t = re.sub(r"\b(MOUNT|MT)\b\.?", "MT", t)
+    t = re.sub(r"\bSPGS\b\.?", "SPRINGS", t)
+    t = re.sub(r"\bHTS\b\.?", "HEIGHTS", t)
     return re.sub(r"[^A-Z0-9]", "", t)
 
 
@@ -463,11 +469,13 @@ def spell_place(variants, abbr):
     known = PLACE_SPELLING.get(abbr, {}).get(place_key(next(iter(variants))))
     if known:
         return known
-    best = max(variants, key=lambda v: (bool(re.search(r"[-'ʻ]", v)), -len(v.split(" ")), variants[v], v))
+    best = max(variants, key=lambda v: (bool(re.search(r"[-'ʻ]|[^\x00-\x7f]", v)), -len(v.split(" ")), variants[v], v))
     if len(variants) > 1:
         best = re.sub(r"\b(SAINT|ST)\b\.?(?= )", "ST.", best)
         best = re.sub(r"\b(SAINTE|STE)\b\.?(?= )", "STE.", best)
         best = re.sub(r"\bMT\b\.?(?= )", "MOUNT", best)
+        best = re.sub(r"(?<= )SPGS\b\.?", "SPRINGS", best)
+        best = re.sub(r"(?<= )HTS\b\.?", "HEIGHTS", best)
     return best
 
 
@@ -480,11 +488,55 @@ def merge_places(cs, field, abbr):
             mark = "ʻ" if abbr == "HI" else "'"
             c[field] = re.sub("[`\x91\u2018\u2019]", mark, c[field])
             groups[place_key(c[field])][c[field]] += 1
+            c[field + "_reported"] = c[field]
     spelled = {k: spell_place(v, abbr) for k, v in groups.items()}
     for c in cs:
         if c[field]:
             c[field] = spelled[place_key(c[field])]
     return {spelled[k]: [name for name, _ in v.most_common()] for k, v in groups.items()}
+
+
+def streets_of(cs, idx, parts=ROUTE_PART.match):
+    """Every street in one place with at least two fatal crashes, deadliest first."""
+    res = StreetResolver(cs, idx)
+    streets = collections.defaultdict(list)
+    for i in idx:
+        k = res.key(cs[i]["tway"])
+        if k:
+            streets[k].append(i)
+    out = []
+    for sidxs in streets.values():
+        if len(sidxs) < 2:
+            continue
+        out.append({"name": res.display([cs[i]["tway"] for i in sidxs], parts), "highway": is_highway(cs, sidxs), "crashes": len(sidxs),
+                    "deaths": sum(cs[i]["k"] for i in sidxs),
+                    "ped": sum(cs[i]["ped"] for i in sidxs), "idx": sorted(sidxs)})
+    out.sort(key=lambda t: (-t["deaths"], -t["crashes"]))
+    return out
+
+
+def shown_streets(streets):
+    return [t for t in streets if not t["highway"]][:15] + [t for t in streets if t["highway"]][:8]
+
+
+def keep_street_links(cs, idx, kind, streets, shown):
+    """Street links use the street's name. Work out the names the site showed while each spelling of this place was its
+    own page, and make every one of them still open: as an alias, or from the returned list of streets not shown."""
+    more = []
+    by_spelling = collections.defaultdict(list)
+    for i in idx:
+        by_spelling[cs[i][kind + "_reported"]].append(i)
+    # Spellings that only differ in dots and hyphens shared one address, so either page could be the one behind a link.
+    for part in by_spelling.values():
+        for old in shown_streets(streets_of(cs, part, ROUTE_SUFFIX.__contains__)):
+            if any(old["name"] == t["name"] for t in shown + more):
+                continue
+            now = max(streets, key=lambda t: len(set(t["idx"]) & set(old["idx"])))
+            if not any(now is t for t in shown + more):
+                more.append(now)
+            if now["name"] != old["name"] and old["name"] not in now.get("aliases", []):
+                now.setdefault("aliases", []).append(old["name"])
+    return more
 
 
 def slug(label):
@@ -625,21 +677,9 @@ def main():
                 lons = sorted(p[1] for p in pts)
                 lo = lambda arr: arr[int(len(arr) * 0.03)]
                 hi = lambda arr: arr[min(len(arr) - 1, int(len(arr) * 0.97))]
-                res = StreetResolver(cs, idx)
-                streets = collections.defaultdict(list)
-                for i in idx:
-                    k = res.key(cs[i]["tway"])
-                    if k:
-                        streets[k].append(i)
-                top_streets = []
-                for sk, sidxs in streets.items():
-                    if len(sidxs) < 2:
-                        continue
-                    disp = res.display([cs[i]["tway"] for i in sidxs])
-                    top_streets.append({"name": disp, "highway": is_highway(cs, sidxs), "crashes": len(sidxs),
-                                        "deaths": sum(cs[i]["k"] for i in sidxs),
-                                        "ped": sum(cs[i]["ped"] for i in sidxs), "idx": sorted(sidxs)})
-                top_streets.sort(key=lambda t: (-t["deaths"], -t["crashes"]))
+                top_streets = streets_of(cs, idx)
+                shown = shown_streets(top_streets)
+                more = keep_street_links(cs, idx, kind, top_streets, shown)
                 label = label_fn(key)
                 # Keep the address the most common spelling already had, and remember the others so old links still work.
                 ids = list(dict.fromkeys(f"{abbr}-{kind[:2]}-{slug(label_fn(v))}" for v in spellings[kind][key]))
@@ -650,7 +690,7 @@ def main():
                     "bbox": [round(lo(lons), 4), round(lo(lats), 4), round(hi(lons), 4), round(hi(lats), 4)],
                     "crashes": len(idx), "deaths": sum(cs[i]["k"] for i in idx),
                     "ped": sum(cs[i]["ped"] for i in idx), "bike": sum(cs[i]["bike"] for i in idx),
-                    "streets": [t for t in top_streets if not t["highway"]][:15] + [t for t in top_streets if t["highway"]][:8],
+                    "streets": shown, **({"moreStreets": more} if more else {}),
                 })
             return out
 
