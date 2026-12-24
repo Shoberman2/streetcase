@@ -133,9 +133,13 @@ export function createLimiter({ perVisitor = 20, total = 300, windowMs = 10 * 60
   };
 }
 
-/** The AI Gateway answers 402 once the project's daily budget or credit is used up. */
-export function isOutOfBudget(error: unknown): boolean {
-  if (!isObject(error)) return false;
-  return error.statusCode === 402 || (error.lastError !== undefined && isOutOfBudget(error.lastError));
-}
 export const OUT_OF_BUDGET = "daily-limit-reached";
+
+/** What the chat box is told when the model can't answer. The details stay in the server log. */
+export function errorForVisitor(error: unknown): string {
+  const status = isObject(error) ? (error.statusCode ?? (isObject(error.lastError) ? error.lastError.statusCode : undefined)) : undefined;
+  // The AI Gateway answers 402 once the project's daily budget or credit is used up, and 429 when it is busy.
+  if (status === 402) return OUT_OF_BUDGET;
+  if (status === 429) return "Too many questions right now.";
+  return "An error occurred.";
+}

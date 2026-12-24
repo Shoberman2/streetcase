@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { UIMessage } from "ai";
 import { toModelMessages } from "../lib/chat-messages";
-import { checkChat, createLimiter, isOutOfBudget, MAX_HISTORY_CHARS, MAX_MESSAGES, MAX_QUESTION_CHARS, readLimited, recentMessages, visitorKey } from "../lib/chat-limits";
+import { checkChat, createLimiter, errorForVisitor, MAX_HISTORY_CHARS, MAX_MESSAGES, MAX_QUESTION_CHARS, OUT_OF_BUDGET, readLimited, recentMessages, visitorKey } from "../lib/chat-limits";
 
 const ask = (text: string) => ({ id: "u", role: "user", parts: [{ type: "text", text }] });
 const answer = (text: string) => ({ id: "a", role: "assistant", parts: [{ type: "step-start" }, { type: "text", text }] });
@@ -130,9 +130,9 @@ test("one IPv6 connection counts as one visitor", () => {
   assert.equal(visitorKey(null), "unknown");
 });
 
-test("a used-up budget is recognised, directly or after retries", () => {
-  assert.equal(isOutOfBudget({ statusCode: 402 }), true);
-  assert.equal(isOutOfBudget({ lastError: { statusCode: 402 } }), true);
-  assert.equal(isOutOfBudget({ statusCode: 500 }), false);
-  assert.equal(isOutOfBudget("402"), false);
+test("a used-up budget and a busy model are told apart, directly or after retries", () => {
+  assert.equal(errorForVisitor({ statusCode: 402 }), OUT_OF_BUDGET);
+  assert.equal(errorForVisitor({ lastError: { statusCode: 402 } }), OUT_OF_BUDGET);
+  assert.match(errorForVisitor({ statusCode: 429 }), /Too many/);
+  for (const e of [{ statusCode: 500, message: "secret detail" }, new Error("secret detail"), "402", null]) assert.equal(errorForVisitor(e), "An error occurred.");
 });

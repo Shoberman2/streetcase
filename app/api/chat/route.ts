@@ -2,7 +2,7 @@ import { createUIMessageStreamResponse, isStepCount, streamText, tool, toUIMessa
 import { z } from "zod";
 import { crashDate, crashSentence, summarize, type Summary } from "@/lib/analyze";
 import { fewNote, tooFewToTell } from "@/lib/chance";
-import { checkChat, createLimiter, isOutOfBudget, OUT_OF_BUDGET, readLimited, visitorKey } from "@/lib/chat-limits";
+import { checkChat, createLimiter, errorForVisitor, readLimited, visitorKey } from "@/lib/chat-limits";
 import { toModelMessages } from "@/lib/chat-messages";
 import { anyCrashDate, anyCrashSentence, crashesAround, hasAllCrashes, summarizeCrashes } from "@/lib/crashes";
 import { cityNameOf, crashPointFor, fromParams, resolve, toParams, type Resolved } from "@/lib/selection";
@@ -249,7 +249,10 @@ ${where}`,
   return createUIMessageStreamResponse({
     stream: toUIMessageStream({
       stream: result.stream,
-      onError: (error) => (isOutOfBudget(error) ? OUT_OF_BUDGET : "An error occurred."),
+      onError: (error) => {
+        console.error("assistant", error);
+        return errorForVisitor(error);
+      },
       redactToolErrors: false,
     }),
   });
