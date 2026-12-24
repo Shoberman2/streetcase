@@ -2,6 +2,7 @@
 import "./search.css";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { loadPlaces } from "@/lib/client-data";
+import { placeMatch } from "@/lib/place-name";
 import type { PlaceIndexEntry, StateSummary } from "@/lib/types";
 
 export type SearchPick =
@@ -61,10 +62,9 @@ export function Search({ states, onPick, autoFocus, size = "normal", placeholder
     }
     for (const p of places ?? []) {
       if (stateFilter && p.state !== stateFilter) continue;
-      const n = p.name.toLowerCase();
-      const pos = n.indexOf(term);
-      if (pos < 0) continue;
-      const prefix = pos === 0 ? 2e6 : n.includes(` ${term}`) ? 1e6 : 0;
+      const at = placeMatch(p.name, term);
+      if (at < 0) continue;
+      const prefix = [2e6, 1e6, 0][at];
       out.push({
         key: p.id,
         label: p.name,

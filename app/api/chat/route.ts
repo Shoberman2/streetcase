@@ -5,6 +5,7 @@ import { fewNote, tooFewToTell } from "@/lib/chance";
 import { checkChat, createLimiter, errorForVisitor, readLimited, visitorKey } from "@/lib/chat-limits";
 import { toModelMessages } from "@/lib/chat-messages";
 import { anyCrashDate, anyCrashSentence, crashesAround, hasAllCrashes, summarizeCrashes } from "@/lib/crashes";
+import { placeMatch } from "@/lib/place-name";
 import { cityNameOf, crashPointFor, fromParams, resolve, toParams, type Resolved } from "@/lib/selection";
 import { getCrashCell, getCrashMeta, getNational, getPlaces, getState } from "@/lib/server-data";
 import type { National, StateData } from "@/lib/types";
@@ -155,8 +156,8 @@ ${where}`,
           const st = state?.toUpperCase();
           const states = nat.states.filter((s) => s.name.toLowerCase() === q || s.abbr.toLowerCase() === q).map((s) => ({ kind: "state", state: s.abbr, name: s.name, deaths: s.deaths, mapLink: link(`state=${s.abbr}`) }));
           const places = (await getPlaces())
-            .filter((p) => (!st || p.state === st) && p.name.toLowerCase().includes(q))
-            .sort((a, b) => Number(b.name.toLowerCase().startsWith(q)) - Number(a.name.toLowerCase().startsWith(q)) || b.deaths - a.deaths)
+            .filter((p) => (!st || p.state === st) && placeMatch(p.name, q) >= 0)
+            .sort((a, b) => Number(placeMatch(b.name, q) === 0) - Number(placeMatch(a.name, q) === 0) || b.deaths - a.deaths)
             .slice(0, 6)
             .map((p) => ({ kind: p.kind, placeId: p.id, name: p.name, state: p.state, deaths: p.deaths, walkingDeaths: p.ped, mapLink: link(`place=${p.id}`) }));
           return { states, places };

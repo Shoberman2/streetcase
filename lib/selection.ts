@@ -74,7 +74,7 @@ export type Resolved = {
 };
 
 export function findPlace(d: StateData, placeId: string) {
-  return d.places.find((p) => p.id === placeId);
+  return d.places.find((p) => p.id === placeId) ?? d.places.find((p) => p.aliases?.includes(placeId));
 }
 
 /** Resolve any selection except "us" and "state" (those are summaries, handled by the panel). */

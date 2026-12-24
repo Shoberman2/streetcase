@@ -17,6 +17,7 @@ import math
 import os
 import re
 import sys
+import unicodedata
 from datetime import date
 
 STATES = {
@@ -425,8 +426,69 @@ def is_highway(crashes, idx):
     return hw * 2 > len(idx)
 
 
+SMALL_IN_HYPHENS = {"ON", "BY", "THE", "OF", "IN", "UPON"}
+
+
+def place_word(w):
+    """Title case that also handles Winston-Salem, Hastings-on-Hudson, O'Fallon and ʻEwa."""
+    if "-" in w and not re.search(r"\d", w):
+        parts = w.split("-")
+        return "-".join(p.lower() if i and p in SMALL_IN_HYPHENS else place_word(p) for i, p in enumerate(parts))
+    m = re.match(r"^([A-Z]['ʻ]|ʻ)(.+)$", w)
+    if m:
+        return m[1] + title_word(m[2])
+    return title_word(w)
+
+
 def place_label(name):
-    return " ".join(title_word(w) for w in name.split(" ")) if name else ""
+    return " ".join(place_word(w) for w in name.split(" ")) if name else ""
+
+
+def place_key(name):
+    """One key for every way police reports spell a place: Saint Louis, St. Louis and St Louis; Mc Carr and McCarr."""
+    t = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    t = re.sub(r"\b(SAINT|ST)\b\.?", "ST", t)
+    t = re.sub(r"\b(SAINTE|STE)\b\.?", "STE", t)
+    t = re.sub(r"\b(MOUNT|MT)\b\.?", "MT", t)
+    return re.sub(r"[^A-Z0-9]", "", t)
+
+
+# Places whose usual spelling is not the one the rules below would pick.
+PLACE_SPELLING = {"TX": {"LACYLAKEVIEW": "LACY LAKEVIEW"}}
+
+
+def spell_place(variants, abbr):
+    """The spelling to show for one place, given {spelling: crashes}. Marks and joined words carry information the
+    plain versions lost (Wilkes-Barre, O'Fallon, McCarr, Southlake), so they win over more common plain spellings."""
+    known = PLACE_SPELLING.get(abbr, {}).get(place_key(next(iter(variants))))
+    if known:
+        return known
+    best = max(variants, key=lambda v: (bool(re.search(r"[-'ʻ]", v)), -len(v.split(" ")), variants[v], v))
+    if len(variants) > 1:
+        best = re.sub(r"\b(SAINT|ST)\b\.?(?= )", "ST.", best)
+        best = re.sub(r"\b(SAINTE|STE)\b\.?(?= )", "STE.", best)
+        best = re.sub(r"\bMT\b\.?(?= )", "MOUNT", best)
+    return best
+
+
+def merge_places(cs, field, abbr):
+    """Give every crash in a state one spelling per place. Returns {spelling: [other spellings it replaced]}."""
+    groups = collections.defaultdict(collections.Counter)
+    for c in cs:
+        if c[field]:
+            # Hawaiian names use a letter the files write as a backtick or a stray control character.
+            mark = "ʻ" if abbr == "HI" else "'"
+            c[field] = re.sub("[`\x91\u2018\u2019]", mark, c[field])
+            groups[place_key(c[field])][c[field]] += 1
+    spelled = {k: spell_place(v, abbr) for k, v in groups.items()}
+    for c in cs:
+        if c[field]:
+            c[field] = spelled[place_key(c[field])]
+    return {spelled[k]: [name for name, _ in v.most_common()] for k, v in groups.items()}
+
+
+def slug(label):
+    return re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
 
 
 def main():
@@ -493,6 +555,7 @@ def main():
     for st, cs in sorted(by_state.items()):
         abbr, sname = STATES[st]
         cs.sort(key=lambda c: (c["year"], c["month"], c["day"]))
+        spellings = {"city": merge_places(cs, "city", abbr), "county": merge_places(cs, "county", abbr)}
         # string tables
         strings = []
         sidx = {}
@@ -578,9 +641,11 @@ def main():
                                         "ped": sum(cs[i]["ped"] for i in sidxs), "idx": sorted(sidxs)})
                 top_streets.sort(key=lambda t: (-t["deaths"], -t["crashes"]))
                 label = label_fn(key)
-                pid = f"{abbr}-{kind[:2]}-{re.sub(r'[^a-z0-9]+', '-', label.lower()).strip('-')}"
+                # Keep the address the most common spelling already had, and remember the others so old links still work.
+                ids = list(dict.fromkeys(f"{abbr}-{kind[:2]}-{slug(label_fn(v))}" for v in spellings[kind][key]))
+                pid = ids[0]
                 out.append({
-                    "id": pid, "name": label, "kind": kind, "state": abbr,
+                    "id": pid, **({"aliases": ids[1:]} if len(ids) > 1 else {}), "name": label, "kind": kind, "state": abbr,
                     "center": [round(sorted(lons)[len(lons) // 2], 4), round(sorted(lats)[len(lats) // 2], 4)],
                     "bbox": [round(lo(lons), 4), round(lo(lats), 4), round(hi(lons), 4), round(hi(lats), 4)],
                     "crashes": len(idx), "deaths": sum(cs[i]["k"] for i in idx),

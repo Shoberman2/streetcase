@@ -75,6 +75,8 @@ export type Street = {
 
 export type Place = {
   id: string;
+  /** Addresses this place had while its other spellings were separate pages. */
+  aliases?: string[];
   name: string;
   kind: "city" | "county";
   state: string;
