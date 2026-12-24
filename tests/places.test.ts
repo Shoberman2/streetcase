@@ -56,6 +56,10 @@ test("street links from before the merge still open the street", () => {
   for (const old of ["E Minnehaha Ave (SR-5)", "W 7th St (SR-5)"]) assert.equal(findStreet(paul, old)?.name, "SR-5");
   // Two crashes on the east side and two on the west side do not make it East Maryland Avenue.
   assert.equal(findStreet(paul, "Maryland Ave (CR-31)")?.name, "Maryland Ave (CR-31)");
+  // 35 of 37 reports just say US-1. One that says S Federal Hwy does not name it.
+  assert.equal(findStreet(findPlace(state("FL"), "FL-co-st-lucie-county")!, "US-1")?.name, "US-1");
+  // "Bus" and "Business" agree with each other.
+  assert.equal(findStreet(findPlace(state("TX"), "TX-ci-lewisville")!, "Business (SR-121H)")?.name, "Business (SR-121H)");
 });
 
 test("no highway is named after a side road or a lane, and nothing is left without a name", () => {
@@ -69,7 +73,8 @@ test("no highway is named after a side road or a lane, and nothing is left witho
   }
   // Arkansas reports add the road section to the route, I-30-23. No street, spot or crash shows it.
   const ar = state("AR");
-  for (const name of [...ar.strings, ...ar.spots.map((x) => x.name), ...ar.places.flatMap((p) => p.streets.map((t) => t.name))]) assert.doesNotMatch(name, /(^|& )\d+[A-Z]? \(/i);
+  for (const name of [...ar.strings, ...ar.spots.map((x) => x.name), ...ar.places.flatMap((p) => p.streets.map((t) => t.name))]) assert.doesNotMatch(name, /(^|& )\d+[A-Z]? \((I|US|SR)-/i);
+  assert.ok(ar.strings.some((x) => x.startsWith("412 (US")), "US 62/412 is one road with two numbers");
   // Elsewhere a second number or a letter is part of the route: SR-1138-2, US-89/91, I-69C, US-14A.
   assert.ok(findPlace(state("LA"), "LA-ci-lake-charles")!.streets.some((t) => t.name === "2 (SR-1138)"));
   assert.ok(findPlace(state("UT"), "UT-ci-wellsville")!.streets.some((t) => t.name === "91 (US-89)"));
