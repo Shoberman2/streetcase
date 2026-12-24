@@ -165,7 +165,7 @@ def parse_street(raw):
 ROUTE_SUFFIX = {"ALT", "BUS", "BYPASS", "BYP", "LOOP", "RAMP", "SPUR", "CONN", "EXT", "TRUCK", "FRONTAGE RD", "SERVICE RD", "ACCESS RD"}
 # These describe a lane or a side road of a route. One report that uses them must not name the whole highway.
 ROUTE_PART = re.compile(
-    r"^(?:" + "|".join(sorted(ROUTE_SUFFIX)) + r"|LP|REVERSIBLE|EXPRESS(?: LANES?)?|HOV(?: LANES?)?"
+    r"^(?:" + "|".join(sorted(ROUTE_SUFFIX)) + r"|LP|BUSINESS|[NSEW]B|(?:NORTH|SOUTH|EAST|WEST)BOUND|REVERSIBLE|EXPRESS(?: LANES?)?|HOV(?: LANES?)?"
     r"|(?:(?:N|S|E|W|(?:NORTH|SOUTH|EAST|WEST)(?:BOUND)?) )?(?:FRONTAGE|SERVICE|SVC|ACCESS|OUTER)(?: (?:RD|ROAD))?(?: [NS]?[EW]?)?)$")
 STREET_TYPES = {"ST", "AVE", "RD", "BLVD", "DR", "HWY", "LN", "PL", "WAY", "PKWY", "CT", "STREET", "ROAD", "AVENUE", "N", "S", "E", "W"}
 DIRECTIONS = r"(?:N|S|E|W|NE|NW|SE|SW|NORTH|SOUTH|EAST|WEST|NB|SB|EB|WB)"
@@ -536,6 +536,16 @@ def keep_street_links(cs, idx, kind, streets, shown):
                 more.append(now)
             if now["name"] != old["name"] and old["name"] not in now.get("aliases", []):
                 now.setdefault("aliases", []).append(old["name"])
+                # Each half of the town may have known this route by another street's name. Then neither fits all of it, so
+                # use the number. If it is one name written two ways (Florida, Florida Turnpike), keep the fuller one.
+                was, is_ = (re.match(r"^(.+) \((.+)\)$", t["name"]) for t in (old, now))
+                if len(by_spelling) > 1 and was and is_ and was[2] == is_[2] and not ROUTE_PART.match(was[1].upper()):
+                    x, y = bare_name(was[1]).split(), bare_name(is_[1]).split()
+                    same = len(x) > 1 and x[:-1] == y[:-1] or x[: len(y)] == y or y[: len(x)] == x
+                    best = max(was[0], is_[0], key=len) if same else is_[2]
+                    if best != now["name"]:
+                        now["aliases"] = [a for a in [*now["aliases"], now["name"]] if a != best]
+                        now["name"] = best
     return more
 
 

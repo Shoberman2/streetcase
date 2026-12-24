@@ -51,6 +51,9 @@ test("street links from before the merge still open the street", () => {
   // One report out of 16 said "Reversible", which became the name of the whole interstate.
   assert.equal(findStreet(city, "Reversible (I-44)")?.name, "I-44");
   assert.equal(findStreet(city, "No Such St"), undefined);
+  // Half of St. Paul's reports on this route said one street, half another. It goes by its number, not by either.
+  const paul = findPlace(state("MN"), "MN-ci-st-paul")!;
+  for (const old of ["E Minnehaha Ave (SR-5)", "W 7th St (SR-5)"]) assert.equal(findStreet(paul, old)?.name, "SR-5");
 });
 
 test("no highway is named after a side road or a lane, and nothing is left without a name", () => {
@@ -74,6 +77,8 @@ test("search finds a place however it is typed, at every letter", () => {
     for (let n = 1; n <= full.length; n++) assert.ok(first(full.slice(0, n), "MO").includes("St. Louis"), full.slice(0, n));
   }
   assert.ok(first("mount pl", "SC").includes("Mount Pleasant") && first("mt pl", "SC").includes("Mount Pleasant"));
+  for (const q of ["saratoga spgs", "saratoga springs"]) assert.deepEqual(first(q, "NY"), ["Saratoga Springs"]);
+  for (const q of ["muskegon hts", "muskegon heights"]) assert.deepEqual(first(q, "MI"), ["Muskegon Heights"]);
   assert.ok(first("ofallon", "MO").includes("O'Fallon"));
   assert.ok(placeMatch("St. Louis", "saint louis") === 0 && placeMatch("St. Louis County", "saint louis") === 1); // the city itself comes first
   assert.ok(placeMatch("O'Fallon", "o fallon") >= 0 && placeMatch("Peñasco", "penasco") === 0 && placeMatch("Haleʻiwa", "haleiwa") === 0);

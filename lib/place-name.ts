@@ -14,8 +14,12 @@ function spellings(name: string) {
   let forms = cache.get(name);
   if (!forms) {
     const n = plain(name);
-    const short = n.replace(/\bsaint\b/g, "st").replace(/\bsainte\b/g, "ste").replace(/\bmount\b/g, "mt");
-    const long = n.replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte").replace(/\bmt\b/g, "mount");
+    let short = n;
+    let long = n;
+    for (const [s, l] of [["st", "saint"], ["ste", "sainte"], ["mt", "mount"], ["spgs", "springs"], ["hts", "heights"]]) {
+      short = short.replace(new RegExp(`\\b${l}\\b`, "g"), s);
+      long = long.replace(new RegExp(`\\b${s}\\b`, "g"), l);
+    }
     forms = [...new Set([n, short, long])];
     cache.set(name, forms);
   }

@@ -109,7 +109,7 @@ CA-26,107,26,Offramp (SR-41) & To SR-41 (SR-180),Fresno,CA,36.75423,-119.77615,6
 FL-14,108,14,SR-824 & 30th Ave,Hollywood,FL,25.99616,-80.16637,6,6,1,0,0,https://streetcase.vercel.app/map?spot=FL-14
 FL-15,109,15,US-41,Bradenton,FL,27.45076,-82.57538,6,6,5,1,0,https://streetcase.vercel.app/map?spot=FL-15
 FL-16,110,16,SR-816 & 9th Ave,Oakland Park,FL,26.16613,-80.15494,6,6,3,0,0,https://streetcase.vercel.app/map?spot=FL-16
-FL-17,111,17,Sb (SR-997) & US-27,Hialeah,FL,25.95066,-80.43116,6,6,0,0,0,https://streetcase.vercel.app/map?spot=FL-17
+FL-17,111,17,SR-997 & US-27,Hialeah,FL,25.95066,-80.43116,6,6,0,0,0,https://streetcase.vercel.app/map?spot=FL-17
 FL-18,112,18,Congress Ave & Lantana Rd,Atlantis,FL,26.58833,-80.09415,6,6,2,2,0,https://streetcase.vercel.app/map?spot=FL-18
 FL-19,113,19,N Courtenay Pkwy (SR-3) & Queensland Ave,Merritt Island,FL,28.37393,-80.70074,6,6,1,1,0,https://streetcase.vercel.app/map?spot=FL-19
 GA-8,114,8,East (I-285) & I-75,Forest Park,GA,33.63249,-84.40522,6,6,3,0,1,https://streetcase.vercel.app/map?spot=GA-8
@@ -145,11 +145,11 @@ AL-2,143,2,3rd Ave W (US-11) & 14th St W,Birmingham,AL,33.50512,-86.86103,5,6,3,
 AZ-11,144,11,SR-202,Tempe,AZ,33.43612,-111.92048,5,6,0,0,1,https://streetcase.vercel.app/map?spot=AZ-11
 CA-27,145,27,San Bernardino Fwy (I-10),Pomona,CA,34.06395,-117.81125,5,6,3,0,1,https://streetcase.vercel.app/map?spot=CA-27
 CA-28,146,28,Olympic Bl & Ditman Ave,Los Angeles County,CA,34.01939,-118.18902,5,6,2,0,0,https://streetcase.vercel.app/map?spot=CA-28
-CA-29,147,29,Nb (I-5) & SR-4 ramp,Stockton,CA,37.94934,-121.30133,5,6,2,0,1,https://streetcase.vercel.app/map?spot=CA-29
+CA-29,147,29,I-5 ramp & SR-4 ramp,Stockton,CA,37.94934,-121.30133,5,6,2,0,1,https://streetcase.vercel.app/map?spot=CA-29
 CA-30,148,30,SR-51,Sacramento,CA,38.62325,-121.4188,5,6,1,0,1,https://streetcase.vercel.app/map?spot=CA-30
 CA-31,149,31,Eastshore Fwy (I-80),San Pablo,CA,37.95535,-122.32962,5,6,2,0,1,https://streetcase.vercel.app/map?spot=CA-31
 CA-32,150,32,Sonny Bono Mem Fwy (I-10),Riverside County,CA,33.91875,-116.6262,5,6,0,0,1,https://streetcase.vercel.app/map?spot=CA-32
-CA-33,151,33,Wb (I-10) & Cedar Ave,Rialto,CA,34.06789,-117.39639,5,6,2,0,1,https://streetcase.vercel.app/map?spot=CA-33
+CA-33,151,33,I-10 & Cedar Ave,Rialto,CA,34.06789,-117.39639,5,6,2,0,1,https://streetcase.vercel.app/map?spot=CA-33
 CO-2,152,2,I-25 & MLK Jr Bypass (US-24),Colorado Springs,CO,38.81039,-104.80991,5,6,1,0,1,https://streetcase.vercel.app/map?spot=CO-2
 DE-1,153,1,New Castle Ave (SR-9) & New Castle Avenue,New Castle,DE,39.69961,-75.55239,5,6,2,0,0,https://streetcase.vercel.app/map?spot=DE-1
 FL-20,154,20,SR-436 & SR-50,Orange County,FL,28.56098,-81.31084,5,6,6,0,0,https://streetcase.vercel.app/map?spot=FL-20
@@ -257,7 +257,7 @@ CO-9,255,9,Ramps (I-70) & N Chambers Rd,Aurora,CO,39.77072,-104.81131,5,5,1,0,1,
 CO-10,256,10,Kipling St (SR-391) & US-6 ramp,Lakewood,CO,39.72837,-105.10972,5,5,3,0,0,https://streetcase.vercel.app/map?spot=CO-10
 DC-1,257,1,Southern Ave SE & Ridge Rd SE,Washington,DC,38.87296,-76.93539,5,5,1,0,0,https://streetcase.vercel.app/map?spot=DC-1
 FL-32,258,32,NW 7th Ave (US-441) & Opa Locka Blvd (SR-916),North Miami,FL,25.89838,-80.2108,5,5,1,0,0,https://streetcase.vercel.app/map?spot=FL-32
-FL-33,259,33,Sb (I-75),Sun City Center,FL,27.79147,-82.35666,5,5,0,0,1,https://streetcase.vercel.app/map?spot=FL-33
+FL-33,259,33,I-75,Sun City Center,FL,27.79147,-82.35666,5,5,0,0,1,https://streetcase.vercel.app/map?spot=FL-33
 FL-34,260,34,SR-21 & Jefferson Ave,Clay County,FL,30.13246,-81.78344,5,5,3,1,0,https://streetcase.vercel.app/map?spot=FL-34
 FL-35,261,35,US-192 & Simpson Rd,Osceola County,FL,28.28692,-81.35539,5,5,4,0,0,https://streetcase.vercel.app/map?spot=FL-35
 FL-36,262,36,Southern Blvd (US-98) & Kirk Rd,Palm Beach County,FL,26.67744,-80.10403,5,5,3,0,0,https://streetcase.vercel.app/map?spot=FL-36
@@ -381,12 +381,12 @@ CA-64,379,64,Cajon Blvd & Keenbrook Rd,San Bernardino County,CA,34.25127,-117.45
 CA-65,380,65,SR-152 & Volta Rd,Merced County,CA,37.05656,-120.92654,4,5,0,0,0,https://streetcase.vercel.app/map?spot=CA-65
 CA-66,381,66,Golden State (SR-178) & Q St,Bakersfield,CA,35.38192,-119.01103,4,5,1,0,1,https://streetcase.vercel.app/map?spot=CA-66
 CA-67,382,67,I-8 ramp & SR-163,San Diego,CA,32.76194,-117.16343,4,5,1,0,1,https://streetcase.vercel.app/map?spot=CA-67
-CA-68,383,68,Eb (SR-74) & Hammack Ave,Riverside County,CA,33.71479,-117.30441,4,5,1,0,0,https://streetcase.vercel.app/map?spot=CA-68
+CA-68,383,68,SR-74 & Hammack Ave,Riverside County,CA,33.71479,-117.30441,4,5,1,0,0,https://streetcase.vercel.app/map?spot=CA-68
 CA-69,384,69,I-5 & 5th Ave,San Diego,CA,32.72336,-117.16043,4,5,3,0,1,https://streetcase.vercel.app/map?spot=CA-69
 CA-70,385,70,Inyo Ave (SR-137) & I St,Tulare,CA,36.20502,-119.34874,4,5,1,1,0,https://streetcase.vercel.app/map?spot=CA-70
 CA-71,386,71,I-880,San Leandro,CA,37.71913,-122.17648,4,5,0,0,1,https://streetcase.vercel.app/map?spot=CA-71
 CA-72,387,72,SR-99,Fresno,CA,36.76571,-119.83461,4,5,2,0,1,https://streetcase.vercel.app/map?spot=CA-72
-CA-73,388,73,Nb (SR-99),Bakersfield,CA,35.41432,-119.05721,4,5,2,0,1,https://streetcase.vercel.app/map?spot=CA-73
+CA-73,388,73,SR-99,Bakersfield,CA,35.41432,-119.05721,4,5,2,0,1,https://streetcase.vercel.app/map?spot=CA-73
 CA-74,389,74,US-101 & Mansell St,San Francisco,CA,37.72057,-122.40035,4,5,0,0,1,https://streetcase.vercel.app/map?spot=CA-74
 CA-75,390,75,I-5,Santa Ana,CA,33.77767,-117.87283,4,5,1,0,1,https://streetcase.vercel.app/map?spot=CA-75
 CA-76,391,76,SR-12,San Joaquin County,CA,38.11598,-121.42663,4,5,0,0,0,https://streetcase.vercel.app/map?spot=CA-76
@@ -493,7 +493,7 @@ FL-71,491,71,US-441 & Terrace,Miami Gardens,FL,25.96335,-80.20588,3,5,1,0,0,http
 FL-72,492,72,I-75,Sarasota County,FL,27.34228,-82.4462,3,5,1,0,1,https://streetcase.vercel.app/map?spot=FL-72
 FL-73,493,73,Merrill Rd & Hartsfield Rd,Jacksonville,FL,30.35236,-81.56172,3,5,0,1,0,https://streetcase.vercel.app/map?spot=FL-73
 FL-74,494,74,I-95,Pompano Beach,FL,26.24222,-80.13653,3,5,3,0,1,https://streetcase.vercel.app/map?spot=FL-74
-FL-75,495,75,Sb (I-275),Manatee County,FL,27.58579,-82.51952,3,5,0,0,1,https://streetcase.vercel.app/map?spot=FL-75
+FL-75,495,75,I-275,Manatee County,FL,27.58579,-82.51952,3,5,0,0,1,https://streetcase.vercel.app/map?spot=FL-75
 FL-76,496,76,SR-60 & Lake Wales Rd,Polk County,FL,27.90009,-81.64861,3,5,0,0,0,https://streetcase.vercel.app/map?spot=FL-76
 FL-77,497,77,SR-934 & 25th St,Hialeah,FL,25.84553,-80.26,3,5,1,1,0,https://streetcase.vercel.app/map?spot=FL-77
 FL-78,498,78,US-27 & NW 60th Avenue,Marion County,FL,29.22229,-82.21818,3,5,0,0,0,https://streetcase.vercel.app/map?spot=FL-78
@@ -531,7 +531,7 @@ TN-30,529,30,Kirby Pkwy & Raines Rd,Memphis,TN,35.03498,-89.84767,3,5,0,0,0,http
 TX-77,530,77,SR-71 & Tl SR (SR-130),Austin,TX,30.19411,-97.62364,3,5,0,0,0,https://streetcase.vercel.app/map?spot=TX-77
 TX-78,531,78,I-14,Bell County,TX,31.12249,-97.77684,3,5,0,0,1,https://streetcase.vercel.app/map?spot=TX-78
 TX-79,532,79,Toll (US-290),Austin,TX,30.32969,-97.63589,3,5,0,0,1,https://streetcase.vercel.app/map?spot=TX-79
-TX-80,533,80,Sb (I-35),Austin,TX,30.18338,-97.77525,3,5,0,0,1,https://streetcase.vercel.app/map?spot=TX-80
+TX-80,533,80,I-35,Austin,TX,30.18338,-97.77525,3,5,0,0,1,https://streetcase.vercel.app/map?spot=TX-80
 TX-81,534,81,US-69,Beaumont,TX,30.03353,-94.05994,3,5,0,0,1,https://streetcase.vercel.app/map?spot=TX-81
 TX-82,535,82,Marshall Howard Blvd (US-84) & E Delano Ave (SR-430),Littlefield,TX,33.90311,-102.29782,3,5,0,0,0,https://streetcase.vercel.app/map?spot=TX-82
 TX-83,536,83,North Fwy (I-45),Houston,TX,29.78038,-95.3684,3,5,0,0,1,https://streetcase.vercel.app/map?spot=TX-83
@@ -620,7 +620,7 @@ CA-127,618,127,I-5,San Diego,CA,32.77244,-117.20729,4,4,1,0,1,https://streetcase
 CA-128,619,128,Court St & Garden St,Visalia,CA,36.31332,-119.2914,4,4,2,0,0,https://streetcase.vercel.app/map?spot=CA-128
 CA-129,620,129,SR-138,San Bernardino County,CA,34.32512,-117.4156,4,4,0,0,0,https://streetcase.vercel.app/map?spot=CA-129
 CA-130,621,130,Watt Ave & Roseville Rd,Sacramento County,CA,38.6573,-121.38323,4,4,1,0,0,https://streetcase.vercel.app/map?spot=CA-130
-CA-131,622,131,Sb (I-5),San Diego,CA,32.54412,-117.03252,4,4,0,0,1,https://streetcase.vercel.app/map?spot=CA-131
+CA-131,622,131,I-5,San Diego,CA,32.54412,-117.03252,4,4,0,0,1,https://streetcase.vercel.app/map?spot=CA-131
 CA-132,623,132,San Diego Fwy (I-405),Inglewood,CA,33.9505,-118.36881,4,4,3,0,1,https://streetcase.vercel.app/map?spot=CA-132
 CA-133,624,133,US-101 & Old Bayshore Hwy,San Jose,CA,37.36386,-121.89792,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-133
 CA-134,625,134,Harbor Fwy (I-110) & 220th St,Carson,CA,33.82845,-118.28699,4,4,2,0,1,https://streetcase.vercel.app/map?spot=CA-134
@@ -641,7 +641,7 @@ CA-148,639,148,E Santa Clara St & N 10th St,San Jose,CA,37.34089,-121.88082,4,4,
 CA-149,640,149,US-101 & Via Ferrari,San Jose,CA,37.33541,-121.84952,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-149
 CA-150,641,150,I-80 & Oliver Rd,Fairfield,CA,38.25313,-122.06688,4,4,2,1,1,https://streetcase.vercel.app/map?spot=CA-150
 CA-151,642,151,Compton Blvd & S Lime Ave,Los Angeles County,CA,33.89589,-118.19239,4,4,3,0,0,https://streetcase.vercel.app/map?spot=CA-151
-CA-152,643,152,Nb (I-405),Hawthorne,CA,33.91722,-118.36977,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-152
+CA-152,643,152,San Diego Fwy (I-405),Hawthorne,CA,33.91722,-118.36977,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-152
 CA-153,644,153,1st St & Harbor Blvd,Santa Ana,CA,33.7452,-117.91874,4,4,2,1,0,https://streetcase.vercel.app/map?spot=CA-153
 CA-154,645,154,Santa Ana Freeway (US-101),Los Angeles,CA,34.0537,-118.23492,4,4,3,0,1,https://streetcase.vercel.app/map?spot=CA-154
 CA-155,646,155,I-605 ramp & SR-60,Industry,CA,34.03284,-118.02588,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-155
@@ -652,7 +652,7 @@ CA-159,650,159,SR-60 & I-215,Riverside,CA,33.94373,-117.2903,4,4,0,0,1,https://s
 CA-160,651,160,Florence Ave & Figueroa St,Los Angeles,CA,33.97443,-118.28225,4,4,3,0,0,https://streetcase.vercel.app/map?spot=CA-160
 CA-161,652,161,Sonoma Bl (SR-29) & Yolano Dr,Vallejo,CA,38.13175,-122.25596,4,4,4,0,0,https://streetcase.vercel.app/map?spot=CA-161
 CA-162,653,162,I-805 ramp,San Diego,CA,32.7131,-117.102,4,4,0,0,1,https://streetcase.vercel.app/map?spot=CA-162
-CA-163,654,163,Nb (SR-99),San Joaquin County,CA,37.99757,-121.25494,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-163
+CA-163,654,163,Golden State Hwy (SR-99),San Joaquin County,CA,37.99757,-121.25494,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-163
 CA-164,655,164,Blackstone Ave & Magill Ave,Fresno,CA,36.83677,-119.79027,4,4,1,1,0,https://streetcase.vercel.app/map?spot=CA-164
 CA-165,656,165,Vineland Ave & Vineland Av,Los Angeles,CA,34.19732,-118.37033,4,4,2,0,0,https://streetcase.vercel.app/map?spot=CA-165
 CA-166,657,166,Manchester Ave (SR-42) & Cimarron St,Los Angeles,CA,33.95999,-118.31608,4,4,3,1,0,https://streetcase.vercel.app/map?spot=CA-166
@@ -673,7 +673,7 @@ CA-180,671,180,Vernon Ave & Flower St,Los Angeles,CA,34.00387,-118.28157,4,4,2,1
 CA-181,672,181,Oceanside Blvd & College Blvd,Oceanside,CA,33.20674,-117.28673,4,4,3,0,0,https://streetcase.vercel.app/map?spot=CA-181
 CA-182,673,182,Vermont Ave & 106th St,Los Angeles,CA,33.94087,-118.29167,4,4,2,0,0,https://streetcase.vercel.app/map?spot=CA-182
 CA-183,674,183,10th St W & Avenue K-8,Lancaster,CA,34.67489,-118.1485,4,4,2,0,0,https://streetcase.vercel.app/map?spot=CA-183
-CA-184,675,184,Nb (I-605),Los Alamitos,CA,33.79891,-118.08486,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-184
+CA-184,675,184,I-605,Los Alamitos,CA,33.79891,-118.08486,4,4,1,0,1,https://streetcase.vercel.app/map?spot=CA-184
 CA-185,676,185,Alemany Blvd & Industrial St,San Francisco,CA,37.73694,-122.40724,4,4,1,2,0,https://streetcase.vercel.app/map?spot=CA-185
 CA-186,677,186,Olive St & 111th Pl,Los Angeles,CA,33.93353,-118.28099,4,4,3,1,0,https://streetcase.vercel.app/map?spot=CA-186
 CA-187,678,187,Ronald Reagan Fwy (SR-118) & Desmond St,Los Angeles,CA,34.28067,-118.41893,4,4,4,0,0,https://streetcase.vercel.app/map?spot=CA-187
@@ -1510,7 +1510,7 @@ CA-244,1508,244,SR-99,Sutter County,CA,38.8961,-121.58116,3,3,0,0,0,https://stre
 CA-245,1509,245,Cottonwood Rd & Pacheco Rd,Bakersfield,CA,35.3108,-118.98543,3,3,2,0,0,https://streetcase.vercel.app/map?spot=CA-245
 CA-246,1510,246,Pomoma Fwy (SR-60),Ontario,CA,34.0304,-117.61837,3,3,1,0,1,https://streetcase.vercel.app/map?spot=CA-246
 CA-247,1511,247,Riverside Ave & Madrona St,Rialto,CA,34.11735,-117.37039,3,3,2,0,0,https://streetcase.vercel.app/map?spot=CA-247
-CA-248,1512,248,Nb (I-5),National City,CA,32.65765,-117.10698,3,3,2,0,1,https://streetcase.vercel.app/map?spot=CA-248
+CA-248,1512,248,I-5,National City,CA,32.65765,-117.10698,3,3,2,0,1,https://streetcase.vercel.app/map?spot=CA-248
 CA-249,1513,249,Ortega Hwy (SR-74),Riverside County,CA,33.64125,-117.38177,3,3,0,0,0,https://streetcase.vercel.app/map?spot=CA-249
 CA-250,1514,250,Ramon Rd & Whispering Palms Trl,Cathedral City,CA,33.81594,-116.4708,3,3,3,0,0,https://streetcase.vercel.app/map?spot=CA-250
 CA-251,1515,251,Cerritos Ave & Beach Blvd (RT-39),Stanton,CA,33.81019,-117.99272,3,3,2,0,0,https://streetcase.vercel.app/map?spot=CA-251
@@ -1535,7 +1535,7 @@ CA-269,1533,269,I-15,San Diego,CA,32.79404,-117.11205,3,3,0,0,1,https://streetca
 CA-270,1534,270,Jackson St (SR-92) & Santa Clara St,Hayward,CA,37.65008,-122.09111,3,3,2,1,0,https://streetcase.vercel.app/map?spot=CA-270
 CA-271,1535,271,Walerga Rd & Elverta Rd,Sacramento,CA,38.71363,-121.36448,3,3,1,0,0,https://streetcase.vercel.app/map?spot=CA-271
 CA-272,1536,272,W 8th St (SR-32) & Broadway St,Chico,CA,39.72576,-121.83606,3,3,1,0,0,https://streetcase.vercel.app/map?spot=CA-272
-CA-273,1537,273,Nb (I-15),San Bernardino County,CA,35.35186,-115.93773,3,3,1,0,1,https://streetcase.vercel.app/map?spot=CA-273
+CA-273,1537,273,I-15,San Bernardino County,CA,35.35186,-115.93773,3,3,1,0,1,https://streetcase.vercel.app/map?spot=CA-273
 CA-274,1538,274,Fruitridge Rd & Mendicino Blvd,Sacramento,CA,38.52505,-121.46268,3,3,2,0,0,https://streetcase.vercel.app/map?spot=CA-274
 CA-275,1539,275,Atlantic Ave & Rhea St,Long Beach,CA,33.79219,-118.18505,3,3,1,0,0,https://streetcase.vercel.app/map?spot=CA-275
 CA-276,1540,276,Wilshire Blvd & S Alvarado St,Los Angeles,CA,34.05835,-118.27578,3,3,3,0,0,https://streetcase.vercel.app/map?spot=CA-276
@@ -1559,7 +1559,7 @@ CA-293,1557,293,Huntington Dr & Portola Ave,Los Angeles,CA,34.08946,-118.17053,3
 CA-294,1558,294,Byron Hwy & J-4,Contra Costa County,CA,37.83513,-121.60927,3,3,0,0,0,https://streetcase.vercel.app/map?spot=CA-294
 CA-295,1559,295,I-80,Hercules,CA,38.02599,-122.25937,3,3,1,0,1,https://streetcase.vercel.app/map?spot=CA-295
 CA-296,1560,296,Monte Vista Ave & Richton St,Montclair,CA,34.09487,-117.6984,3,3,0,1,0,https://streetcase.vercel.app/map?spot=CA-296
-CA-297,1561,297,Nb (SR-57),Placentia,CA,33.86306,-117.87784,3,3,0,0,1,https://streetcase.vercel.app/map?spot=CA-297
+CA-297,1561,297,SR-57 ramp,Placentia,CA,33.86306,-117.87784,3,3,0,0,1,https://streetcase.vercel.app/map?spot=CA-297
 CA-298,1562,298,SR-74 & Riverside St,Lake Elsinore,CA,33.71112,-117.31212,3,3,0,0,0,https://streetcase.vercel.app/map?spot=CA-298
 CA-299,1563,299,Mission Blvd & Wineville Rd,Jurupa Valley,CA,34.02454,-117.54125,3,3,1,0,0,https://streetcase.vercel.app/map?spot=CA-299
 CA-300,1564,300,I-5,Los Angeles,CA,34.22754,-118.39058,3,3,2,0,1,https://streetcase.vercel.app/map?spot=CA-300
@@ -1731,7 +1731,7 @@ CA-465,1729,465,Nb El Camino Real (US-101),Santa Barbara County,CA,34.85844,-120
 CA-466,1730,466,I-605,Norwalk,CA,33.89155,-118.10476,3,3,1,0,1,https://streetcase.vercel.app/map?spot=CA-466
 CA-467,1731,467,Century Blvd & Inglewood Ave,Inglewood,CA,33.94541,-118.3611,3,3,2,0,0,https://streetcase.vercel.app/map?spot=CA-467
 CA-468,1732,468,Rosecrans Ave,Los Angeles County,CA,33.90263,-118.2574,3,3,2,1,0,https://streetcase.vercel.app/map?spot=CA-468
-CA-469,1733,469,Nb (I-5) & Laurel Canyon Bl,Los Angeles,CA,34.23256,-118.4059,3,3,1,0,1,https://streetcase.vercel.app/map?spot=CA-469
+CA-469,1733,469,I-5 & Laurel Canyon Bl,Los Angeles,CA,34.23256,-118.4059,3,3,1,0,1,https://streetcase.vercel.app/map?spot=CA-469
 CA-470,1734,470,Indian Canyon Dr & Garnet Av,North Palm Springs,CA,33.90184,-116.54543,3,3,1,1,0,https://streetcase.vercel.app/map?spot=CA-470
 CA-471,1735,471,International Blvd (SR-185) & 92nd Ave,Oakland,CA,37.74933,-122.17425,3,3,3,0,0,https://streetcase.vercel.app/map?spot=CA-471
 CA-472,1736,472,Ronald Packard Pkwy (SR-78) & Hacienda Dr,Vista,CA,33.18472,-117.28602,3,3,2,0,1,https://streetcase.vercel.app/map?spot=CA-472
@@ -1976,7 +1976,7 @@ FL-303,1974,303,Tamiami Trail (US-41) & Bahia Vista St,Sarasota,FL,27.32287,-82.
 FL-304,1975,304,SR-932 & 10th Ave,Miami-Dade County,FL,25.86903,-80.21401,3,3,0,1,0,https://streetcase.vercel.app/map?spot=FL-304
 FL-305,1976,305,SR-710,Okeechobee,FL,27.2212,-80.7652,3,3,0,0,0,https://streetcase.vercel.app/map?spot=FL-305
 FL-306,1977,306,SR-91 & US-441,Davie,FL,26.08546,-80.20269,3,3,1,0,0,https://streetcase.vercel.app/map?spot=FL-306
-FL-307,1978,307,Nb (I-75),Gibsonton,FL,27.86279,-82.34709,3,3,1,0,1,https://streetcase.vercel.app/map?spot=FL-307
+FL-307,1978,307,I-75,Gibsonton,FL,27.86279,-82.34709,3,3,1,0,1,https://streetcase.vercel.app/map?spot=FL-307
 FL-308,1979,308,W Tennessee St (US-90) & Junco Ct,Tallahassee,FL,30.45929,-84.35488,3,3,2,0,0,https://streetcase.vercel.app/map?spot=FL-308
 FL-309,1980,309,CR-655 & Reiter Dr,Auburndale,FL,28.06293,-81.81752,3,3,2,0,0,https://streetcase.vercel.app/map?spot=FL-309
 FL-310,1981,310,US-19 & 61st St,Manatee County,FL,27.56493,-82.56507,3,3,0,2,0,https://streetcase.vercel.app/map?spot=FL-310
@@ -2069,7 +2069,7 @@ FL-396,2067,396,US-29 & CR-196,Escambia County,FL,30.68043,-87.35095,3,3,0,0,0,h
 FL-397,2068,397,SR-79 & SR-20,Ebro,FL,30.44306,-85.87456,3,3,1,0,0,https://streetcase.vercel.app/map?spot=FL-397
 FL-398,2069,398,S Orange Blossom Trl (US-441) & Taft Vineland Road,Orange County,FL,28.42081,-81.4047,3,3,1,0,0,https://streetcase.vercel.app/map?spot=FL-398
 FL-399,2070,399,Vermont Ave & 4th St,Saint Cloud,FL,28.25603,-81.29248,3,3,0,0,0,https://streetcase.vercel.app/map?spot=FL-399
-FL-400,2071,400,Sb (I-275),Saint Petersburg,FL,27.78551,-82.66117,3,3,1,0,1,https://streetcase.vercel.app/map?spot=FL-400
+FL-400,2071,400,I-275,Saint Petersburg,FL,27.78551,-82.66117,3,3,1,0,1,https://streetcase.vercel.app/map?spot=FL-400
 FL-401,2072,401,S Military Trl (SR-809),Palm Beach County,FL,26.65746,-80.11257,3,3,3,0,0,https://streetcase.vercel.app/map?spot=FL-401
 FL-402,2073,402,US-1 & Kennedy Pkwy,Volusia County,FL,28.83362,-80.84168,3,3,0,0,0,https://streetcase.vercel.app/map?spot=FL-402
 FL-403,2074,403,US-27 & Hal McRae Blvd,Avon Park,FL,27.5846,-81.51451,3,3,0,1,0,https://streetcase.vercel.app/map?spot=FL-403
@@ -2085,7 +2085,7 @@ FL-412,2083,412,US-41 & Bee Ridge Rd (SR-758),Sarasota,FL,27.29882,-82.53056,3,3
 FL-413,2084,413,CR-464C,Marion County,FL,29.08013,-81.89224,3,3,0,0,0,https://streetcase.vercel.app/map?spot=FL-413
 FL-414,2085,414,CR-1 & CR-694,Seminole,FL,27.83998,-82.76215,3,3,3,0,0,https://streetcase.vercel.app/map?spot=FL-414
 FL-415,2086,415,US-90 & SR-10,Jacksonville,FL,30.32273,-81.5403,3,3,2,0,0,https://streetcase.vercel.app/map?spot=FL-415
-FL-416,2087,416,Eb (SR-84) & Nob Hill Road,Davie,FL,26.107,-80.28202,3,3,1,1,0,https://streetcase.vercel.app/map?spot=FL-416
+FL-416,2087,416,SR-84 & Nob Hill Road,Davie,FL,26.107,-80.28202,3,3,1,1,0,https://streetcase.vercel.app/map?spot=FL-416
 FL-417,2088,417,CR-526 & North Ivey Lane,Orange County,FL,28.54752,-81.43438,3,3,0,0,0,https://streetcase.vercel.app/map?spot=FL-417
 FL-418,2089,418,SR-811 & NE 17th Ct,Pompano Beach,FL,26.14991,-80.13235,3,3,3,0,0,https://streetcase.vercel.app/map?spot=FL-418
 FL-419,2090,419,County Line Rd & West Pipkin Rd,Polk County,FL,27.97096,-82.05555,3,3,0,0,0,https://streetcase.vercel.app/map?spot=FL-419
@@ -2203,7 +2203,7 @@ FL-530,2201,530,NW 2th Ave & SR-817,Miami Gardens,FL,25.95619,-80.24554,3,3,1,0,
 FL-531,2202,531,NW 79th St (SR-934) & NW 12th Pl,Miami-Dade County,FL,25.84672,-80.21897,3,3,2,0,0,https://streetcase.vercel.app/map?spot=FL-531
 FL-532,2203,532,SW 8th St (US-41) & SW 27th Ave,Miami,FL,25.76512,-80.24035,3,3,2,0,0,https://streetcase.vercel.app/map?spot=FL-532
 FL-533,2204,533,SR-802 & Golfview Rd,Lake Worth,FL,26.61583,-80.04724,3,3,0,3,0,https://streetcase.vercel.app/map?spot=FL-533
-FL-534,2205,534,Nb (I-95),Boca Raton,FL,26.42089,-80.09029,3,3,1,0,1,https://streetcase.vercel.app/map?spot=FL-534
+FL-534,2205,534,I-95,Boca Raton,FL,26.42089,-80.09029,3,3,1,0,1,https://streetcase.vercel.app/map?spot=FL-534
 FL-535,2206,535,I-95 & SR-704,West Palm Beach,FL,26.70571,-80.07642,3,3,0,0,1,https://streetcase.vercel.app/map?spot=FL-535
 FL-536,2207,536,SR-52 & Paradise Pointe Way,Pasco County,FL,28.33705,-82.62422,3,3,2,0,0,https://streetcase.vercel.app/map?spot=FL-536
 FL-537,2208,537,SR-809 & Masten Dr,West Palm Beach,FL,26.69429,-80.11148,3,3,0,1,0,https://streetcase.vercel.app/map?spot=FL-537
@@ -2310,7 +2310,7 @@ GA-128,2308,128,78 Gordon Hwy (US-1) & SR-0010,Augusta,GA,33.43914,-82.01768,3,3
 GA-129,2309,129,I-75 & Route 129303,Atlanta,GA,33.71523,-84.39813,3,3,2,0,1,https://streetcase.vercel.app/map?spot=GA-129
 GA-130,2310,130,I-85 & SR-403 access rd,Doraville,GA,33.90068,-84.2445,3,3,1,0,1,https://streetcase.vercel.app/map?spot=GA-130
 GA-131,2311,131,Deans Bridge Rd (US-1) & Golden Camp Rd,Augusta,GA,33.42867,-82.04674,3,3,1,0,0,https://streetcase.vercel.app/map?spot=GA-131
-GA-132,2312,132,Eb (I-285),Panthersville,GA,33.69874,-84.27701,3,3,1,0,1,https://streetcase.vercel.app/map?spot=GA-132
+GA-132,2312,132,I-285,Panthersville,GA,33.69874,-84.27701,3,3,1,0,1,https://streetcase.vercel.app/map?spot=GA-132
 GA-133,2313,133,Route 439609 & I-75,Kennesaw,GA,34.05173,-84.59472,3,3,2,0,0,https://streetcase.vercel.app/map?spot=GA-133
 GA-134,2314,134,82 Liberty Expy (US-19) & Liberty Expy (US-82),Albany,GA,31.61417,-84.1703,3,3,1,0,1,https://streetcase.vercel.app/map?spot=GA-134
 GA-135,2315,135,SR-1 & I-85,Columbus,GA,32.52641,-84.96025,3,3,3,0,0,https://streetcase.vercel.app/map?spot=GA-135
@@ -2660,7 +2660,7 @@ NV-35,2658,35,I-80 & Sparks Blvd,Washoe County,NV,39.52806,-119.7161,3,3,2,0,1,h
 NV-36,2659,36,US-50 & US-95A,Silver Springs,NV,39.41619,-119.22496,3,3,0,0,0,https://streetcase.vercel.app/map?spot=NV-36
 NV-37,2660,37,SR-592 & Lindell Rd,Clark County,NV,36.11504,-115.21641,3,3,1,0,0,https://streetcase.vercel.app/map?spot=NV-37
 NV-38,2661,38,S Las Vegas Blvd & Agate Ave,Clark County,NV,36.02463,-115.17237,3,3,0,0,0,https://streetcase.vercel.app/map?spot=NV-38
-NV-39,2662,39,Northbound (I-15) & Sahara Ave (SR-589),Clark County,NV,36.14536,-115.16987,3,3,2,0,1,https://streetcase.vercel.app/map?spot=NV-39
+NV-39,2662,39,I-15 ramp & Sahara Ave (SR-589),Clark County,NV,36.14536,-115.16987,3,3,2,0,1,https://streetcase.vercel.app/map?spot=NV-39
 NV-40,2663,40,W Charleston Blvd,Las Vegas,NV,36.15906,-115.27734,3,3,1,0,0,https://streetcase.vercel.app/map?spot=NV-40
 NV-41,2664,41,E Charleston Blvd & S 10th St,Las Vegas,NV,36.15885,-115.14023,3,3,3,0,0,https://streetcase.vercel.app/map?spot=NV-41
 NV-42,2665,42,SR-592 & S Decatur Blvd,Clark County,NV,36.11583,-115.20876,3,3,0,0,0,https://streetcase.vercel.app/map?spot=NV-42
@@ -3079,7 +3079,7 @@ TX-238,3077,238,Winslow Ave & SR-78,Dallas,TX,32.79422,-96.74645,3,3,1,0,0,https
 TX-239,3078,239,SR-302 & FM 866,Ector County,TX,31.89913,-102.58631,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-239
 TX-240,3079,240,R L Thornton Fwy (I-30) & Haskell Ave,Dallas,TX,32.7854,-96.768,3,3,2,0,1,https://streetcase.vercel.app/map?spot=TX-240
 TX-241,3080,241,1st St & Westwood Dr,Abilene,TX,32.45143,-99.76714,3,3,2,0,0,https://streetcase.vercel.app/map?spot=TX-241
-TX-242,3081,242,Business (US-59) & Wood St (FM 1686),Victoria County,TX,28.85133,-96.8923,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-242
+TX-242,3081,242,Bu (US-59) & Wood St (FM 1686),Victoria County,TX,28.85133,-96.8923,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-242
 TX-243,3082,243,FM 346,Smith County,TX,32.15705,-95.40609,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-243
 TX-244,3083,244,Rl Thornton Fwy (I-30),Dallas,TX,32.77387,-96.79315,3,3,2,0,1,https://streetcase.vercel.app/map?spot=TX-244
 TX-245,3084,245,Blue Mound Rd Ramp (FM 156) & SR-114,Denton County,TX,33.02894,-97.30954,3,3,0,0,0,https://streetcase.vercel.app/map?spot=TX-245
