@@ -8,7 +8,7 @@ TX-co-dallas-county,Dallas County,county,TX,1705,448,-96.7933,32.7884,-97.0016,3
 CA-ci-los-angeles,Los Angeles,city,CA,1637,729,-118.3263,34.0551,-118.5886,33.7899,-118.2035,34.2944
 CA-co-riverside-county,Riverside County,county,CA,1618,389,-117.154,33.8334,-117.5646,33.5007,-115.83,34.0141
 TX-ci-houston,Houston,city,TX,1582,505,-95.3994,29.7405,-95.6442,29.6023,-95.1894,29.9636
-FL-co-miami-dade-county,Miami-dade County,county,FL,1577,444,-80.2641,25.8097,-80.4797,25.4692,-80.1481,25.9581
+FL-co-miami-dade-county,Miami-Dade County,county,FL,1577,444,-80.2641,25.8097,-80.4797,25.4692,-80.1481,25.9581
 CA-co-san-diego-county,San Diego County,county,CA,1486,468,-117.0993,32.8092,-117.3572,32.568,-116.5231,33.3561
 AZ-ci-phoenix,Phoenix,city,AZ,1428,494,-112.1045,33.4943,-112.2378,33.3775,-111.9778,33.7132
 FL-co-broward-county,Broward County,county,FL,1298,361,-80.1922,26.1365,-80.4339,25.9811,-80.1013,26.3083
@@ -50,7 +50,7 @@ KY-co-jefferson-county,Jefferson County,county,KY,624,170,-85.7371,38.1949,-85.8
 GA-co-dekalb-county,Dekalb County,county,GA,619,222,-84.2409,33.7435,-84.3427,33.657,-84.0937,33.909
 FL-co-pinellas-county,Pinellas County,county,FL,609,188,-82.7214,27.869,-82.8017,27.7412,-82.6371,28.1414
 MO-co-jackson-county,Jackson County,county,MO,603,106,-94.5108,39.0452,-94.6021,38.887,-94.2224,39.1329
-MD-co-prince-george-s-county,Prince George`s County,county,MD,601,183,-76.8951,38.8895,-76.9988,38.6772,-76.7422,39.0735
+MD-co-prince-george-s-county,Prince George's County,county,MD,601,183,-76.8951,38.8895,-76.9988,38.6772,-76.7422,39.0735
 FL-co-lee-county,Lee County,county,FL,600,121,-81.84,26.6117,-82.0022,26.3454,-81.5993,26.7258
 NM-co-bernalillo-county,Bernalillo County,county,NM,592,216,-106.6271,35.0871,-106.8556,34.9601,-106.4167,35.1994
 OH-co-franklin-county,Franklin County,county,OH,591,141,-82.9807,39.958,-83.1609,39.8497,-82.817,40.1031
@@ -68,6 +68,7 @@ FL-co-marion-county,Marion County,county,FL,522,92,-82.1369,29.1686,-82.4392,28.
 FL-co-pasco-county,Pasco County,county,FL,520,122,-82.5798,28.2791,-82.7404,28.1768,-82.1614,28.4339
 CA-co-alameda-county,Alameda County,county,CA,517,157,-122.1302,37.7195,-122.3021,37.496,-121.6997,37.8588
 NC-ci-charlotte,Charlotte,city,NC,516,131,-80.836,35.238,-80.979,35.0789,-80.6799,35.3505
+MO-co-st-louis-county,St. Louis County,county,MO,512,138,-90.3316,38.7186,-90.5641,38.4872,-90.2367,38.812
 OK-co-oklahoma-county,Oklahoma County,county,OK,486,139,-97.5259,35.4681,-97.6543,35.3891,-97.2322,35.6527
 WI-co-milwaukee-county,Milwaukee County,county,WI,478,106,-87.9575,43.0657,-88.047,42.9205,-87.8837,43.1515
 WA-co-pierce-county,Pierce County,county,WA,476,97,-122.4208,47.1778,-122.6948,46.8885,-122.0592,47.3284
@@ -87,7 +88,6 @@ LA-co-east-baton-rouge-county,East Baton Rouge County,county,LA,427,125,-91.1172
 AR-co-pulaski-county,Pulaski County,county,AR,426,131,-92.3208,34.7436,-92.465,34.6076,-92.0913,34.9404
 GA-ci-atlanta,Atlanta,city,GA,424,141,-84.399,33.7505,-84.5362,33.6502,-84.323,33.8576
 OR-co-multnomah-county,Multnomah County,county,OR,419,145,-122.5659,45.5246,-122.7369,45.4656,-122.299,45.6202
-MO-co-st-louis-county,St Louis County,county,MO,418,110,-90.3338,38.7201,-90.5585,38.4872,-90.2308,38.812
 CA-co-tulare-county,Tulare County,county,CA,411,66,-119.292,36.2374,-119.4787,35.8367,-118.8916,36.5604
 CT-co-hartford-county,Hartford County,county,CT,404,93,-72.6871,41.7529,-72.9239,41.5884,-72.5316,41.9855
 CO-co-el-paso-county,El Paso County,county,CO,401,62,-104.7576,38.849,-104.8635,38.6721,-104.3118,39.0734
@@ -116,6 +116,7 @@ DE-co-new-castle-county,New Castle County,county,DE,336,93,-75.6399,39.6786,-75.
 FL-ci-miami,Miami,city,FL,333,121,-80.2198,25.7916,-80.4172,25.5846,-80.1732,25.9365
 CO-ci-denver,Denver,city,CO,332,97,-104.9748,39.7402,-105.0532,39.6385,-104.7843,39.7983
 CO-co-denver-county,Denver County,county,CO,332,97,-104.9748,39.7402,-105.0532,39.6385,-104.7843,39.7983
+MO-ci-st-louis,St. Louis,city,MO,331,93,-90.2374,38.6443,-90.3016,38.5564,-90.1864,38.7229
 MO-co-st-louis-city-county,St. Louis (city) County,county,MO,331,93,-90.2374,38.6443,-90.3016,38.5564,-90.1864,38.7229
 MI-co-oakland-county,Oakland County,county,MI,329,76,-83.2825,42.5926,-83.6038,42.4441,-83.0957,42.8443
 GA-co-cobb-county,Cobb County,county,GA,328,95,-84.5521,33.9202,-84.723,33.7806,-84.4366,34.0663
@@ -176,7 +177,6 @@ VA-co-fairfax-county,Fairfax County,county,VA,253,87,-77.2201,38.8318,-77.4425,3
 WA-co-snohomish-county,Snohomish County,county,WA,253,66,-122.2074,47.9414,-122.3193,47.8024,-121.7561,48.2528
 PA-co-bucks-county,Bucks County,county,PA,252,44,-74.9771,40.1926,-75.381,40.082,-74.7967,40.4995
 NV-co-washoe-county,Washoe County,county,NV,251,66,-119.7851,39.5336,-119.9273,39.3265,-119.3317,39.6644
-MO-ci-st-louis,St. Louis,city,MO,250,73,-90.2382,38.6389,-90.3025,38.5539,-90.1877,38.7068
 CO-ci-colorado-springs,Colorado Springs,city,CO,247,47,-104.7775,38.8471,-104.8484,38.7858,-104.6804,38.9417
 CA-co-solano-county,Solano County,county,CA,245,59,-122.0663,38.2469,-122.2755,38.084,-121.7116,38.5133
 CO-co-jefferson-county,Jefferson County,county,CO,245,45,-105.11,39.7254,-105.3396,39.5017,-105.0533,39.8802
@@ -185,6 +185,7 @@ NY-co-monroe-county,Monroe County,county,NY,245,63,-77.6188,43.1667,-77.9213,43.
 SC-co-lexington-county,Lexington County,county,SC,244,42,-81.1837,33.9211,-81.4781,33.7321,-81.0379,34.0877
 OR-co-marion-county,Marion County,county,OR,241,54,-122.9634,44.954,-123.0612,44.7419,-122.3916,45.232
 SC-co-berkeley-county,Berkeley County,county,SC,240,44,-80.041,33.1239,-80.29,32.9163,-79.7625,33.4052
+FL-co-st-lucie-county,St. Lucie County,county,FL,239,44,-80.3593,27.3838,-80.5644,27.2288,-80.2665,27.5398
 NJ-co-camden-county,Camden County,county,NJ,239,98,-75.0491,39.8848,-75.1187,39.6775,-74.868,39.9615
 TX-co-ector-county,Ector County,county,TX,239,35,-102.3923,31.8645,-102.6971,31.7335,-102.3007,32.0233
 CA-co-monterey-county,Monterey County,county,CA,238,47,-121.6736,36.6692,-121.9118,35.9884,-121.0476,36.8825
@@ -255,7 +256,7 @@ TX-co-ellis-county,Ellis County,county,TX,196,21,-96.8225,32.4276,-97.061,32.140
 AL-co-tuscaloosa-county,Tuscaloosa County,county,AL,195,28,-87.5491,33.2062,-87.7529,33.0446,-87.134,33.4713
 FL-co-leon-county,Leon County,county,FL,194,51,-84.2852,30.4492,-84.4061,30.3404,-84.0952,30.5874
 DE-co-sussex-county,Sussex County,county,DE,192,27,-75.396,38.679,-75.6676,38.468,-75.0982,38.8765
-KY-ci-lexington-fayette,Lexington-fayette,city,KY,192,47,-84.4841,38.045,-84.62,37.937,-84.3525,38.1305
+KY-ci-lexington-fayette,Lexington-Fayette,city,KY,192,47,-84.4841,38.045,-84.62,37.937,-84.3525,38.1305
 KY-co-fayette-county,Fayette County,county,KY,192,47,-84.4841,38.045,-84.62,37.937,-84.3525,38.1305
 NE-ci-omaha,Omaha,city,NE,192,35,-95.9952,41.2602,-96.1908,41.2014,-95.9286,41.34
 TX-ci-arlington,Arlington,city,TX,192,46,-97.1062,32.7096,-97.207,32.6199,-97.0462,32.7694
@@ -264,7 +265,6 @@ CA-co-san-francisco-county,San Francisco County,county,CA,191,90,-122.4189,37.76
 CA-co-san-mateo-county,San Mateo County,county,CA,191,57,-122.3647,37.5616,-122.4928,37.2933,-122.1437,37.7011
 OH-ci-cincinnati,Cincinnati,city,OH,191,41,-84.5216,39.1361,-84.6056,39.0972,-84.4235,39.2054
 CA-co-placer-county,Placer County,county,CA,190,27,-121.2106,38.8752,-121.3872,38.7265,-120.2069,39.2902
-FL-co-st-lucie-county,St Lucie County,county,FL,190,34,-80.356,27.3802,-80.5538,27.2288,-80.2638,27.5383
 LA-co-calcasieu-county,Calcasieu County,county,LA,190,31,-93.2492,30.2275,-93.6716,30.1066,-93.0301,30.3886
 NC-co-buncombe-county,Buncombe County,county,NC,190,39,-82.5575,35.5711,-82.7164,35.46,-82.3327,35.769
 WA-ci-seattle,Seattle,city,WA,190,89,-122.3291,47.603,-122.3869,47.5172,-122.2775,47.7303
@@ -286,6 +286,7 @@ GA-co-chatham-county,Chatham County,county,GA,182,58,-81.1538,32.0511,-81.3124,3
 TX-co-cameron-county,Cameron County,county,TX,180,50,-97.5533,26.0999,-97.8279,25.9008,-97.1794,26.2702
 CA-co-madera-county,Madera County,county,CA,179,30,-120.0286,36.9868,-120.3738,36.8512,-119.5522,37.3637
 CA-co-sonoma-county,Sonoma County,county,CA,179,36,-122.7259,38.4119,-123.0975,38.1954,-122.458,38.7374
+FL-co-st-johns-county,St. Johns County,county,FL,179,34,-81.399,29.9164,-81.6191,29.6654,-81.2838,30.1256
 GA-ci-augusta,Augusta,city,GA,179,44,-82.0336,33.4381,-82.1563,33.2783,-81.9433,33.515
 MA-co-essex-county,Essex County,county,MA,177,34,-70.9783,42.665,-71.2009,42.4541,-70.754,42.8528
 MO-co-jefferson-county,Jefferson County,county,MO,177,13,-90.4869,38.3297,-90.7091,38.0663,-90.3551,38.4851
@@ -356,6 +357,7 @@ FL-ci-pompano-beach,Pompano Beach,city,FL,144,44,-80.1348,26.2351,-80.1843,26.10
 NC-co-randolph-county,Randolph County,county,NC,144,24,-79.8285,35.7709,-80.0436,35.5586,-79.6003,35.8989
 AR-co-washington-county,Washington County,county,AR,143,32,-94.1544,36.12,-94.4373,35.7893,-93.9776,36.1988
 CA-ci-anaheim,Anaheim,city,CA,143,49,-117.8992,33.8364,-117.9932,33.8014,-117.7171,33.8691
+IN-co-st-joseph-county,St. Joseph County,county,IN,143,22,-86.2354,41.675,-86.491,41.485,-86.084,41.7485
 MS-co-jackson-county,Jackson County,county,MS,143,31,-88.6074,30.4437,-88.8757,30.3655,-88.4234,30.7184
 NC-ci-winston-salem,Winston Salem,city,NC,143,32,-80.2549,36.0915,-80.3367,36.0325,-80.1585,36.1942
 MO-ci-springfield,Springfield,city,MO,142,25,-93.2957,37.2008,-93.3876,37.1273,-93.2255,37.2504
@@ -364,7 +366,6 @@ FL-co-clay-county,Clay County,county,FL,141,28,-81.7807,30.0963,-82.0364,29.7842
 NY-ci-islip,Islip,city,NY,141,44,-73.2421,40.7641,-73.2947,40.6963,-73.0748,40.8102
 NC-co-catawba-county,Catawba County,county,NC,141,20,-81.2442,35.6882,-81.4426,35.5659,-80.9911,35.7817
 TX-co-kaufman-county,Kaufman County,county,TX,141,16,-96.274,32.6807,-96.5123,32.3907,-96.0871,32.8121
-FL-co-st-johns-county,St Johns County,county,FL,140,30,-81.4017,29.9184,-81.6259,29.6535,-81.2838,30.1232
 LA-co-rapides-county,Rapides County,county,LA,140,40,-92.4745,31.3095,-92.7666,30.9946,-92.165,31.4096
 LA-co-livingston-county,Livingston County,county,LA,140,18,-90.8144,30.4748,-90.9713,30.2697,-90.5539,30.6304
 OR-co-jackson-county,Jackson County,county,OR,140,21,-122.8557,42.3864,-123.168,42.0982,-122.4266,42.6919
@@ -487,7 +488,6 @@ OH-ci-akron,Akron,city,OH,112,17,-81.5068,41.0613,-81.5751,41.0288,-81.4474,41.1
 TN-co-wilson-county,Wilson County,county,TN,112,8,-86.3798,36.1891,-86.5815,36.0224,-86.1338,36.2762
 TX-co-comal-county,Comal County,county,TX,112,12,-98.1495,29.7694,-98.5133,29.6287,-98.0223,29.9731
 FL-co-flagler-county,Flagler County,county,FL,111,14,-81.223,29.4969,-81.3902,29.3539,-81.1556,29.6291
-IN-co-st-joseph-county,St Joseph County,county,IN,111,16,-86.2446,41.672,-86.47,41.4853,-86.0877,41.7483
 OH-ci-dayton,Dayton,city,OH,111,23,-84.2061,39.7691,-84.2583,39.7304,-84.1249,39.8197
 PA-ci-pittsburgh,Pittsburgh,city,PA,111,27,-79.9875,40.4422,-80.0521,40.3822,-79.8978,40.4831
 PA-co-schuylkill-county,Schuylkill County,county,PA,111,9,-76.1988,40.6964,-76.5718,40.537,-75.8447,40.8902
@@ -522,6 +522,7 @@ KS-co-shawnee-county,Shawnee County,county,KS,105,16,-95.683,39.0368,-95.9023,38
 ME-co-cumberland-county,Cumberland County,county,ME,105,14,-70.3423,43.7528,-70.6462,43.5703,-69.9769,44.0325
 MD-co-cecil-county,Cecil County,county,MD,105,13,-75.9063,39.6175,-76.1482,39.4386,-75.791,39.7051
 MI-co-monroe-county,Monroe County,county,MI,105,15,-83.458,41.9306,-83.7443,41.7325,-83.2594,42.084
+MN-co-st-louis-county,St. Louis County,county,MN,105,8,-92.4566,47.3715,-92.9836,46.7351,-91.8885,48.1804
 NC-co-duplin-county,Duplin County,county,NC,105,15,-77.9632,34.9116,-78.1354,34.7531,-77.7334,35.1466
 NC-co-nash-county,Nash County,county,NC,105,11,-77.9028,35.9427,-78.2103,35.7887,-77.7875,36.1493
 OH-co-clark-county,Clark County,county,OH,105,19,-83.8166,39.9211,-84.0392,39.8095,-83.6178,40.0178
@@ -619,7 +620,6 @@ GA-co-douglas-county,Douglas County,county,GA,94,14,-84.733,33.7496,-84.9013,33.
 GA-co-floyd-county,Floyd County,county,GA,94,9,-85.1747,34.2633,-85.3694,34.1122,-85.0519,34.3937
 IN-co-madison-county,Madison County,county,IN,94,17,-85.6793,40.1,-85.8621,39.9918,-85.5765,40.3392
 IA-co-scott-county,Scott County,county,IA,94,18,-90.574,41.5589,-90.8508,41.4905,-90.3856,41.695
-MO-co-st-louis-county,St. Louis County,county,MO,94,28,-90.3297,38.7184,-90.6071,38.4859,-90.2387,38.8194
 NV-co-nye-county,Nye County,county,NV,94,6,-116.2103,36.8055,-117.1997,36.1363,-115.482,38.9821
 PA-co-lebanon-county,Lebanon County,county,PA,94,5,-76.4514,40.35,-76.6271,40.228,-76.3043,40.4931
 TX-ci-laredo,Laredo,city,TX,94,22,-99.4763,27.5375,-99.6859,27.4034,-99.4392,27.688
@@ -660,6 +660,7 @@ CO-ci-lakewood,Lakewood,city,CO,88,20,-105.1039,39.7127,-105.1936,39.641,-105.05
 CO-ci-pueblo,Pueblo,city,CO,88,20,-104.6153,38.2585,-104.6624,38.2185,-104.5732,38.3264
 HI-ci-honolulu,Honolulu,city,HI,88,35,-157.8548,21.3126,-158.0625,21.273,-157.6993,21.4181
 LA-co-st-landry-county,St. Landry County,county,LA,88,10,-92.0839,30.5313,-92.4129,30.3807,-91.7558,30.7908
+MN-ci-st-paul,St. Paul,city,MN,88,22,-93.0973,44.9517,-93.2016,44.9017,-93.0072,44.9901
 NC-co-franklin-county,Franklin County,county,NC,88,6,-78.337,36.0471,-78.5216,35.8709,-78.1252,36.2168
 OK-co-canadian-county,Canadian County,county,OK,88,6,-97.7747,35.5007,-98.2426,35.3771,-97.6742,35.682
 SC-ci-charleston,Charleston,city,SC,88,33,-80.008,32.7932,-80.1089,32.6977,-79.9358,32.8999
@@ -675,7 +676,7 @@ NY-co-ulster-county,Ulster County,county,NY,87,9,-74.0586,41.8304,-74.5224,41.60
 OH-co-wayne-county,Wayne County,county,OH,87,7,-81.9049,40.8434,-82.1096,40.6757,-81.6612,40.9748
 OR-co-josephine-county,Josephine County,county,OR,87,6,-123.4486,42.375,-123.73,42.0267,-123.3007,42.6861
 TN-co-sevier-county,Sevier County,county,TN,87,8,-83.5661,35.8573,-83.7737,35.687,-83.2975,35.986
-AK-co-matanuska-susitna-county,Matanuska-susitna County,county,AK,86,4,-149.5263,61.5871,-150.0784,61.4421,-147.303,62.5681
+AK-co-matanuska-susitna-county,Matanuska-Susitna County,county,AK,86,4,-149.5263,61.5871,-150.0784,61.4421,-147.303,62.5681
 GA-ci-decatur,Decatur,city,GA,86,31,-84.2407,33.7272,-84.3104,33.6775,-84.1856,33.789
 IL-co-champaign-county,Champaign County,county,IL,86,11,-88.2336,40.1232,-88.4319,39.9085,-87.9872,40.343
 IL-co-kankakee-county,Kankakee County,county,IL,86,10,-87.8027,41.1316,-88.0112,41.004,-87.5671,41.2961
@@ -691,7 +692,6 @@ GA-co-houston-county,Houston County,county,GA,85,12,-83.6632,32.5785,-83.7661,32
 ID-co-bonneville-county,Bonneville County,county,ID,85,7,-111.9953,43.5046,-112.1231,43.3147,-111.1573,43.6106
 IA-co-linn-county,Linn County,county,IA,85,8,-91.6694,41.9981,-91.826,41.8792,-91.4433,42.2829
 MI-co-berrien-county,Berrien County,county,MI,85,16,-86.4313,41.9716,-86.7001,41.7882,-86.2428,42.1887
-MN-co-st-louis-county,St Louis County,county,MN,85,7,-92.4566,47.4009,-92.9495,46.7501,-91.9132,48.0698
 MS-co-washington-county,Washington County,county,MS,85,22,-91.0197,33.3982,-91.1084,33.1452,-90.8387,33.4422
 NC-co-rockingham-county,Rockingham County,county,NC,85,11,-79.7328,36.3677,-79.9958,36.2515,-79.5675,36.5173
 OR-ci-salem,Salem,city,OR,85,28,-123.0194,44.9357,-123.0847,44.8693,-122.9525,45.0
@@ -720,7 +720,6 @@ CA-ci-moreno-valley,Moreno Valley,city,CA,81,25,-117.2332,33.9318,-117.2857,33.8
 GA-co-forsyth-county,Forsyth County,county,GA,81,12,-84.1288,34.2212,-84.2438,34.0766,-83.9877,34.3288
 IN-co-vigo-county,Vigo County,county,IN,81,10,-87.3979,39.4483,-87.5224,39.3101,-87.244,39.6034
 LA-co-acadia-county,Acadia County,county,LA,81,14,-92.3629,30.2365,-92.5829,30.1233,-92.1931,30.4734
-MO-ci-saint-louis,Saint Louis,city,MO,81,20,-90.2363,38.654,-90.2919,38.5734,-90.186,38.7587
 NM-co-eddy-county,Eddy County,county,NM,81,7,-104.2321,32.4293,-104.5429,32.1672,-103.8016,32.8896
 NC-co-scotland-county,Scotland County,county,NC,81,8,-79.4657,34.7727,-79.5959,34.684,-79.337,34.9369
 VA-ci-hampton,Hampton,city,VA,81,12,-76.3822,37.0367,-76.4304,37.0004,-76.3093,37.0915
@@ -776,7 +775,6 @@ IL-co-macon-county,Macon County,county,IL,75,7,-88.9553,39.8475,-89.0873,39.7464
 LA-co-bossier-county,Bossier County,county,LA,75,10,-93.6872,32.5422,-93.7369,32.4257,-93.4723,32.8938
 MD-co-washington-county,Washington County,county,MD,75,16,-77.7487,39.634,-78.2287,39.4865,-77.6126,39.7095
 MI-ci-grand-rapids,Grand Rapids,city,MI,75,24,-85.6568,42.9458,-85.691,42.8942,-85.5902,43.0183
-MN-ci-st-paul,St. Paul,city,MN,75,19,-93.0961,44.9513,-93.2003,44.9017,-93.0072,44.9901
 MO-co-cass-county,Cass County,county,MO,75,4,-94.368,38.7396,-94.5884,38.4845,-94.1307,38.8348
 NY-co-oswego-county,Oswego County,county,NY,75,6,-76.307,43.3739,-76.5925,43.2462,-75.8535,43.5806
 NC-co-rutherford-county,Rutherford County,county,NC,75,10,-81.879,35.3339,-82.0789,35.1876,-81.7411,35.5169
@@ -827,6 +825,7 @@ FL-co-okeechobee-county,Okeechobee County,county,FL,71,5,-80.8287,27.2573,-81.01
 GA-co-clarke-county,Clarke County,county,GA,71,19,-83.3798,33.9534,-83.4951,33.9161,-83.2996,34.0221
 MA-co-barnstable-county,Barnstable County,county,MA,71,13,-70.3546,41.6657,-70.6368,41.5505,-69.9883,41.8896
 MS-co-scott-county,Scott County,county,MS,71,7,-89.4869,32.4002,-89.7411,32.3032,-89.33,32.5755
+MO-co-st-francois-county,St. Francois County,county,MO,71,12,-90.4535,37.8013,-90.638,37.6628,-90.2897,38.0109
 NY-co-ontario-county,Ontario County,county,NY,71,9,-77.2785,42.8863,-77.4788,42.7064,-76.9779,43.0174
 OK-co-pottawatomie-county,Pottawatomie County,county,OK,71,9,-96.9238,35.3327,-97.1342,34.9856,-96.7773,35.4357
 TX-co-navarro-county,Navarro County,county,TX,71,6,-96.4656,32.1005,-96.7343,31.8924,-96.2057,32.3028
@@ -850,7 +849,7 @@ FL-ci-largo,Largo,city,FL,69,24,-82.7625,27.906,-82.8337,27.7866,-82.659,27.9387
 FL-co-de-soto-county,De Soto County,county,FL,69,9,-81.8854,27.2089,-82.0511,27.0679,-81.7836,27.3216
 GA-co-colquitt-county,Colquitt County,county,GA,69,6,-83.7627,31.1656,-83.9618,31.0708,-83.5332,31.2995
 KY-co-pulaski-county,Pulaski County,county,KY,69,8,-84.6226,37.1042,-84.7115,36.9498,-84.3237,37.295
-MD-co-st-mary-s-county,St. Mary`s County,county,MD,69,6,-76.6044,38.3098,-76.7883,38.194,-76.4233,38.4952
+MD-co-st-mary-s-county,St. Mary's County,county,MD,69,6,-76.6044,38.3098,-76.7883,38.194,-76.4233,38.4952
 MI-co-bay-county,Bay County,county,MI,69,14,-83.9545,43.6046,-84.1582,43.5316,-83.7788,43.8991
 NV-co-elko-county,Elko County,county,NV,69,2,-115.4749,40.8678,-116.1423,40.294,-114.0705,41.9262
 NC-co-caldwell-county,Caldwell County,county,NC,69,6,-81.5339,35.8836,-81.6613,35.7988,-81.3591,36.0759
@@ -879,6 +878,7 @@ TX-co-grimes-county,Grimes County,county,TX,68,3,-95.9829,30.4259,-96.1295,30.25
 CA-ci-vallejo,Vallejo,city,CA,67,24,-122.2485,38.1197,-122.2827,38.0733,-122.1919,38.1507
 MD-co-wicomico-county,Wicomico County,county,MD,67,7,-75.6064,38.3801,-75.7688,38.3018,-75.3697,38.4958
 MO-co-lincoln-county,Lincoln County,county,MO,67,3,-90.9423,38.9869,-91.2562,38.9097,-90.754,39.1613
+NY-co-st-lawrence-county,St. Lawrence County,county,NY,67,7,-75.1503,44.6068,-75.7621,44.2205,-74.6279,44.9715
 NC-co-granville-county,Granville County,county,NC,67,5,-78.648,36.2182,-78.7743,36.0644,-78.5327,36.5237
 OK-co-creek-county,Creek County,county,OK,67,7,-96.2248,35.9884,-96.6139,35.6666,-96.0384,36.1193
 SC-co-oconee-county,Oconee County,county,SC,67,7,-83.0267,34.6817,-83.2512,34.5025,-82.8698,34.9887
@@ -966,10 +966,10 @@ CA-ci-orange,Orange,city,CA,61,20,-117.8533,33.7913,-117.8976,33.7775,-117.7644,
 GA-co-laurens-county,Laurens County,county,GA,61,6,-82.9305,32.5394,-83.1538,32.2325,-82.69,32.6609
 LA-co-iberia-county,Iberia County,county,LA,61,12,-91.8372,29.9857,-91.9638,29.9136,-91.6749,30.0707
 MI-ci-lansing,Lansing,city,MI,61,7,-84.5599,42.7047,-84.5989,42.665,-84.5053,42.7488
+MI-co-st-joseph-county,St. Joseph County,county,MI,61,1,-85.6232,41.854,-85.7484,41.7669,-85.3593,42.0443
 MS-co-madison-county,Madison County,county,MS,61,6,-90.0737,32.5851,-90.3282,32.4017,-89.8058,32.7797
 MS-co-lamar-county,Lamar County,county,MS,61,7,-89.3986,31.2954,-89.6337,31.0993,-89.3482,31.4215
 NY-co-broome-county,Broome County,county,NY,61,12,-75.8992,42.1098,-76.0904,42.024,-75.4423,42.2913
-NY-co-st-lawrence-county,St Lawrence County,county,NY,61,7,-75.1546,44.6068,-75.7353,44.2649,-74.6279,44.9715
 OH-co-miami-county,Miami County,county,OH,61,1,-84.2195,40.039,-84.417,39.8971,-84.0676,40.1855
 OR-co-umatilla-county,Umatilla County,county,OR,61,11,-118.9861,45.7666,-119.4067,45.1019,-118.3871,45.9766
 SC-co-fairfield-county,Fairfield County,county,SC,61,5,-81.042,34.3493,-81.3041,34.2444,-80.9139,34.5335
@@ -1068,7 +1068,6 @@ KS-ci-topeka,Topeka,city,KS,56,12,-95.6785,39.0352,-95.7524,38.9998,-95.6124,39.
 MN-co-sherburne-county,Sherburne County,county,MN,56,4,-93.726,45.4467,-94.1278,45.2995,-93.5314,45.5591
 MS-co-alcorn-county,Alcorn County,county,MS,56,6,-88.5483,34.9053,-88.7623,34.7832,-88.4261,34.9865
 MO-co-barry-county,Barry County,county,MO,56,1,-93.8859,36.6999,-94.0611,36.5117,-93.6085,36.9146
-MO-co-st-francois-county,St Francois County,county,MO,56,11,-90.4657,37.8394,-90.638,37.6628,-90.3023,38.0109
 NM-co-chaves-county,Chaves County,county,NM,56,13,-104.5227,33.3734,-104.6902,33.0285,-104.2027,33.6443
 NY-co-schenectady-county,Schenectady County,county,NY,56,11,-73.9399,42.7987,-74.1674,42.7503,-73.8459,42.8893
 OR-ci-eugene,Eugene,city,OR,56,24,-123.1339,44.0589,-123.1955,44.0334,-123.0548,44.0975
@@ -1229,17 +1228,18 @@ TX-co-hood-county,Hood County,county,TX,50,4,-97.7644,32.4672,-98.0344,32.3566,-
 WA-co-kittitas-county,Kittitas County,county,WA,50,4,-120.8191,47.1813,-121.4042,46.7914,-120.1113,47.4051
 WI-co-jefferson-county,Jefferson County,county,WI,50,8,-88.7333,43.0255,-88.9934,42.852,-88.5509,43.1914
 WI-co-wood-county,Wood County,county,WI,50,3,-89.9848,44.4536,-90.2281,44.2972,-89.7802,44.6702
+WI-co-st-croix-county,St. Croix County,county,WI,50,4,-92.5373,44.9971,-92.76,44.8721,-92.1967,45.1946
 AL-co-escambia-county,Escambia County,county,AL,49,4,-87.4405,31.0813,-87.5879,31.0057,-86.8544,31.2273
 AR-co-mississippi-county,Mississippi County,county,AR,49,6,-90.0077,35.7791,-90.2405,35.5247,-89.8849,35.9407
 CA-ci-richmond,Richmond,city,CA,49,18,-122.3384,37.934,-122.4013,37.9027,-122.3092,37.9849
 CA-co-inyo-county,Inyo County,county,CA,49,3,-117.9472,36.339,-118.3203,35.8839,-116.1419,37.1874
 FL-ci-miramar,Miramar,city,FL,49,11,-80.2571,25.9794,-80.4317,25.9596,-80.203,26.1663
-FL-co-st-lucie-county,St. Lucie County,county,FL,49,10,-80.3723,27.4047,-80.5644,27.2292,-80.2884,27.554
 GA-ci-gainesville,Gainesville,city,GA,49,12,-83.8224,34.2957,-83.9155,34.2089,-83.6457,34.4273
 GA-co-effingham-county,Effingham County,county,GA,49,5,-81.3337,32.3249,-81.4803,32.118,-81.1887,32.4871
 ID-co-bingham-county,Bingham County,county,ID,49,1,-112.3675,43.1891,-112.862,42.8795,-112.0259,43.4103
 IN-ci-south-bend,South Bend,city,IN,49,11,-86.2519,41.6729,-86.3565,41.5787,-86.2038,41.745
 MS-co-lincoln-county,Lincoln County,county,MS,49,4,-90.4576,31.547,-90.571,31.3793,-90.3223,31.6964
+MO-ci-st-joseph,St. Joseph,city,MO,49,6,-94.8316,39.7683,-94.8743,39.7093,-94.7931,39.811
 NH-co-carroll-county,Carroll County,county,NH,49,4,-71.1458,43.9318,-71.3556,43.5935,-70.9983,44.1197
 PA-co-indiana-county,Indiana County,county,PA,49,4,-79.0952,40.6097,-79.2985,40.4268,-78.8227,40.8858
 TN-ci-kingsport,Kingsport,city,TN,49,12,-82.547,36.5464,-82.6249,36.4788,-82.4308,36.5768
@@ -1360,7 +1360,6 @@ IL-co-coles-county,Coles County,county,IL,44,0,-88.3084,39.4815,-88.4204,39.4098
 IN-co-henry-county,Henry County,county,IN,44,0,-85.4137,39.9098,-85.5644,39.8071,-85.249,40.0329
 KS-co-butler-county,Butler County,county,KS,44,4,-96.9811,37.7231,-97.1355,37.5195,-96.7469,38.0425
 LA-co-lincoln-county,Lincoln County,county,LA,44,8,-92.6608,32.5389,-92.7653,32.4674,-92.4472,32.7402
-MI-co-st-joseph-county,St Joseph County,county,MI,44,1,-85.6338,41.8618,-85.7484,41.7669,-85.4083,42.0225
 MS-ci-gulfport,Gulfport,city,MS,44,16,-89.0793,30.3912,-89.1151,30.3659,-89.0224,30.4687
 MS-ci-biloxi,Biloxi,city,MS,44,14,-88.9218,30.3947,-88.9832,30.3925,-88.858,30.4603
 MS-co-neshoba-county,Neshoba County,county,MS,44,4,-89.1335,32.6949,-89.301,32.5793,-88.9916,32.7898
@@ -1400,7 +1399,6 @@ MD-co-allegany-county,Allegany County,county,MD,43,5,-78.8338,39.6127,-79.0161,3
 MA-co-hampshire-county,Hampshire County,county,MA,43,8,-72.6251,42.3253,-72.8905,42.2213,-72.2765,42.4413
 MI-co-clinton-county,Clinton County,county,MI,43,5,-84.5425,42.8565,-84.8136,42.7751,-84.3806,43.1053
 MS-co-holmes-county,Holmes County,county,MS,43,5,-90.0022,33.0902,-90.2975,32.9375,-89.7969,33.2306
-MO-ci-st-joseph,St. Joseph,city,MO,43,4,-94.834,39.7693,-94.874,39.7093,-94.8,39.811
 MO-co-webster-county,Webster County,county,MO,43,3,-92.8957,37.2543,-93.068,37.1214,-92.7361,37.4168
 MO-co-mcdonald-county,McDonald County,county,MO,43,1,-94.4054,36.5656,-94.6058,36.515,-94.1653,36.7361
 NV-ci-henderson,Henderson,city,NV,43,12,-115.0199,36.0459,-115.1201,35.9613,-114.9266,36.0885
@@ -1421,6 +1419,7 @@ WV-co-jefferson-county,Jefferson County,county,WV,43,2,-77.8494,39.308,-77.9256,
 WY-co-natrona-county,Natrona County,county,WY,43,2,-106.3421,42.8483,-107.1392,42.4808,-106.1496,43.1157
 AZ-ci-bullhead-city,Bullhead City,city,AZ,42,13,-114.5691,35.1122,-114.6213,35.0232,-114.5046,35.1907
 AR-co-union-county,Union County,county,AR,42,2,-92.6626,33.1678,-92.9014,33.0145,-92.1699,33.3484
+AR-co-st-francis-county,St. Francis County,county,AR,42,3,-90.7775,35.0345,-91.0606,34.9282,-90.444,35.1323
 CA-ci-newport-beach,Newport Beach,city,CA,42,14,-117.8736,33.6213,-117.9478,33.5732,-117.8365,33.6621
 CO-ci-commerce-city,Commerce City,city,CO,42,6,-104.9222,39.8158,-104.9429,39.79,-104.772,39.9106
 FL-ci-palm-coast,Palm Coast,city,FL,42,5,-81.223,29.5528,-81.2822,29.4553,-81.1808,29.6291
@@ -1485,7 +1484,6 @@ VA-co-caroline-county,Caroline County,county,VA,41,5,-77.4633,38.0446,-77.5209,3
 VA-co-botetourt-county,Botetourt County,county,VA,41,2,-79.8168,37.4561,-79.9168,37.3622,-79.6518,37.7587
 WA-ci-renton,Renton,city,WA,41,11,-122.2005,47.4712,-122.2357,47.4429,-122.1375,47.5335
 WI-co-oconto-county,Oconto County,county,WI,41,0,-88.2224,44.884,-88.6036,44.6919,-87.8659,45.3569
-WI-co-st-croix-county,St Croix County,county,WI,41,4,-92.5289,44.9907,-92.7399,44.8924,-92.1967,45.1946
 AK-co-fairbanks-north-star-county,Fairbanks North Star County,county,AK,40,5,-147.7067,64.8463,-148.186,64.5604,-147.0355,65.1534
 AR-ci-fayetteville,Fayetteville,city,AR,40,9,-94.1623,36.0784,-94.205,36.0401,-94.1123,36.1338
 AR-co-crawford-county,Crawford County,county,AR,40,7,-94.2691,35.4917,-94.4345,35.4342,-94.0624,35.6888
@@ -1531,7 +1529,6 @@ AZ-co-santa-cruz-county,Santa Cruz County,county,AZ,39,5,-110.9587,31.4739,-111.
 CA-ci-turlock,Turlock,city,CA,39,14,-120.8581,37.4974,-120.895,37.4711,-120.8379,37.5352
 FL-ci-delray-beach,Delray Beach,city,FL,39,8,-80.0899,26.4577,-80.1874,26.426,-80.0615,26.5883
 FL-ci-homestead,Homestead,city,FL,39,11,-80.4741,25.4772,-80.4839,25.448,-80.4168,25.5379
-FL-co-st-johns-county,St. Johns County,county,FL,39,4,-81.3802,29.9137,-81.6056,29.6776,-81.2635,30.1611
 FL-co-bradford-county,Bradford County,county,FL,39,5,-82.1339,29.9331,-82.2874,29.762,-82.0535,30.1014
 GA-co-toombs-county,Toombs County,county,GA,39,7,-82.3646,32.1753,-82.468,31.9732,-82.2699,32.2805
 GA-co-decatur-county,Decatur County,county,GA,39,2,-84.5524,30.8876,-84.7498,30.7133,-84.4149,31.0461
@@ -1556,6 +1553,7 @@ TX-co-frio-county,Frio County,county,TX,39,5,-99.1132,28.9156,-99.3944,28.7415,-
 TX-co-callahan-county,Callahan County,county,TX,39,4,-99.4035,32.374,-99.6056,32.1104,-99.1307,32.4322
 TX-co-live-oak-county,Live Oak County,county,TX,39,2,-98.0991,28.3465,-98.3245,28.0741,-97.8707,28.6316
 TX-co-titus-county,Titus County,county,TX,39,6,-94.9693,33.1955,-95.1163,33.0888,-94.8548,33.363
+UT-ci-st-george,St. George,city,UT,39,6,-113.5931,37.1166,-113.6256,37.0082,-113.5219,37.2009
 VA-co-york-county,York County,county,VA,39,4,-76.6387,37.2549,-76.7449,37.1457,-76.4396,37.3579
 VA-co-shenandoah-county,Shenandoah County,county,VA,39,2,-78.53,38.8555,-78.7249,38.6673,-78.3483,39.0183
 WA-ci-spokane-valley,Spokane Valley,city,WA,39,10,-117.2378,47.6572,-117.3393,47.641,-117.1536,47.6967
@@ -1873,10 +1871,9 @@ GA-co-wayne-county,Wayne County,county,GA,32,7,-81.9093,31.6037,-82.0937,31.381,
 GA-co-grady-county,Grady County,county,GA,32,6,-84.1961,30.874,-84.3673,30.6824,-84.0837,31.0789
 GA-co-meriwether-county,Meriwether County,county,GA,32,1,-84.7263,33.0305,-84.8618,32.8791,-84.5384,33.2119
 ID-co-boise-county,Boise County,county,ID,32,1,-115.9926,44.014,-116.216,43.6179,-115.2681,44.1696
-IN-co-st-joseph-county,St. Joseph County,county,IN,32,6,-86.2172,41.6878,-86.5101,41.4815,-86.0614,41.7532
 KY-co-carter-county,Carter County,county,KY,32,2,-83.0329,38.3226,-83.3102,38.1724,-82.7807,38.4637
 LA-co-sabine-county,Sabine County,county,LA,32,2,-93.5252,31.6181,-93.7984,31.257,-93.3556,31.8449
-MD-co-queen-anne-s-county,Queen Anne`s County,county,MD,32,5,-76.0646,38.9846,-76.3555,38.896,-75.7666,39.2184
+MD-co-queen-anne-s-county,Queen Anne's County,county,MD,32,5,-76.0646,38.9846,-76.3555,38.896,-75.7666,39.2184
 MA-co-franklin-county,Franklin County,county,MA,32,2,-72.571,42.6018,-72.8697,42.4319,-72.246,42.7116
 MI-ci-pontiac,Pontiac,city,MI,32,8,-83.2804,42.6468,-83.5885,42.6144,-83.2542,42.7958
 MI-ci-kalamazoo,Kalamazoo,city,MI,32,11,-85.5799,42.2817,-85.6482,42.245,-85.5306,42.3069
@@ -1973,7 +1970,6 @@ AR-ci-pine-bluff,Pine Bluff,city,AR,30,12,-92.0259,34.2056,-92.1044,34.1419,-91.
 AR-ci-bentonville,Bentonville,city,AR,30,6,-94.2096,36.3529,-94.2949,36.3079,-94.1754,36.4392
 AR-co-polk-county,Polk County,county,AR,30,1,-94.2547,34.5785,-94.4573,34.3278,-94.0369,34.6441
 AR-co-columbia-county,Columbia County,county,AR,30,1,-93.2252,33.2662,-93.48,33.0266,-93.0226,33.4373
-AR-co-st-francis-county,St Francis County,county,AR,30,3,-90.7765,35.0345,-91.1207,34.9275,-90.444,35.1323
 CA-ci-simi-valley,Simi Valley,city,CA,30,6,-118.7405,34.2718,-118.8016,34.2289,-118.648,34.3111
 CA-ci-thousand-oaks,Thousand Oaks,city,CA,30,7,-118.8543,34.1851,-118.9606,34.1314,-118.8203,34.244
 CO-ci-longmont,Longmont,city,CO,30,6,-105.1025,40.164,-105.1534,40.1379,-105.0459,40.2049
@@ -2121,7 +2117,7 @@ MS-co-attala-county,Attala County,county,MS,28,0,-89.5857,33.047,-89.7814,32.936
 MT-co-park-county,Park County,county,MT,28,0,-110.6322,45.6598,-110.8715,45.0275,-109.8975,46.1685
 MT-co-ravalli-county,Ravalli County,county,MT,28,0,-114.1186,46.3152,-114.2915,45.7016,-114.0027,46.6608
 NE-co-buffalo-county,Buffalo County,county,NE,28,2,-99.0788,40.712,-99.389,40.6646,-98.8091,41.0203
-NV-co-ind-city-carson-city-county,Ind.city-carson City County,county,NV,28,9,-119.7511,39.1828,-119.7953,39.1209,-119.7034,39.2278
+NV-co-ind-city-carson-city-county,Ind.city-Carson City County,county,NV,28,9,-119.7511,39.1828,-119.7953,39.1209,-119.7034,39.2278
 NJ-ci-winslow,Winslow,city,NJ,28,6,-74.9443,39.7106,-75.0003,39.6536,-74.8248,39.7496
 NJ-ci-sayreville,Sayreville,city,NJ,28,12,-74.2956,40.4646,-74.3551,40.4315,-74.261,40.5022
 NM-ci-rio-rancho,Rio Rancho,city,NM,28,4,-106.6577,35.2834,-106.824,35.2219,-106.5843,35.3714
@@ -2146,7 +2142,6 @@ TX-co-scurry-county,Scurry County,county,TX,28,1,-100.9485,32.7216,-101.1036,32.
 TX-co-coleman-county,Coleman County,county,TX,28,2,-99.4255,31.8273,-99.6904,31.555,-99.2191,32.0096
 TX-co-bosque-county,Bosque County,county,TX,28,0,-97.6177,31.8325,-97.8965,31.6658,-97.3624,32.1214
 UT-ci-murray,Murray,city,UT,28,10,-111.8884,40.6525,-111.9257,40.6302,-111.8364,40.6782
-UT-ci-st-george,St. George,city,UT,28,5,-113.5939,37.1183,-113.6286,37.0082,-113.5209,37.2076
 UT-co-summit-county,Summit County,county,UT,28,4,-111.4015,40.741,-111.6101,40.6274,-110.8477,41.2235
 VT-co-orleans-county,Orleans County,county,VT,28,1,-72.207,44.8602,-72.5196,44.7198,-71.9591,44.9941
 VA-co-rockbridge-county,Rockbridge County,county,VA,28,2,-79.4068,37.8115,-79.6082,37.6358,-79.1585,37.9464
@@ -2392,6 +2387,7 @@ MO-co-dallas-county,Dallas County,county,MO,24,2,-93.0509,37.6794,-93.1796,37.51
 MO-co-stoddard-county,Stoddard County,county,MO,24,2,-89.9286,36.8631,-90.1982,36.6593,-89.7429,37.1062
 NE-co-saunders-county,Saunders County,county,NE,24,0,-96.6028,41.2347,-96.832,41.1032,-96.4257,41.3981
 NJ-ci-new-brunswick,New Brunswick,city,NJ,24,10,-74.4518,40.489,-74.5001,40.3081,-74.3781,40.5845
+NJ-ci-mt-laurel,Mount Laurel,city,NJ,24,5,-74.9084,39.9551,-74.9671,39.9241,-74.7943,40.0047
 NM-ci-carlsbad,Carlsbad,city,NM,24,5,-104.229,32.4034,-104.2733,32.332,-104.1375,32.4642
 NM-co-roosevelt-county,Roosevelt County,county,NM,24,3,-103.3392,34.1839,-103.901,33.656,-103.0479,34.4495
 NY-ci-tarrytown,Tarrytown,city,NY,24,10,-73.8142,41.0461,-73.8635,41.0033,-73.7747,41.1616
@@ -2675,7 +2671,9 @@ MN-ci-duluth,Duluth,city,MN,21,4,-92.1219,46.7876,-92.2558,46.6563,-92.0524,46.8
 MS-ci-oxford,Oxford,city,MS,21,3,-89.5085,34.3595,-89.5619,34.2923,-89.4884,34.3983
 MS-co-tishomingo-county,Tishomingo County,county,MS,21,1,-88.2418,34.7813,-88.3367,34.4935,-88.1501,34.9813
 MS-co-wilkinson-county,Wilkinson County,county,MS,21,3,-91.2435,31.1083,-91.3846,31.0545,-91.0717,31.3254
+MO-ci-st-peters,St. Peters,city,MO,21,3,-90.6008,38.7922,-90.6573,38.7432,-90.561,38.817
 MO-co-ralls-county,Ralls County,county,MO,21,2,-91.447,39.5994,-91.6591,39.3241,-91.286,39.6749
+MO-co-ste-genevieve-county,Ste. Genevieve County,county,MO,21,3,-90.2095,37.924,-90.4213,37.7596,-89.963,38.0488
 MO-co-pike-county,Pike County,county,MO,21,1,-91.2372,39.3466,-91.413,39.2395,-90.9892,39.4521
 NH-ci-nashua,Nashua,city,NH,21,3,-71.4889,42.7545,-71.5286,42.7195,-71.4402,42.796
 NJ-ci-wayne,Wayne,city,NJ,21,6,-74.25,40.9368,-74.2748,40.8943,-74.2071,40.9748
@@ -2765,10 +2763,10 @@ MI-co-menominee-county,Menominee County,county,MI,20,1,-87.5948,45.4509,-87.7172
 MI-co-emmet-county,Emmet County,county,MI,20,2,-84.9072,45.3893,-85.0353,45.2929,-84.7329,45.7635
 MN-ci-blaine,Blaine,city,MN,20,5,-93.2348,45.1678,-93.2653,45.1252,-93.1878,45.2047
 MN-co-freeborn-county,Freeborn County,county,MN,20,0,-93.3595,43.6552,-93.5793,43.5295,-93.0905,43.8215
-MN-co-st-louis-county,St. Louis County,county,MN,20,1,-92.3385,47.2198,-93.0229,46.6563,-91.8688,48.2417
 MN-co-winona-county,Winona County,county,MN,20,1,-91.6602,44.0274,-92.0688,43.8744,-91.321,44.1214
 MS-co-calhoun-county,Calhoun County,county,MS,20,1,-89.2892,33.9589,-89.4144,33.807,-89.1553,34.148
 MS-co-clay-county,Clay County,county,MS,20,1,-88.6372,33.6097,-88.9491,33.5377,-88.4978,33.7968
+MO-ci-st-charles,St. Charles,city,MO,20,4,-90.5258,38.7821,-90.5759,38.7333,-90.4744,38.8149
 MO-co-perry-county,Perry County,county,MO,20,1,-89.8871,37.739,-90.0447,37.6052,-89.6235,37.8461
 MO-co-oregon-county,Oregon County,county,MO,20,1,-91.5431,36.6013,-91.6499,36.5265,-91.2139,36.8304
 MO-co-moniteau-county,Moniteau County,county,MO,20,0,-92.5709,38.6393,-92.8055,38.4353,-92.4477,38.6552
@@ -2778,7 +2776,6 @@ NV-co-douglas-county,Douglas County,county,NV,20,0,-119.7794,38.9558,-119.9555,3
 NV-co-esmeralda-county,Esmeralda County,county,NV,20,1,-117.4708,38.0177,-118.0503,37.4439,-117.2192,38.1425
 NH-ci-concord,Concord,city,NH,20,6,-71.5472,43.2159,-71.6058,43.1586,-71.4677,43.2825
 NJ-ci-millville,Millville,city,NJ,20,7,-75.0289,39.3995,-75.0952,39.3651,-74.9967,39.4212
-NJ-ci-mt-laurel,Mt Laurel,city,NJ,20,3,-74.9108,39.9516,-74.9671,39.9241,-74.7943,40.0047
 NY-ci-poughkeepsie,Poughkeepsie,city,NY,20,7,-73.9009,41.6954,-73.9326,41.6136,-73.8446,41.7339
 NY-ci-utica,Utica,city,NY,20,7,-75.2295,43.0995,-75.2587,43.0725,-75.1773,43.1238
 NY-ci-kingston,Kingston,city,NY,20,3,-74.0101,41.9492,-74.0835,41.9196,-73.9716,41.9914
@@ -2850,6 +2847,7 @@ GA-ci-buford,Buford,city,GA,19,1,-83.9939,34.0855,-84.0755,34.0392,-83.9154,34.1
 GA-co-jones-county,Jones County,county,GA,19,0,-83.5647,32.9337,-83.6651,32.8542,-83.3668,33.1825
 GA-co-screven-county,Screven County,county,GA,19,3,-81.635,32.7293,-81.8301,32.5494,-81.4915,32.8871
 HI-ci-kailua-kona,Kailua Kona,city,HI,19,3,-155.9813,19.711,-156.0337,19.6076,-155.8636,19.8796
+HI-ci-kane-ohe,Kaneʻohe,city,HI,19,3,-157.8114,21.3973,-157.8388,21.3755,-157.7608,21.4526
 ID-co-gem-county,Gem County,county,ID,19,0,-116.4781,43.8613,-116.7124,43.8216,-116.2973,44.1427
 IL-ci-forest-park,Forest Park,city,IL,19,1,-87.8176,41.8721,-87.8334,41.857,-87.8045,41.8834
 IL-ci-quincy,Quincy,city,IL,19,3,-91.3871,39.9352,-91.4165,39.8798,-91.3292,39.9505
@@ -2986,7 +2984,6 @@ MI-co-chippewa-county,Chippewa County,county,MI,18,1,-84.4396,46.2889,-84.7103,4
 MI-co-cheboygan-county,Cheboygan County,county,MI,18,0,-84.5667,45.447,-84.7321,45.229,-84.2885,45.7885
 MN-co-mille-lacs-county,Mille Lacs County,county,MN,18,2,-93.6623,46.0549,-93.8017,45.5611,-93.5364,46.2377
 MN-co-faribault-county,Faribault County,county,MN,18,0,-94.0377,43.6594,-94.2478,43.6131,-93.6682,43.8314
-MO-ci-st-charles,St. Charles,city,MO,18,4,-90.5258,38.7821,-90.5759,38.7333,-90.4744,38.8149
 MO-co-adair-county,Adair County,county,MO,18,1,-92.5826,40.2415,-92.8198,40.0678,-92.4029,40.2901
 MO-co-barton-county,Barton County,county,MO,18,0,-94.299,37.4752,-94.5917,37.3873,-94.097,37.6196
 MO-co-douglas-county,Douglas County,county,MO,18,1,-92.5391,36.9541,-92.8128,36.8212,-92.1164,37.0313
@@ -3014,6 +3011,7 @@ OK-co-murray-county,Murray County,county,OK,18,2,-97.129,34.5064,-97.1924,34.384
 OK-co-woodward-county,Woodward County,county,OK,18,0,-99.341,36.4054,-99.5026,36.1734,-98.9962,36.4918
 OR-co-union-county,Union County,county,OR,18,0,-118.0148,45.2994,-118.3033,45.0231,-117.6928,45.6023
 RI-ci-smithfield,Smithfield,city,RI,18,2,-71.5311,41.8843,-71.5836,41.8645,-71.4699,41.9419
+SC-ci-mt-pleasant,Mount Pleasant,city,SC,18,3,-79.8272,32.8403,-79.9044,32.7916,-79.7416,32.8891
 SC-ci-hardeeville,Hardeeville,city,SC,18,3,-81.0765,32.2877,-81.0991,32.1589,-81.0179,32.3769
 SC-ci-north-myrtle-beach,North Myrtle Beach,city,SC,18,4,-78.6842,33.8282,-78.7465,33.7945,-78.6252,33.8784
 TN-ci-greeneville,Greeneville,city,TN,18,4,-82.8188,36.1769,-82.9013,36.1212,-82.7619,36.2664
@@ -3054,7 +3052,7 @@ CO-co-saguache-county,Saguache County,county,CO,17,1,-106.0709,38.1034,-106.5861
 CT-ci-new-milford,New Milford,city,CT,17,3,-73.421,41.5481,-73.5017,41.5037,-73.371,41.6662
 CT-ci-groton,Groton,city,CT,17,1,-72.0447,41.3608,-72.0844,41.3448,-71.9932,41.3751
 FL-ci-casselberry,Casselberry,city,FL,17,8,-81.3245,28.6531,-81.341,28.6165,-81.3116,28.6904
-FL-ci-opa-locka,Opa-locka,city,FL,17,7,-80.2442,25.9064,-80.2626,25.8916,-80.2325,25.9266
+FL-ci-opa-locka,Opa-Locka,city,FL,17,7,-80.2442,25.9064,-80.2626,25.8916,-80.2325,25.9266
 FL-ci-saint-cloud,Saint Cloud,city,FL,17,4,-81.2991,28.2476,-81.3494,28.1808,-81.2561,28.2574
 GA-ci-lilburn,Lilburn,city,GA,17,4,-84.1387,33.89,-84.1806,33.8326,-84.0816,33.9108
 GA-ci-byron,Byron,city,GA,17,4,-83.7437,32.6412,-83.8387,32.5866,-83.7213,32.7368
@@ -3090,7 +3088,6 @@ MA-ci-lynn,Lynn,city,MA,17,5,-70.9628,42.4631,-70.9944,42.4541,-70.9372,42.5019
 MI-ci-troy,Troy,city,MI,17,5,-83.1291,42.5657,-83.1988,42.538,-83.0889,42.6152
 MI-ci-westland,Westland,city,MI,17,4,-83.3495,42.3173,-83.4193,42.2676,-83.3274,42.3493
 MI-ci-muskegon,Muskegon,city,MI,17,3,-86.2352,43.2268,-86.3348,43.2056,-86.19,43.2503
-MI-co-st-joseph-county,St. Joseph County,county,MI,17,0,-85.5413,41.854,-85.7353,41.7925,-85.3469,42.0541
 MI-co-charlevoix-county,Charlevoix County,county,MI,17,3,-85.1396,45.2344,-85.5789,45.1325,-84.8813,45.7471
 MN-ci-coon-rapids,Coon Rapids,city,MN,17,5,-93.2955,45.1703,-93.3578,45.1243,-93.2666,45.2075
 MN-co-renville-county,Renville County,county,MN,17,0,-94.9971,44.789,-95.445,44.5289,-94.5184,44.8919
@@ -3103,7 +3100,6 @@ MO-ci-lake-saint-louis,Lake Saint Louis,city,MO,17,3,-90.7766,38.7742,-90.816,38
 MO-co-ray-county,Ray County,county,MO,17,0,-94.0231,39.3505,-94.1586,39.1958,-93.8679,39.525
 MO-co-gasconade-county,Gasconade County,county,MO,17,0,-91.4728,38.4813,-91.5993,38.2633,-91.3731,38.6954
 MO-co-saline-county,Saline County,county,MO,17,1,-93.1959,39.1294,-93.4638,38.955,-92.8803,39.2812
-MO-co-ste-genevieve-county,Ste Genevieve County,county,MO,17,3,-90.1873,37.922,-90.4213,37.7596,-89.963,38.0488
 MT-co-powell-county,Powell County,county,MT,17,1,-112.7389,46.5496,-113.196,46.3732,-112.3096,47.1691
 MT-co-stillwater-county,Stillwater County,county,MT,17,2,-109.2818,45.6152,-109.7509,45.4335,-108.915,45.9749
 NE-co-dawson-county,Dawson County,county,NE,17,1,-99.6928,40.7602,-100.1914,40.6901,-99.4646,40.9282
@@ -3220,6 +3216,7 @@ MS-co-quitman-county,Quitman County,county,MS,16,2,-90.2503,34.2839,-90.4402,34.
 MS-co-clarke-county,Clarke County,county,MS,16,1,-88.8205,32.0326,-88.9043,31.9053,-88.564,32.2109
 MS-co-smith-county,Smith County,county,MS,16,1,-89.5119,32.0052,-89.6921,31.8047,-89.3707,32.2052
 MO-ci-maryland-heights,Maryland Heights,city,MO,16,3,-90.4506,38.716,-90.5132,38.6902,-90.4418,38.7421
+MO-ci-o-fallon,O'Fallon,city,MO,16,2,-90.7192,38.8027,-90.7484,38.7527,-90.6526,38.828
 MO-co-ozark-county,Ozark County,county,MO,16,0,-92.4056,36.6244,-92.7103,36.5271,-92.1235,36.7902
 MO-co-montgomery-county,Montgomery County,county,MO,16,1,-91.4561,38.8859,-91.6099,38.7144,-91.3045,39.0716
 MO-co-osage-county,Osage County,county,MO,16,0,-91.8432,38.4531,-92.0106,38.2953,-91.654,38.6593
@@ -3254,7 +3251,6 @@ OK-ci-midwest-city,Midwest City,city,OK,16,2,-97.3884,35.4641,-97.4145,35.4352,-
 OK-co-washita-county,Washita County,county,OK,16,2,-99.0198,35.2914,-99.3641,35.1352,-98.671,35.4227
 RI-co-newport-county,Newport County,county,RI,16,2,-71.3078,41.5195,-71.3914,41.4694,-71.164,41.6392
 SC-ci-anderson,Anderson,city,SC,16,5,-82.6477,34.529,-82.7355,34.4915,-82.6085,34.7124
-SC-ci-mt-pleasant,Mt Pleasant,city,SC,16,2,-79.8079,32.844,-79.9044,32.7936,-79.7416,32.8891
 SD-co-fall-river-county,Fall River County,county,SD,16,2,-103.3977,43.3713,-103.8174,43.1175,-103.0764,43.4711
 SD-co-custer-county,Custer County,county,SD,16,0,-103.4364,43.7681,-103.6327,43.5734,-103.0685,43.8353
 SD-co-brown-county,Brown County,county,SD,16,0,-98.4148,45.5169,-98.6191,45.2983,-98.0003,45.7637
@@ -3343,6 +3339,7 @@ ME-ci-lewiston,Lewiston,city,ME,15,4,-70.2033,44.0971,-70.2223,44.0532,-70.1375,
 ME-co-piscataquis-county,Piscataquis County,county,ME,15,1,-69.2305,45.1699,-69.7,45.1091,-68.8308,45.5639
 MA-ci-town-of-dighton,Town Of Dighton,city,MA,15,2,-71.1058,41.8974,-71.18,41.857,-70.9989,41.9566
 MI-ci-kentwood,Kentwood,city,MI,15,8,-85.6011,42.8836,-85.6646,42.8545,-85.5458,42.917
+MN-ci-st-cloud,St. Cloud,city,MN,15,1,-94.1931,45.5484,-94.2261,45.4626,-94.1239,45.5848
 MN-ci-rochester,Rochester,city,MN,15,3,-92.4727,44.0216,-92.5243,43.9531,-92.429,44.1065
 MN-co-aitkin-county,Aitkin County,county,MN,15,0,-93.4432,46.5334,-93.7578,46.217,-93.2096,47.0011
 MN-co-nicollet-county,Nicollet County,county,MN,15,2,-94.0043,44.3156,-94.4237,44.1777,-93.9496,44.4348
@@ -3351,8 +3348,6 @@ MS-ci-brandon,Brandon,city,MS,15,1,-90.0101,32.2795,-90.0343,32.2568,-89.9382,32
 MS-co-montgomery-county,Montgomery County,county,MS,15,2,-89.7646,33.4898,-89.7766,33.3991,-89.4842,33.5853
 MS-co-choctaw-county,Choctaw County,county,MS,15,1,-89.194,33.3368,-89.4447,33.1934,-89.1146,33.527
 MO-ci-hazelwood,Hazelwood,city,MO,15,2,-90.3383,38.7756,-90.3954,38.7662,-90.3352,38.8113
-MO-ci-o-fallon,O Fallon,city,MO,15,2,-90.7192,38.8004,-90.7484,38.7527,-90.6526,38.828
-MO-co-st-francois-county,St. Francois County,county,MO,15,1,-90.4443,37.7849,-90.6346,37.672,-90.2897,37.9806
 MO-co-cooper-county,Cooper County,county,MO,15,3,-92.7598,38.936,-92.9742,38.7882,-92.5469,38.9605
 MO-co-maries-county,Maries County,county,MO,15,2,-91.8226,38.1496,-92.1124,38.0256,-91.7203,38.2909
 NE-co-adams-county,Adams County,county,NE,15,0,-98.3924,40.5826,-98.6104,40.4238,-98.3164,40.6695
@@ -3374,6 +3369,7 @@ NC-ci-trinity,Trinity,city,NC,15,4,-80.0229,35.8716,-80.046,35.8543,-79.9379,35.
 NC-co-swain-county,Swain County,county,NC,15,1,-83.4748,35.3923,-83.92,35.3236,-83.3808,35.4672
 OH-ci-elyria,Elyria,city,OH,15,0,-82.0933,41.3845,-82.1591,41.3524,-82.0729,41.4106
 OH-co-vinton-county,Vinton County,county,OH,15,0,-82.4687,39.2725,-82.6562,39.0643,-82.3812,39.3792
+OK-ci-new-castle,Newcastle,city,OK,15,2,-97.6209,35.291,-97.667,35.182,-97.5614,35.3022
 OK-ci-enid,Enid,city,OK,15,1,-97.8777,36.3978,-97.9326,36.3575,-97.8121,36.4562
 OK-ci-durant,Durant,city,OK,15,3,-96.4063,33.99,-96.4254,33.9469,-96.3727,34.0497
 SC-ci-ravenel,Ravenel,city,SC,15,2,-80.2402,32.7787,-80.2706,32.7646,-80.1914,32.8198
@@ -3440,7 +3436,7 @@ GA-ci-jefferson,Jefferson,city,GA,14,0,-83.5842,34.1466,-83.6604,34.0746,-83.522
 GA-co-lincoln-county,Lincoln County,county,GA,14,2,-82.3918,33.7366,-82.5456,33.6812,-82.3464,33.8707
 GA-co-ben-hill-county,Ben Hill County,county,GA,14,1,-83.2438,31.7133,-83.2801,31.6927,-83.0396,31.7438
 HI-ci-kihei,Kihei,city,HI,14,5,-156.4627,20.7815,-156.4945,20.6955,-156.432,20.9138
-HI-ci-kane-ohe,Kane`ohe,city,HI,14,2,-157.8114,21.4021,-157.8388,21.3755,-157.7608,21.4526
+HI-ci-ewa-beach,ʻEwa Beach,city,HI,14,3,-158.0259,21.359,-158.0413,21.3184,-158.0019,21.3762
 ID-ci-lewiston,Lewiston,city,ID,14,3,-117.0129,46.4159,-117.0365,46.3807,-116.9742,46.4337
 ID-co-madison-county,Madison County,county,ID,14,2,-111.768,43.8641,-111.9315,43.7571,-111.4072,43.8838
 IL-ci-danville,Danville,city,IL,14,2,-87.6118,40.1309,-87.6989,40.0756,-87.5505,40.1496
@@ -3486,7 +3482,6 @@ MS-ci-canton,Canton,city,MS,14,1,-90.0656,32.6064,-90.0914,32.5468,-89.9835,32.6
 MS-ci-columbus,Columbus,city,MS,14,0,-88.4206,33.5186,-88.5186,33.4916,-88.3733,33.5431
 MS-co-kemper-county,Kemper County,county,MS,14,1,-88.6732,32.7877,-88.8175,32.5859,-88.4583,32.8261
 MS-co-lawrence-county,Lawrence County,county,MS,14,2,-90.1365,31.5738,-90.2439,31.3728,-89.9621,31.7093
-MO-ci-st-peters,St. Peters,city,MO,14,2,-90.6021,38.7922,-90.6295,38.7432,-90.561,38.8169
 MO-co-caldwell-county,Caldwell County,county,MO,14,0,-94.0532,39.6412,-94.1837,39.5253,-93.802,39.752
 MO-co-iron-county,Iron County,county,MO,14,1,-90.6922,37.6423,-91.0514,37.3497,-90.5967,37.7343
 MO-co-howard-county,Howard County,county,MO,14,1,-92.7165,39.1425,-92.8081,38.9918,-92.5045,39.2595
@@ -3500,6 +3495,7 @@ NJ-ci-teaneck,Teaneck,city,NJ,14,3,-74.0045,40.8826,-74.0255,40.8647,-73.9955,40
 NJ-ci-burlington-township,Burlington Township,city,NJ,14,7,-74.8435,40.0506,-74.8806,40.0333,-74.804,40.0844
 NJ-ci-tinton-falls,Tinton Falls,city,NJ,14,2,-74.0937,40.247,-74.1005,40.1552,-74.0496,40.3221
 NJ-ci-pemberton,Pemberton,city,NJ,14,0,-74.5955,39.9664,-74.6943,39.8992,-74.4856,39.9939
+NM-ci-espanola,Española,city,NM,14,4,-106.0643,36.0038,-106.1258,35.9454,-105.8876,36.0743
 NM-ci-belen,Belen,city,NM,14,2,-106.7679,34.6745,-106.8176,34.5811,-106.7333,34.755
 NY-ci-brighton,Brighton,city,NY,14,4,-77.5535,43.1269,-77.5931,43.0972,-77.517,43.1357
 NY-ci-tonawanda,Tonawanda,city,NY,14,3,-78.8529,42.9885,-78.9171,42.9691,-78.8235,43.0168
@@ -3589,6 +3585,7 @@ GA-co-stewart-county,Stewart County,county,GA,13,0,-84.8017,32.135,-85.0319,32.0
 GA-co-talbot-county,Talbot County,county,GA,13,1,-84.5255,32.7598,-84.67,32.5537,-84.3712,32.8542
 GA-co-atkinson-county,Atkinson County,county,GA,13,2,-82.894,31.3192,-83.0538,31.2671,-82.6877,31.3736
 HI-ci-kailua,Kailua,city,HI,13,5,-157.751,21.3823,-157.781,21.3624,-157.7363,21.409
+HI-ci-aiea,ʻAiea,city,HI,13,7,-157.9334,21.3786,-157.9574,21.3603,-157.9255,21.3938
 ID-ci-pocatello,Pocatello,city,ID,13,3,-112.4106,42.8809,-112.4924,42.829,-112.394,42.9179
 ID-co-lemhi-county,Lemhi County,county,ID,13,0,-113.9189,45.1547,-114.4309,44.6994,-113.5317,45.3555
 IL-ci-carbondale,Carbondale,city,IL,13,5,-89.2087,37.7301,-89.243,37.7175,-89.1521,37.7491
@@ -3632,7 +3629,6 @@ MA-ci-falmouth,Falmouth,city,MA,13,2,-70.6,41.5719,-70.6461,41.5461,-70.5359,41.
 MI-ci-lincoln-park,Lincoln Park,city,MI,13,3,-83.1743,42.2508,-83.1942,42.2236,-83.1657,42.2642
 MI-ci-van-bowen,Van Bowen,city,MI,13,3,-83.4862,42.2213,-83.5427,42.1817,-83.4374,42.2625
 MI-co-gladwin-county,Gladwin County,county,MI,13,0,-84.3557,43.9154,-84.5798,43.8665,-84.2065,44.1556
-MN-ci-saint-paul,Saint Paul,city,MN,13,3,-93.0973,44.963,-93.2028,44.9084,-93.0226,44.9811
 MN-ci-inver-grove-heights,Inver Grove Heights,city,MN,13,3,-93.0412,44.8304,-93.1059,44.7961,-93.0199,44.86
 MN-ci-minnetonka-mills,Minnetonka Mills,city,MN,13,1,-93.4475,44.9416,-93.5031,44.8926,-93.4125,44.9782
 MN-co-nobles-county,Nobles County,county,MN,13,0,-95.6205,43.6379,-95.8725,43.5434,-95.5392,43.7991
@@ -3677,6 +3673,7 @@ OH-co-paulding-county,Paulding County,county,OH,13,2,-84.5811,41.1336,-84.7673,4
 OK-ci-idabel,Idabel,city,OK,13,2,-94.7926,33.8812,-94.8522,33.7758,-94.7465,33.9212
 OK-ci-glenpool,Glenpool,city,OK,13,0,-96.012,35.9229,-96.016,35.8713,-95.9759,35.9661
 OR-co-hood-river-county,Hood River County,county,OR,13,2,-121.5424,45.6906,-121.7585,45.5233,-121.4471,45.7127
+PA-ci-wilkes-barre,Wilkes-Barre,city,PA,13,5,-75.8782,41.2423,-75.8997,41.2351,-75.8475,41.261
 PA-ci-williamsport,Williamsport,city,PA,13,2,-77.0223,41.2402,-77.0628,41.2235,-76.99,41.2568
 PA-ci-bensalem,Bensalem,city,PA,13,3,-74.9323,40.1289,-74.9891,40.0703,-74.9011,40.1439
 PA-ci-monroeville,Monroeville,city,PA,13,4,-79.7619,40.4354,-79.7882,40.3941,-79.7274,40.4647
@@ -3719,7 +3716,6 @@ AZ-ci-globe,Globe,city,AZ,12,3,-110.782,33.3938,-110.8152,33.1503,-110.7085,33.4
 AZ-ci-safford,Safford,city,AZ,12,3,-109.6399,32.8129,-109.7352,32.7645,-109.4528,32.8712
 AZ-ci-gold-canyon,Gold Canyon,city,AZ,12,0,-111.2891,33.2636,-111.4256,33.1777,-111.2277,33.3227
 AR-ci-siloam-springs,Siloam Springs,city,AR,12,1,-94.5146,36.1811,-94.5577,36.0999,-94.4216,36.1961
-AR-co-st-francis-county,St. Francis County,county,AR,12,0,-90.7952,35.0225,-90.9106,34.9573,-90.4328,35.1371
 AR-co-izard-county,Izard County,county,AR,12,1,-91.8562,36.1625,-92.1549,35.9444,-91.7056,36.2445
 CA-ci-napa,Napa,city,CA,12,4,-122.3018,38.3048,-122.3392,38.2572,-122.2699,38.3421
 CA-ci-hawthorne,Hawthorne,city,CA,12,7,-118.3401,33.9164,-118.3787,33.8951,-118.3179,33.9321
@@ -3800,6 +3796,7 @@ MA-ci-west-bridgewater,West Bridgewater,city,MA,12,2,-71.0381,42.0165,-71.0574,4
 MA-ci-somerset,Somerset,city,MA,12,1,-71.1708,41.7279,-71.1916,41.7227,-71.1295,41.7664
 MA-ci-woburn,Woburn,city,MA,12,1,-71.1352,42.5023,-71.1744,42.4604,-71.1177,42.5245
 MI-ci-eastpointe,Eastpointe,city,MI,12,6,-82.9534,42.4648,-82.9681,42.4502,-82.9269,42.4796
+MI-ci-st-clair-shores,St. Clair Shores,city,MI,12,2,-82.9165,42.4807,-82.9241,42.4586,-82.8839,42.5378
 MI-ci-shelby,Shelby,city,MI,12,3,-83.0255,42.6704,-83.0546,42.6278,-82.9734,42.713
 MI-ci-port-huron,Port Huron,city,MI,12,3,-82.4383,42.9787,-82.4517,42.9441,-82.4274,43.0172
 MI-ci-inkster,Inkster,city,MI,12,5,-83.3104,42.2944,-83.3318,42.2782,-83.3001,42.3029
@@ -3811,7 +3808,7 @@ MN-co-dodge-county,Dodge County,county,MN,12,2,-92.8997,44.0426,-93.0395,43.851,
 MN-co-martin-county,Martin County,county,MN,12,1,-94.4579,43.6529,-94.8165,43.5133,-94.3478,43.8037
 MS-ci-clarksdale,Clarksdale,city,MS,12,3,-90.563,34.1955,-90.5986,34.1828,-90.5309,34.2336
 MS-ci-morton,Morton,city,MS,12,0,-89.6497,32.3444,-89.7075,32.3032,-89.6102,32.3625
-MS-ci-d-iberville,D'iberville,city,MS,12,2,-88.8917,30.4537,-88.9059,30.4354,-88.885,30.4943
+MS-ci-d-iberville,D'Iberville,city,MS,12,2,-88.8917,30.4537,-88.9059,30.4354,-88.885,30.4943
 MO-ci-wentzville,Wentzville,city,MO,12,1,-90.8515,38.8079,-90.9369,38.7402,-90.6339,38.8219
 MO-ci-west-plains,West Plains,city,MO,12,0,-91.8762,36.7427,-91.8985,36.7101,-91.8438,36.7717
 MO-ci-sikeston,Sikeston,city,MO,12,1,-89.5794,36.8754,-89.6028,36.8628,-89.5477,36.9039
@@ -3864,6 +3861,7 @@ SC-co-allendale-county,Allendale County,county,SC,12,3,-81.3003,33.0634,-81.4473
 SD-co-roberts-county,Roberts County,county,SD,12,3,-96.9811,45.6673,-97.1239,45.3543,-96.8622,45.8696
 SD-co-union-county,Union County,county,SD,12,1,-96.6476,42.8766,-96.7959,42.5305,-96.4994,43.0837
 SD-co-oglala-county,Oglala County,county,SD,12,4,-102.4503,43.3057,-102.7887,43.0273,-102.2809,43.3927
+TN-ci-soddy-daisy,Soddy-Daisy,city,TN,12,2,-85.1766,35.2623,-85.2107,35.22,-85.1346,35.3101
 TN-ci-dyersburg,Dyersburg,city,TN,12,1,-89.393,36.0632,-89.4124,36.0354,-89.3481,36.0706
 TN-ci-dickson,Dickson,city,TN,12,6,-87.3717,36.0612,-87.396,36.0187,-87.3388,36.0827
 TN-ci-lawrenceburg,Lawrenceburg,city,TN,12,0,-87.3357,35.2438,-87.4203,35.1891,-87.3084,35.3762
@@ -3950,7 +3948,6 @@ GA-ci-americus,Americus,city,GA,11,2,-84.2054,32.068,-84.2525,31.9677,-84.1366,3
 GA-ci-perry,Perry,city,GA,11,0,-83.7264,32.4636,-83.757,32.4305,-83.6133,32.5182
 GA-co-charlton-county,Charlton County,county,GA,11,1,-82.0293,30.8025,-82.1979,30.3731,-81.907,30.858
 HI-ci-nanakuli,Nanakuli,city,HI,11,5,-158.147,21.3842,-158.1638,21.3572,-158.1302,21.4051
-HI-ci-ewa-beach,`ewa Beach,city,HI,11,3,-158.0257,21.359,-158.0375,21.3233,-158.0019,21.3762
 ID-ci-post-falls,Post Falls,city,ID,11,3,-116.9775,47.7128,-117.0402,47.7025,-116.8939,47.7448
 ID-ci-twin-falls,Twin Falls,city,ID,11,5,-114.4678,42.5556,-114.4924,42.5202,-114.4416,42.5916
 ID-co-teton-county,Teton County,county,ID,11,0,-111.1267,43.8249,-111.3928,43.607,-111.1108,43.869
@@ -4018,7 +4015,6 @@ MI-co-alcona-county,Alcona County,county,MI,11,2,-83.4671,44.5641,-83.8074,44.51
 MN-ci-shakopee,Shakopee,city,MN,11,1,-93.4666,44.7831,-93.5315,44.762,-93.4043,44.7996
 MN-ci-ham-lake,Ham Lake,city,MN,11,0,-93.2083,45.2838,-93.2646,45.2189,-93.163,45.2881
 MN-ci-maple-grove,Maple Grove,city,MN,11,3,-93.4581,45.1036,-93.4996,45.0827,-93.4022,45.1441
-MN-ci-st-cloud,St. Cloud,city,MN,11,0,-94.1931,45.5506,-94.2261,45.4626,-94.1239,45.5848
 MN-co-houston-county,Houston County,county,MN,11,0,-91.4401,43.7187,-91.6912,43.558,-91.276,43.8321
 MN-co-lyon-county,Lyon County,county,MN,11,1,-95.7741,44.4139,-96.0073,44.1966,-95.6095,44.5739
 MN-co-pope-county,Pope County,county,MN,11,1,-95.3871,45.6664,-95.5204,45.5006,-95.1813,45.7191
@@ -4061,6 +4057,7 @@ NY-ci-hopewell-junction,Hopewell Junction,city,NY,11,1,-73.7708,41.567,-73.8391,
 NY-ci-churchville,Churchville,city,NY,11,1,-77.7614,43.1152,-77.8073,43.037,-77.6642,43.1647
 NY-ci-amsterdam,Amsterdam,city,NY,11,0,-74.1919,42.953,-74.2517,42.9192,-74.1052,42.9778
 NY-ci-brewster,Brewster,city,NY,11,0,-73.5917,41.4152,-73.6405,41.3851,-73.5556,41.4419
+NY-ci-saratoga-spgs,Saratoga Springs,city,NY,11,3,-73.798,43.0759,-73.8438,43.0475,-73.7517,43.0848
 NY-ci-gouverneur,Gouverneur,city,NY,11,0,-75.4205,44.3481,-75.5407,44.2964,-75.3916,44.4023
 NY-ci-yorktown-hgts,Yorktown Hgts,city,NY,11,3,-73.814,41.2875,-73.8467,41.2283,-73.7802,41.3315
 NY-co-schuyler-county,Schuyler County,county,NY,11,1,-76.8699,42.3979,-76.9965,42.3053,-76.858,42.4811
@@ -4084,7 +4081,6 @@ SD-co-mccook-county,McCook County,county,SD,11,0,-97.3478,43.6665,-97.5894,43.54
 TN-ci-manchester,Manchester,city,TN,11,3,-86.0812,35.4764,-86.1349,35.4297,-86.0282,35.6286
 TN-ci-sweetwater,Sweetwater,city,TN,11,1,-84.4629,35.6038,-84.5137,35.5909,-84.4076,35.6266
 TN-ci-oldtown,Oldtown,city,TN,11,1,-83.204,35.9626,-83.2602,35.9472,-83.1966,35.9761
-TN-ci-soddy-daisy,Soddy Daisy,city,TN,11,2,-85.1766,35.2623,-85.2107,35.22,-85.1346,35.3101
 TN-ci-jonesborough,Jonesborough,city,TN,11,0,-82.4661,36.2926,-82.5393,36.2133,-82.4133,36.4174
 TN-ci-lexington,Lexington,city,TN,11,2,-88.3976,35.6675,-88.4435,35.623,-88.3241,35.7204
 TN-ci-calderwood,Calderwood,city,TN,11,1,-83.9643,35.8276,-83.9873,35.7668,-83.9406,35.873
@@ -4111,7 +4107,6 @@ TX-co-concho-county,Concho County,county,TX,11,0,-99.8297,31.3891,-99.958,31.097
 TX-co-zapata-county,Zapata County,county,TX,11,1,-99.2597,26.9602,-99.4238,26.8111,-99.1511,27.2317
 UT-ci-cottonwood,Cottonwood,city,UT,11,3,-111.8002,40.6254,-111.8436,40.6028,-111.7052,40.6344
 UT-ci-hurricane,Hurricane,city,UT,11,2,-113.3098,37.1764,-113.3824,37.1011,-113.1849,37.1852
-UT-ci-saint-george,Saint George,city,UT,11,1,-113.5865,37.0798,-113.6256,37.0039,-113.5438,37.2009
 UT-ci-west-haven,West Haven,city,UT,11,1,-112.0258,41.2098,-112.0483,41.1906,-111.9959,41.2363
 UT-ci-nephi,Nephi,city,UT,11,0,-111.8831,39.6968,-112.2453,39.4591,-111.6943,39.7667
 UT-ci-willard,Willard,city,UT,11,2,-112.0376,41.3748,-112.0427,41.3415,-112.0324,41.414
@@ -4321,12 +4316,10 @@ OH-ci-monroe,Monroe,city,OH,10,1,-84.3444,39.4456,-84.4222,39.44,-84.3209,39.465
 OH-ci-warren,Warren,city,OH,10,1,-80.8287,41.2364,-80.8553,41.2284,-80.7849,41.2502
 OK-ci-stroud,Stroud,city,OK,10,1,-96.6625,35.7604,-96.74,35.7315,-96.6227,35.8554
 OK-ci-del-city,Del City,city,OK,10,2,-97.4415,35.4583,-97.4579,35.4208,-97.4265,35.4641
-OK-ci-new-castle,New Castle,city,OK,10,1,-97.5995,35.291,-97.6532,35.182,-97.5614,35.295
 OR-ci-redmond,Redmond,city,OR,10,6,-121.1777,44.287,-121.2055,44.2432,-121.1669,44.2968
 PA-ci-hempfield-township,Hempfield Township,city,PA,10,0,-79.6071,40.2805,-79.6908,40.2499,-79.5187,40.3111
 PA-ci-moosic,Moosic,city,PA,10,3,-75.7117,41.3631,-75.7253,41.3516,-75.6888,41.37
 PA-ci-upper-merion,Upper Merion,city,PA,10,1,-75.3512,40.0922,-75.4072,40.0646,-75.3265,40.0961
-PA-ci-wilkes-barre,Wilkes Barre,city,PA,10,4,-75.8621,41.2483,-75.8988,41.2351,-75.8475,41.261
 SC-ci-moncks-corner,Moncks Corner,city,SC,10,4,-79.9875,33.2044,-80.0474,33.1022,-79.9804,33.2109
 SC-ci-meggett,Meggett,city,SC,10,4,-80.3242,32.7066,-80.3581,32.621,-80.1471,32.7567
 SC-ci-bluffton,Bluffton,city,SC,10,2,-80.8817,32.2633,-80.9621,32.241,-80.861,32.2907
@@ -4374,6 +4367,7 @@ WA-ci-bellevue,Bellevue,city,WA,10,4,-122.1413,47.617,-122.2014,47.5598,-122.107
 WA-ci-des-moines,Des Moines,city,WA,10,5,-122.2984,47.3968,-122.3325,47.3501,-122.2945,47.4084
 WV-ci-charles-town,Charles Town,city,WV,10,1,-77.866,39.2939,-77.9182,39.2591,-77.8318,39.303
 WV-ci-grafton,Grafton,city,WV,10,1,-80.0106,39.3519,-80.1297,39.317,-79.9387,39.4044
+WV-ci-st-albans,St. Albans,city,WV,10,3,-81.8367,38.3884,-81.8612,38.3754,-81.7928,38.4113
 WV-ci-weston,Weston,city,WV,10,1,-80.4489,39.0341,-80.4745,38.9791,-80.3902,39.0593
 WV-co-ritchie-county,Ritchie County,county,WV,10,0,-81.048,39.252,-81.2319,39.0784,-80.9778,39.3106
 WI-ci-bristol,Bristol,city,WI,10,0,-87.9763,42.5241,-88.0361,42.495,-87.9512,42.5644
@@ -4460,12 +4454,11 @@ GA-co-randolph-county,Randolph County,county,GA,9,0,-84.81,31.7839,-84.8515,31.6
 GA-co-turner-county,Turner County,county,GA,9,3,-83.6387,31.715,-83.6732,31.6624,-83.5051,31.8522
 HI-ci-captain-cook,Captain Cook,city,HI,9,0,-155.8877,19.4413,-155.9187,19.1965,-155.8673,19.4958
 HI-ci-wailuku-hawaiian-home-land-historical,Wailuku Hawaiian Home Land (historical),city,HI,9,3,-156.5029,20.8705,-156.5104,20.8453,-156.482,20.9063
-HI-ci-aiea,`aiea,city,HI,9,4,-157.9334,21.3788,-157.9428,21.3725,-157.9271,21.389
 ID-ci-eagle,Eagle,city,ID,9,1,-116.3201,43.7138,-116.4836,43.6846,-116.3189,43.8035
 ID-co-butte-county,Butte County,county,ID,9,0,-113.2608,43.6099,-113.6273,43.4035,-112.854,43.7836
 ID-co-washington-county,Washington County,county,ID,9,0,-116.7997,44.441,-116.9522,44.1976,-116.5939,44.5859
 IL-ci-niles,Niles,city,IL,9,4,-87.8125,42.03,-87.8328,41.7343,-87.5975,42.0481
-IL-ci-o-fallon,O'fallon,city,IL,9,0,-89.9221,38.5835,-89.9385,38.5706,-89.8628,38.6042
+IL-ci-o-fallon,O'Fallon,city,IL,9,0,-89.9221,38.5835,-89.9385,38.5706,-89.8628,38.6042
 IL-ci-blue-island,Blue Island,city,IL,9,4,-87.6848,41.6625,-87.6952,41.6548,-87.6624,41.6771
 IL-ci-godfrey,Godfrey,city,IL,9,1,-90.1925,38.9476,-90.2565,38.9276,-90.1633,38.9945
 IL-ci-thornton,Thornton,city,IL,9,2,-87.6093,41.5684,-87.6256,41.5647,-87.539,41.6437
@@ -4535,7 +4528,6 @@ MI-ci-wayne,Wayne,city,MI,9,1,-83.3699,42.2809,-83.4271,42.2666,-83.3549,42.2857
 MI-ci-brownstown-township,Brownstown Township,city,MI,9,1,-83.2775,42.1453,-83.3055,42.0954,-83.2284,42.1678
 MI-ci-mount-clemens,Mount Clemens,city,MI,9,3,-82.8808,42.5982,-82.8996,42.5895,-82.8741,42.6128
 MI-ci-harrison-township,Harrison Township,city,MI,9,2,-82.8436,42.5761,-82.8606,42.5421,-82.8225,42.6306
-MI-ci-st-clair-shores,St. Clair Shores,city,MI,9,1,-82.9165,42.4807,-82.9183,42.4705,-82.8843,42.5305
 MI-ci-east-lansing,East Lansing,city,MI,9,4,-84.4958,42.7593,-84.5127,42.724,-84.4639,42.7665
 MI-co-missaukee-county,Missaukee County,county,MI,9,0,-85.0795,44.2941,-85.2151,44.1907,-84.9122,44.466
 MI-co-presque-isle-county,Presque Isle County,county,MI,9,1,-84.1245,45.3575,-84.2474,45.2336,-83.6192,45.433
@@ -4548,6 +4540,7 @@ MN-co-chippewa-county,Chippewa County,county,MN,9,0,-95.5674,45.0953,-95.8954,44
 MS-ci-madison,Madison,city,MS,9,0,-90.1187,32.4806,-90.2179,32.4423,-89.8159,32.6909
 MS-ci-indianola,Indianola,city,MS,9,4,-90.6453,33.458,-90.6558,33.441,-90.6248,33.4658
 MS-co-issaquena-county,Issaquena County,county,MS,9,0,-90.854,32.6084,-90.8883,32.4518,-90.85,32.63
+MO-ci-st-clair,St. Clair,city,MO,9,1,-91.0063,38.34,-91.0566,38.3125,-90.9791,38.3617
 MO-ci-kirkwood,Kirkwood,city,MO,9,2,-90.4401,38.5662,-90.4497,38.5654,-90.4159,38.5827
 MO-co-harrison-county,Harrison County,county,MO,9,0,-94.0131,40.2901,-94.0775,40.2129,-93.9077,40.5641
 MO-co-nodaway-county,Nodaway County,county,MO,9,0,-94.8528,40.4743,-95.1195,40.3468,-94.8002,40.5427
@@ -4593,7 +4586,6 @@ NY-ci-clifton-park,Clifton Park,city,NY,9,2,-73.8204,42.8767,-73.8905,42.8276,-7
 NY-ci-malta,Malta,city,NY,9,3,-73.8033,43.002,-73.8176,42.9503,-73.7868,43.0265
 NY-ci-binghamton,Binghamton,city,NY,9,2,-75.9024,42.1111,-75.9315,42.0411,-75.8983,42.1202
 NY-ci-verona,Verona,city,NY,9,1,-75.6124,43.1627,-75.6754,43.1008,-75.5472,43.2006
-NY-ci-saratoga-spgs,Saratoga Spgs,city,NY,9,2,-73.7975,43.0702,-73.8438,43.0475,-73.7517,43.0822
 NY-ci-granville,Granville,city,NY,9,0,-73.285,43.3743,-73.3506,43.2422,-73.2595,43.4678
 NY-ci-bridgewater,Bridgewater,city,NY,9,0,-75.2529,42.8995,-75.3065,42.8756,-75.2057,42.9173
 NY-ci-west-seneca,West Seneca,city,NY,9,3,-78.7746,42.8453,-78.7965,42.8113,-78.7097,42.8709
@@ -4675,7 +4667,6 @@ WA-ci-shoreline,Shoreline,city,WA,9,4,-122.3454,47.7558,-122.3632,47.7413,-122.3
 WV-ci-oak-hill,Oak Hill,city,WV,9,1,-81.1487,37.9741,-81.1561,37.955,-81.1333,38.0087
 WV-ci-wheeling,Wheeling,city,WV,9,1,-80.6984,40.0733,-80.7232,40.042,-80.5556,40.0899
 WV-ci-barboursville,Barboursville,city,WV,9,1,-82.2995,38.4133,-82.3493,38.3647,-82.2529,38.4206
-WV-ci-st-albans,St. Albans,city,WV,9,3,-81.8367,38.3914,-81.8612,38.3808,-81.8019,38.4113
 WV-co-clay-county,Clay County,county,WV,9,0,-81.1749,38.4219,-81.2467,38.3167,-81.0361,38.6004
 WV-co-barbour-county,Barbour County,county,WV,9,1,-79.9741,39.1066,-80.0482,38.9668,-79.92,39.2008
 WV-co-pendleton-county,Pendleton County,county,WV,9,0,-79.2437,38.7017,-79.3344,38.6306,-79.1382,38.9309
@@ -4687,7 +4678,6 @@ WI-ci-new-berlin,New Berlin,city,WI,9,0,-88.1288,42.9514,-88.1665,42.9301,-88.09
 WI-ci-superior,Superior,city,WI,9,2,-92.0814,46.6871,-92.1216,46.666,-91.9735,46.7345
 WI-co-florence-county,Florence County,county,WI,9,0,-88.2776,45.8985,-88.4254,45.749,-88.1615,45.935
 WI-co-green-lake-county,Green Lake County,county,WI,9,0,-88.9889,43.7655,-89.0926,43.6724,-88.9054,43.9074
-WI-co-st-croix-county,St. Croix County,county,WI,9,0,-92.6193,45.0069,-92.7821,44.8721,-92.2515,45.0595
 WI-co-pepin-county,Pepin County,county,WI,9,0,-92.1117,44.5684,-92.2904,44.4734,-91.9307,44.664
 WY-co-big-horn-county,Big Horn County,county,WY,9,0,-108.2062,44.5012,-108.6012,44.182,-107.2173,44.9047
 WY-co-sublette-county,Sublette County,county,WY,9,0,-110.1608,42.8023,-110.5533,42.4689,-109.5722,43.2891
@@ -4710,7 +4700,7 @@ AZ-ci-page,Page,city,AZ,8,2,-111.4567,36.9117,-111.4709,36.649,-111.4063,36.9224
 AR-ci-blytheville,Blytheville,city,AR,8,1,-89.9168,35.926,-90.0352,35.8574,-89.8962,35.9407
 AR-ci-batesville,Batesville,city,AR,8,2,-91.6409,35.7765,-91.6518,35.7659,-91.5984,35.7918
 AR-ci-ozark,Ozark,city,AR,8,1,-93.8455,35.5163,-93.8653,35.4977,-93.8257,35.5221
-AR-ci-helena-west-helena,Helena-west Helena,city,AR,8,3,-90.6398,34.5416,-90.6634,34.5008,-90.5915,34.5624
+AR-ci-helena-west-helena,Helena-West Helena,city,AR,8,3,-90.6398,34.5416,-90.6634,34.5008,-90.5915,34.5624
 CA-ci-ridgecrest,Ridgecrest,city,CA,8,4,-117.6695,35.6226,-117.6889,35.6078,-117.6543,35.6298
 CA-ci-east-palo-alto,East Palo Alto,city,CA,8,3,-122.1397,37.4715,-122.1478,37.4624,-122.137,37.4785
 CA-ci-hollister,Hollister,city,CA,8,4,-121.3903,36.8486,-121.4256,36.831,-121.3702,36.8694
@@ -4767,6 +4757,7 @@ GA-ci-midway,Midway,city,GA,8,0,-81.3923,31.7998,-81.4917,31.7403,-81.326,31.836
 GA-co-baker-county,Baker County,county,GA,8,0,-84.3865,31.323,-84.578,31.2732,-84.3478,31.4116
 GA-co-pulaski-county,Pulaski County,county,GA,8,0,-83.4821,32.293,-83.5574,32.208,-83.3876,32.3359
 GA-co-early-county,Early County,county,GA,8,0,-84.9363,31.2801,-85.0896,31.0918,-84.7272,31.435
+HI-ci-kea-au,Keaʻau,city,HI,8,4,-154.9906,19.592,-155.0432,19.5468,-154.9374,19.6387
 HI-ci-pahoa,Pahoa,city,HI,8,2,-154.8883,19.5133,-154.9671,19.3643,-154.8432,19.5605
 HI-ci-waikoloa-village,Waikoloa Village,city,HI,8,1,-155.8161,19.9219,-155.8675,19.9093,-155.7781,19.9549
 ID-ci-kuna,Kuna,city,ID,8,0,-116.3939,43.4901,-116.4292,43.4592,-116.3055,43.5236
@@ -4871,12 +4862,12 @@ MO-ci-neosho,Neosho,city,MO,8,0,-94.3891,36.8683,-94.4099,36.8025,-94.3834,36.88
 MO-ci-raytown,Raytown,city,MO,8,3,-94.4814,38.9954,-94.4825,38.993,-94.4443,39.0181
 MO-ci-liberty,Liberty,city,MO,8,1,-94.4309,39.2536,-94.4542,39.2016,-94.3961,39.2768
 MO-ci-union,Union,city,MO,8,1,-91.009,38.4413,-91.0209,38.4304,-90.9906,38.461
+MO-ci-st-robert,St. Robert,city,MO,8,0,-92.1427,37.8242,-92.1828,37.8195,-92.1136,37.8278
 MO-ci-hannibal,Hannibal,city,MO,8,1,-91.392,39.7051,-91.4034,39.6981,-91.354,39.7284
 MO-ci-lebanon,Lebanon,city,MO,8,1,-92.6594,37.6838,-92.6752,37.6588,-92.6493,37.6955
 MO-ci-old-monroe,Old Monroe,city,MO,8,0,-90.755,38.9295,-90.7672,38.9275,-90.7441,38.9554
 MO-ci-mexico,Mexico,city,MO,8,0,-91.844,39.1549,-91.8943,39.1477,-91.8429,39.1768
 MO-ci-riverside,Riverside,city,MO,8,2,-94.6136,39.1724,-94.6493,39.1564,-94.6061,39.1849
-MO-ci-st-clair,St. Clair,city,MO,8,1,-91.0063,38.34,-91.0566,38.3125,-90.9791,38.3617
 MO-co-daviess-county,Daviess County,county,MO,8,2,-94.0006,39.9477,-94.1814,39.8019,-93.7981,40.0639
 MO-co-carter-county,Carter County,county,MO,8,0,-90.9218,36.9626,-91.1403,36.8982,-90.7108,37.0309
 MT-co-blaine-county,Blaine County,county,MT,8,1,-108.7516,48.5005,-109.3916,48.016,-108.4834,48.6118
@@ -4893,6 +4884,7 @@ NE-co-pierce-county,Pierce County,county,NE,8,1,-97.5286,42.3507,-97.8157,42.092
 NH-ci-farmington,Farmington,city,NH,8,1,-71.0551,43.3871,-71.1054,43.3453,-71.0244,43.3907
 NH-ci-laconia,Laconia,city,NH,8,2,-71.4701,43.5867,-71.4973,43.5183,-71.4308,43.6107
 NH-ci-dover,Dover,city,NH,8,2,-70.8767,43.1956,-70.9518,43.1344,-70.8404,43.2351
+NJ-ci-mt-olive,Mount Olive,city,NJ,8,0,-74.7262,40.8861,-74.7692,40.8364,-74.7071,40.9073
 NJ-ci-ramsey,Ramsey,city,NJ,8,3,-74.1401,41.0639,-74.1524,41.0489,-74.1211,41.0729
 NJ-ci-westampton-township,Westampton Township,city,NJ,8,3,-74.8402,40.0164,-74.8512,40.0039,-74.7883,40.0343
 NJ-ci-monroe-township,Monroe Township,city,NJ,8,1,-74.4591,40.3222,-74.4734,40.2667,-74.3894,40.3742
@@ -4902,13 +4894,13 @@ NJ-ci-rahway,Rahway,city,NJ,8,4,-74.2811,40.6028,-74.2907,40.5943,-74.2703,40.61
 NJ-ci-warren,Warren,city,NJ,8,3,-74.5137,40.6472,-74.5712,40.6248,-74.4857,40.649
 NM-ci-bernalillo,Bernalillo,city,NM,8,4,-106.5491,35.3102,-106.5516,35.2973,-106.5344,35.3329
 NM-ci-shiprock,Shiprock,city,NM,8,2,-108.6089,36.7739,-108.7804,36.53,-108.2339,36.7974
-NM-ci-espanola,Espanola,city,NM,8,2,-106.0652,36.0038,-106.0808,35.9454,-105.8876,36.0082
 NM-co-catron-county,Catron County,county,NM,8,0,-108.7264,33.7722,-108.937,33.5457,-108.2621,34.3147
 NY-ci-pittsford,Pittsford,city,NY,8,1,-77.5292,43.0874,-77.5553,43.0444,-77.4957,43.1155
 NY-ci-greene,Greene,city,NY,8,0,-75.7488,42.3186,-75.8124,42.2896,-75.6385,42.4186
 NY-ci-liverpool,Liverpool,city,NY,8,4,-76.1459,43.1022,-76.1939,43.0841,-76.1357,43.1146
 NY-ci-pleasant-valley,Pleasant Valley,city,NY,8,0,-73.79,41.7564,-73.8261,41.6972,-73.7664,41.7745
 NY-ci-delmar,Delmar,city,NY,8,2,-73.7899,42.5698,-73.8691,42.5348,-73.7698,42.658
+NY-ci-cornwall-on-hudson,Cornwall-on-Hudson,city,NY,8,0,-74.0006,41.4256,-74.088,41.3988,-73.9807,41.4332
 NY-ci-rotterdam,Rotterdam,city,NY,8,0,-73.9304,42.8134,-73.981,42.7617,-73.9276,42.8167
 NY-ci-penn-yan,Penn Yan,city,NY,8,1,-77.0613,42.6772,-77.1452,42.5815,-76.9566,42.76
 NY-ci-bath,Bath,city,NY,8,1,-77.3085,42.326,-77.3413,42.2995,-77.2417,42.3425
@@ -5106,7 +5098,8 @@ GA-ci-comer,Comer,city,GA,7,1,-83.1372,34.0903,-83.1524,34.0715,-83.1026,34.126
 GA-ci-adairsville,Adairsville,city,GA,7,3,-84.8905,34.3588,-84.938,34.3374,-84.8031,34.3948
 GA-ci-fort-oglethorpe,Fort Oglethorpe,city,GA,7,2,-85.2526,34.9542,-85.2818,34.937,-85.185,34.9674
 GA-ci-fort-valley,Fort Valley,city,GA,7,3,-83.8317,32.556,-83.9043,32.5262,-83.7481,32.6038
-ID-ci-coeur-d-alene,Coeur D'alene,city,ID,7,0,-116.8091,47.7021,-116.836,47.7007,-116.7867,47.7332
+HI-ci-hale-iwa,Haleʻiwa,city,HI,7,1,-158.0745,21.6267,-158.1064,21.5749,-158.042,21.6723
+ID-ci-coeur-d-alene,Coeur D'Alene,city,ID,7,0,-116.8091,47.7021,-116.836,47.7007,-116.7867,47.7332
 ID-co-adams-county,Adams County,county,ID,7,1,-116.2886,44.9659,-116.6237,44.6485,-116.1904,45.1432
 ID-co-custer-county,Custer County,county,ID,7,0,-114.2649,44.3431,-115.2231,44.0771,-113.8392,44.5964
 IL-ci-grayslake,Grayslake,city,IL,7,1,-88.0534,42.3366,-88.0944,42.306,-88.0241,42.373
@@ -5208,6 +5201,7 @@ MI-ci-salem,Salem,city,MI,7,1,-83.5895,42.4059,-83.6612,42.3611,-83.5626,42.4312
 MI-ci-hartland,Hartland,city,MI,7,1,-83.749,42.633,-83.7746,42.6189,-83.7435,42.6402
 MI-ci-traverse-city,Traverse City,city,MI,7,2,-85.5884,44.7639,-85.6416,44.7175,-85.5752,44.7751
 MI-ci-madison-heights,Madison Heights,city,MI,7,1,-83.1014,42.5028,-83.116,42.4763,-83.0856,42.5345
+MI-ci-muskegon-hts,Muskegon Heights,city,MI,7,1,-86.2396,43.2053,-86.2588,43.1892,-86.2246,43.2139
 MI-ci-erie,Erie,city,MI,7,0,-83.4903,41.7598,-83.5272,41.7503,-83.4732,41.78
 MI-ci-oshtemo,Oshtemo,city,MI,7,1,-85.6581,42.2796,-85.7483,42.2683,-85.6476,42.2961
 MI-ci-greenville,Greenville,city,MI,7,4,-85.2531,43.1774,-85.2612,43.1705,-85.2234,43.181
@@ -5239,11 +5233,9 @@ MS-ci-kosciusko,Kosciusko,city,MS,7,0,-89.5829,33.0659,-89.5857,33.0595,-89.5829
 MS-co-sharkey-county,Sharkey County,county,MS,7,0,-90.7792,33.0678,-90.8809,32.8905,-90.7333,33.073
 MO-ci-troy,Troy,city,MO,7,2,-90.9596,38.968,-90.9784,38.9569,-90.9423,38.9868
 MO-ci-ozark,Ozark,city,MO,7,0,-93.2312,37.024,-93.2467,36.9465,-93.1765,37.0897
-MO-ci-saint-peters,Saint Peters,city,MO,7,1,-90.586,38.7921,-90.6573,38.7488,-90.5653,38.817
 MO-ci-kennett,Kennett,city,MO,7,3,-90.0332,36.2367,-90.0557,36.2366,-90.0273,36.2409
 MO-ci-dellwood,Dellwood,city,MO,7,3,-90.2797,38.7524,-90.281,38.7494,-90.2781,38.7609
 MO-ci-shrewsbury,Shrewsbury,city,MO,7,0,-90.3268,38.595,-90.3368,38.5771,-90.3242,38.6001
-MO-ci-st-robert,St. Robert,city,MO,7,0,-92.1427,37.8242,-92.1828,37.8195,-92.1136,37.8278
 MO-co-carroll-county,Carroll County,county,MO,7,0,-93.4577,39.378,-93.6004,39.2448,-93.2428,39.601
 MO-co-clark-county,Clark County,county,MO,7,0,-91.7196,40.4153,-91.9406,40.3883,-91.5738,40.4559
 MT-ci-kalispell,Kalispell,city,MT,7,1,-114.3304,48.2039,-114.334,48.1772,-114.3002,48.2548
@@ -5271,7 +5263,6 @@ NJ-ci-orange,Orange,city,NJ,7,5,-74.2344,40.77,-74.2421,40.7657,-74.23,40.7781
 NJ-ci-roselle,Roselle,city,NJ,7,4,-74.248,40.6508,-74.271,40.6474,-74.2393,40.6613
 NJ-ci-voorhees,Voorhees,city,NJ,7,0,-74.9338,39.8499,-74.9591,39.8146,-74.9222,39.8719
 NJ-ci-princeton,Princeton,city,NJ,7,2,-74.6586,40.3606,-74.6881,40.3171,-74.6316,40.3696
-NJ-ci-mt-olive,Mt Olive,city,NJ,7,0,-74.7266,40.8861,-74.7692,40.857,-74.7071,40.9073
 NJ-ci-knowlton,Knowlton,city,NJ,7,2,-75.0331,40.9336,-75.1173,40.897,-75.0246,40.9611
 NJ-ci-tenafly,Tenafly,city,NJ,7,3,-73.9592,40.9221,-73.9776,40.9064,-73.9343,40.9317
 NJ-ci-branchburg,Branchburg,city,NJ,7,2,-74.7253,40.5529,-74.7478,40.5448,-74.6854,40.609
@@ -5358,6 +5349,7 @@ TN-ci-pigeon-forge,Pigeon Forge,city,TN,7,3,-83.5639,35.7949,-83.5939,35.788,-83
 TN-ci-covington,Covington,city,TN,7,2,-89.6425,35.577,-89.6764,35.5426,-89.6274,35.6125
 TN-ci-dunlap,Dunlap,city,TN,7,0,-85.3956,35.3732,-85.4962,35.3383,-85.376,35.5342
 TN-ci-fairview,Fairview,city,TN,7,0,-87.1521,36.0162,-87.2006,35.9365,-87.1359,36.0401
+TX-ci-south-lake,Southlake,city,TX,7,1,-97.1525,32.9411,-97.1857,32.9366,-97.1161,32.9617
 TX-ci-santa-fe,Santa Fe,city,TX,7,0,-95.081,29.3911,-95.0922,29.3581,-95.0796,29.4117
 TX-ci-sweetwater,Sweetwater,city,TX,7,2,-100.4254,32.4517,-100.462,32.4486,-100.3731,32.4839
 TX-ci-commerce,Commerce,city,TX,7,0,-95.9122,33.2379,-95.9288,33.2296,-95.8965,33.2632
@@ -5430,8 +5422,8 @@ AL-ci-orange-beach,Orange Beach,city,AL,6,4,-87.5657,30.2798,-87.5931,30.2696,-8
 AL-ci-hokes-bluff,Hokes Bluff,city,AL,6,0,-85.8358,33.9855,-85.8734,33.9827,-85.812,34.0115
 AK-ci-port-nikiski,Port Nikiski,city,AK,6,0,-151.3236,60.7231,-151.3746,60.6177,-151.1825,60.7547
 AK-ci-houston,Houston,city,AK,6,0,-149.7609,61.6077,-149.8464,61.5858,-149.7465,61.6353
-AK-co-valdez-cordova-county,Valdez-cordova County,county,AK,6,1,-146.1984,61.1023,-146.2229,61.0959,-145.0691,61.7943
-AK-co-yukon-koyukuk-county,Yukon-koyukuk County,county,AK,6,1,-148.7836,65.3997,-155.6014,62.9428,-144.8793,65.571
+AK-co-valdez-cordova-county,Valdez-Cordova County,county,AK,6,1,-146.1984,61.1023,-146.2229,61.0959,-145.0691,61.7943
+AK-co-yukon-koyukuk-county,Yukon-Koyukuk County,county,AK,6,1,-148.7836,65.3997,-155.6014,62.9428,-144.8793,65.571
 AZ-ci-sanders,Sanders,city,AZ,6,2,-109.3397,35.0974,-109.8278,35.0339,-109.3126,35.2218
 AZ-ci-kirkland,Kirkland,city,AZ,6,0,-112.7227,34.4445,-112.9396,34.2802,-112.5712,34.4554
 AZ-ci-joseph-city,Joseph City,city,AZ,6,0,-110.3186,34.9562,-110.43,34.9396,-110.2806,34.9688
@@ -5520,7 +5512,8 @@ GA-ci-east-ellijay,East Ellijay,city,GA,6,0,-84.4881,34.6569,-84.5477,34.5918,-8
 GA-ci-brookhaven,Brookhaven,city,GA,6,4,-84.326,33.8491,-84.3422,33.8306,-84.3094,33.8641
 GA-ci-zebulon,Zebulon,city,GA,6,1,-84.3281,33.1211,-84.3457,33.0719,-84.2821,33.1609
 GA-ci-alto,Alto,city,GA,6,0,-83.6083,34.4731,-83.6301,34.4585,-83.6083,34.4731
-HI-ci-kea-au,Kea`au,city,HI,6,3,-154.9906,19.592,-155.0432,19.5583,-154.9374,19.6387
+HI-ci-waipi-o-acres,Waipiʻo Acres,city,HI,6,2,-157.9948,21.4219,-158.0098,21.399,-157.9942,21.439
+HI-ci-wai-anae,Waiʻanae,city,HI,6,0,-158.1838,21.4431,-158.1883,21.433,-158.1676,21.453
 HI-ci-makaha,Makaha,city,HI,6,2,-158.2147,21.4656,-158.2278,21.4654,-158.2018,21.5203
 ID-ci-hayden,Hayden,city,ID,6,0,-116.7886,47.7671,-116.7947,47.7445,-116.7783,47.7882
 ID-ci-blackfoot,Blackfoot,city,ID,6,0,-112.3484,43.1964,-112.3537,43.193,-112.3164,43.2165
@@ -5647,7 +5640,6 @@ MS-ci-magee,Magee,city,MS,6,2,-89.7654,31.8947,-89.7866,31.8569,-89.7224,31.9075
 MO-ci-excelsior-springs,Excelsior Springs,city,MO,6,1,-94.2349,39.3492,-94.2686,39.3228,-94.2168,39.3703
 MO-ci-creve-coeur,Creve Coeur,city,MO,6,2,-90.4489,38.6714,-90.4621,38.6459,-90.4147,38.6753
 MO-ci-fenton,Fenton,city,MO,6,2,-90.4474,38.5109,-90.4734,38.5026,-90.4433,38.5426
-MO-ci-saint-joseph,Saint Joseph,city,MO,6,2,-94.8012,39.7406,-94.8743,39.7118,-94.7887,39.7741
 MO-ci-town-and-country,Town And Country,city,MO,6,0,-90.4542,38.6397,-90.5096,38.6288,-90.4435,38.6444
 MO-ci-foristell,Foristell,city,MO,6,0,-90.9513,38.8207,-90.9856,38.8146,-90.9459,38.8393
 MO-ci-des-peres,Des Peres,city,MO,6,1,-90.4448,38.6011,-90.4472,38.5781,-90.4321,38.6031
@@ -5699,7 +5691,6 @@ NJ-ci-ocean-township,Ocean Township,city,NJ,6,1,-74.0494,40.2576,-74.0645,40.249
 NJ-ci-hawthorne,Hawthorne,city,NJ,6,4,-74.1554,40.966,-74.1667,40.9422,-74.1496,40.9666
 NJ-ci-andover,Andover,city,NJ,6,0,-74.7344,41.0399,-74.735,41.0362,-74.6891,41.0423
 NJ-ci-island-heights,Island Heights,city,NJ,6,0,-74.3639,40.1138,-74.4632,40.067,-74.2761,40.1614
-NM-ci-espa-ola,Española,city,NM,6,2,-106.0631,36.0168,-106.1258,35.9808,-106.048,36.0743
 NM-ci-edgewood,Edgewood,city,NM,6,0,-106.1624,35.076,-106.2419,35.0469,-106.1482,35.092
 NM-ci-sunland-park,Sunland Park,city,NM,6,1,-106.6499,31.8769,-106.6499,31.8015,-106.5548,31.877
 NM-ci-santa-ana-pueblo,Santa Ana Pueblo,city,NM,6,0,-106.5085,35.3588,-106.647,35.346,-106.4938,35.4221
@@ -5746,13 +5737,12 @@ NY-ci-garden-city,Garden City,city,NY,6,2,-73.6325,40.7365,-73.6717,40.7216,-73.
 NY-ci-marlboro,Marlboro,city,NY,6,1,-73.9707,41.6361,-73.9995,41.5936,-73.9618,41.6629
 NY-ci-armonk,Armonk,city,NY,6,0,-73.7421,41.0985,-73.7659,41.068,-73.712,41.1323
 NY-ci-dansville,Dansville,city,NY,6,2,-77.6949,42.5672,-77.7505,42.545,-77.6884,42.6448
-NY-co-st-lawrence-county,St. Lawrence County,county,NY,6,0,-74.9942,44.6653,-75.7906,44.182,-74.8186,44.7707
 NC-ci-newton,Newton,city,NC,6,0,-81.2234,35.6712,-81.2463,35.6493,-81.2017,35.6921
 NC-ci-mount-holly,Mount Holly,city,NC,6,2,-81.0251,35.3113,-81.0319,35.281,-80.9677,35.3607
 NC-ci-washington,Washington,city,NC,6,2,-77.046,35.5553,-77.0729,35.5518,-77.0453,35.5625
 NC-ci-eden,Eden,city,NC,6,1,-79.7328,36.5122,-79.771,36.4904,-79.696,36.5173
 NC-ci-holly-springs,Holly Springs,city,NC,6,0,-78.8472,35.6427,-78.8671,35.6294,-78.8307,35.6662
-NC-ci-fuquay-varina,Fuquay-varina,city,NC,6,0,-78.7875,35.605,-78.8043,35.5598,-78.7235,35.6247
+NC-ci-fuquay-varina,Fuquay-Varina,city,NC,6,0,-78.7875,35.605,-78.8043,35.5598,-78.7235,35.6247
 NC-ci-mebane,Mebane,city,NC,6,1,-79.2752,36.0686,-79.316,36.0413,-79.2612,36.0971
 NC-ci-spring-lake,Spring Lake,city,NC,6,2,-78.9789,35.1822,-78.9892,35.1675,-78.9599,35.1957
 NC-ci-albemarle,Albemarle,city,NC,6,0,-80.1932,35.3504,-80.2049,35.3435,-80.1763,35.3857
@@ -5921,7 +5911,7 @@ AZ-ci-mohave-valley,Mohave Valley,city,AZ,5,0,-114.5854,34.9002,-114.5979,34.895
 AZ-ci-paulden,Paulden,city,AZ,5,0,-112.4698,34.9104,-112.5006,34.8706,-112.3897,34.9963
 AZ-ci-lupton,Lupton,city,AZ,5,3,-109.0653,35.3408,-109.0774,35.329,-109.0549,35.355
 AZ-ci-pinetop,Pinetop,city,AZ,5,2,-109.9294,34.1258,-109.9492,34.1057,-109.9198,34.1342
-AZ-ci-pinetop-lakeside,Pinetop-lakeside,city,AZ,5,1,-109.9851,34.1618,-110.0107,34.0531,-109.9187,34.1841
+AZ-ci-pinetop-lakeside,Pinetop-Lakeside,city,AZ,5,1,-109.9851,34.1618,-110.0107,34.0531,-109.9187,34.1841
 AZ-ci-somerton,Somerton,city,AZ,5,1,-114.6841,32.6019,-114.7358,32.5968,-114.667,32.61
 AZ-ci-arizona-city,Arizona City,city,AZ,5,2,-111.6759,32.763,-111.6959,32.7555,-111.6711,32.7718
 AZ-ci-vernon,Vernon,city,AZ,5,0,-109.8191,34.2848,-109.8367,34.2716,-109.6716,34.2861
@@ -6026,12 +6016,10 @@ GA-ci-thomaston,Thomaston,city,GA,5,2,-84.3261,32.8863,-84.3917,32.883,-84.316,3
 GA-ci-hiawassee,Hiawassee,city,GA,5,0,-83.7438,34.9146,-83.7731,34.8039,-83.7272,34.9463
 GA-ci-saint-marys,Saint Marys,city,GA,5,0,-81.5857,30.7697,-81.6032,30.7378,-81.5461,30.7912
 GA-co-glascock-county,Glascock County,county,GA,5,0,-82.5598,33.3042,-82.7552,33.2475,-82.5484,33.3273
-HI-ci-kane-ohe,Kaneohe,city,HI,5,1,-157.8068,21.3957,-157.8118,21.3798,-157.7816,21.4382
+HI-ci-ma-ili,Maʻili,city,HI,5,1,-158.1691,21.4261,-158.1785,21.4089,-158.159,21.4262
 HI-ci-koloa,Koloa,city,HI,5,0,-159.4671,21.9464,-159.4759,21.8788,-159.4607,21.9502
 HI-ci-waimanalo,Waimanalo,city,HI,5,0,-157.6796,21.3242,-157.7368,21.3153,-157.6631,21.3688
-HI-ci-hale-iwa,Hale`iwa,city,HI,5,1,-158.0745,21.6267,-158.1051,21.5811,-158.042,21.6723
-HI-ci-wai-anae,Wai`anae,city,HI,5,0,-158.1838,21.4427,-158.1883,21.433,-158.1676,21.453
-HI-ci-kapa-a,Kapa`a,city,HI,5,2,-159.3181,22.0761,-159.3416,22.0535,-159.3124,22.0826
+HI-ci-kapa-a,Kapaʻa,city,HI,5,2,-159.3181,22.0761,-159.3416,22.0535,-159.3124,22.0826
 HI-ci-wailua-hawaiian-home-land,Wailua Hawaiian Home Land,city,HI,5,2,-159.3424,22.0415,-159.3659,22.0186,-159.3389,22.0592
 ID-ci-fruitland,Fruitland,city,ID,5,1,-116.9191,44.0016,-116.954,43.8909,-116.8937,44.0251
 ID-co-clark-county,Clark County,county,ID,5,0,-112.1763,44.3577,-112.1872,44.3396,-111.9002,44.4598
@@ -6177,13 +6165,13 @@ MI-ci-genesee,Genesee,city,MI,5,0,-83.6532,43.1056,-83.6847,43.0836,-83.5975,43.
 MI-ci-marquette,Marquette,city,MI,5,1,-87.4201,46.5435,-87.4688,46.5068,-87.3668,46.6084
 MI-ci-fort-gratiot,Fort Gratiot,city,MI,5,2,-82.4572,43.0383,-82.5036,43.0181,-82.4527,43.0501
 MI-ci-harper-woods,Harper Woods,city,MI,5,1,-82.9244,42.4423,-82.9389,42.4303,-82.9167,42.4464
-MI-ci-muskegon-hts,Muskegon Hts,city,MI,5,0,-86.2396,43.2053,-86.2588,43.1895,-86.226,43.2139
 MI-ci-walled-lake,Walled Lake,city,MI,5,0,-83.468,42.5491,-83.49,42.5279,-83.4644,42.5508
 MI-ci-casco,Casco,city,MI,5,0,-82.6965,42.7615,-82.7306,42.7336,-82.6578,42.7923
 MN-ci-lino-lakes,Lino Lakes,city,MN,5,1,-93.1224,45.1801,-93.1426,45.1635,-93.0321,45.1967
 MN-ci-alexandria,Alexandria,city,MN,5,2,-95.4041,45.8894,-95.4158,45.8599,-95.3519,45.8929
 MN-ci-elk-river,Elk River,city,MN,5,0,-93.5583,45.3486,-93.6027,45.2924,-93.5357,45.3784
 MN-ci-ramsey,Ramsey,city,MN,5,0,-93.4293,45.2349,-93.4726,45.2201,-93.4065,45.2867
+MN-ci-st-peter,St. Peter,city,MN,5,2,-93.9643,44.3156,-93.9709,44.3076,-93.9562,44.3261
 MN-ci-forest-lake,Forest Lake,city,MN,5,0,-92.9832,45.2619,-93.0125,45.2245,-92.8977,45.294
 MN-ci-fergus-falls,Fergus Falls,city,MN,5,0,-96.0778,46.2845,-96.1636,46.2698,-96.0564,46.2896
 MN-ci-chaska,Chaska,city,MN,5,0,-93.6239,44.8047,-93.6317,44.7944,-93.589,44.8059
@@ -6205,6 +6193,7 @@ MO-ci-eureka,Eureka,city,MO,5,0,-90.6648,38.5042,-90.6901,38.498,-90.6234,38.505
 MO-ci-monett,Monett,city,MO,5,0,-93.9003,36.9146,-93.9295,36.9136,-93.892,36.9318
 MO-ci-marshfield,Marshfield,city,MO,5,1,-92.9227,37.3397,-92.9367,37.3372,-92.9152,37.3551
 MO-ci-pevely,Pevely,city,MO,5,1,-90.4043,38.3014,-90.4055,38.2712,-90.4035,38.3029
+MO-ci-richmond-hts,Richmond Heights,city,MO,5,0,-90.3226,38.6348,-90.3532,38.6293,-90.3185,38.6373
 MO-ci-verona,Verona,city,MO,5,0,-93.7785,36.9487,-93.8024,36.9413,-93.7747,36.9523
 MO-ci-osage-beach,Osage Beach,city,MO,5,1,-92.6406,38.1341,-92.6856,38.0985,-92.6228,38.1426
 MO-ci-lake-lotawana,Lake Lotawana,city,MO,5,0,-94.2758,38.9003,-94.2982,38.864,-94.2484,38.9342
@@ -6267,7 +6256,6 @@ NM-ci-hatch,Hatch,city,NM,5,0,-107.1666,32.6783,-107.2123,32.6281,-107.0305,32.6
 NY-ci-spencer,Spencer,city,NY,5,0,-76.4943,42.2256,-76.5102,42.2197,-76.4042,42.2365
 NY-ci-mayfield,Mayfield,city,NY,5,1,-74.2503,43.1123,-74.2868,43.0628,-74.2319,43.1247
 NY-ci-deposit,Deposit,city,NY,5,1,-75.4423,42.054,-75.5277,42.0313,-75.4246,42.0621
-NY-ci-cornwall-on-hudson,Cornwall-on-hudson,city,NY,5,0,-73.9867,41.4256,-74.0579,41.4172,-73.9807,41.4332
 NY-ci-fallsburg,Fallsburg,city,NY,5,1,-74.6252,41.7117,-74.6523,41.6594,-74.5881,41.8028
 NY-ci-central-islip,Central Islip,city,NY,5,4,-73.1963,40.7876,-73.2587,40.7784,-73.1093,40.7972
 NY-ci-east-hampton,East Hampton,city,NY,5,1,-72.1204,40.9796,-72.1695,40.9712,-72.0435,40.9983
@@ -6331,6 +6319,8 @@ ND-co-nelson-county,Nelson County,county,ND,5,0,-98.3603,47.8192,-98.4447,47.762
 OH-ci-conneaut,Conneaut,city,OH,5,0,-80.5525,41.9308,-80.6056,41.9155,-80.5295,41.9437
 OH-ci-franklin,Franklin,city,OH,5,1,-84.289,39.5654,-84.2916,39.5464,-84.2662,39.5816
 OH-ci-brook-park,Brook Park,city,OH,5,1,-81.8155,41.4175,-81.8179,41.4044,-81.7986,41.4199
+OH-ci-st-bernard,St. Bernard,city,OH,5,3,-84.4976,39.1713,-84.5065,39.1663,-84.4964,39.1782
+OH-ci-richmond-hts,Richmond Heights,city,OH,5,1,-81.4985,41.5528,-81.5119,41.539,-81.4948,41.58
 OH-ci-kettering,Kettering,city,OH,5,0,-84.1374,39.7016,-84.1626,39.6887,-84.128,39.7074
 OH-ci-bedford,Bedford,city,OH,5,1,-81.5481,41.4024,-81.5563,41.3807,-81.5126,41.4055
 OH-ci-canal-winchester,Canal Winchester,city,OH,5,0,-82.8156,39.8544,-82.8281,39.8509,-82.8042,39.8558
@@ -6346,7 +6336,6 @@ OH-ci-hilliard,Hilliard,city,OH,5,0,-83.1445,40.0314,-83.211,39.9682,-83.1248,40
 OH-ci-mayfield,Mayfield,city,OH,5,0,-81.4469,41.5209,-81.4633,41.5131,-81.4386,41.5686
 OH-ci-centerville,Centerville,city,OH,5,1,-84.1599,39.6196,-84.1977,39.5941,-84.1104,39.6562
 OK-ci-piedmont,Piedmont,city,OK,5,0,-97.7566,35.6401,-97.8163,35.6357,-97.7096,35.682
-OK-ci-newcastle,Newcastle,city,OK,5,1,-97.6338,35.291,-97.667,35.2429,-97.5992,35.3022
 OK-ci-eufaula,Eufaula,city,OK,5,0,-95.5813,35.2652,-95.8665,35.2608,-95.5793,35.3345
 OK-ci-marietta,Marietta,city,OK,5,2,-97.1337,33.9367,-97.1456,33.9226,-97.0475,34.0634
 OK-ci-holdenville,Holdenville,city,OK,5,0,-96.3844,35.0972,-96.4406,35.0867,-96.3207,35.1031
@@ -6443,7 +6432,6 @@ TX-ci-watauga,Watauga,city,TX,5,0,-97.2608,32.8742,-97.267,32.854,-97.255,32.884
 TX-ci-atascosa,Atascosa,city,TX,5,1,-98.7198,29.2951,-98.7901,29.252,-98.7035,29.3182
 TX-ci-sachse,Sachse,city,TX,5,0,-96.5866,32.9543,-96.6133,32.95,-96.5707,32.9822
 TX-ci-early,Early,city,TX,5,1,-98.9613,31.7379,-98.9697,31.7328,-98.9269,31.7498
-TX-ci-south-lake,South Lake,city,TX,5,0,-97.1525,32.9411,-97.1857,32.9366,-97.1161,32.9617
 TX-ci-lorena,Lorena,city,TX,5,1,-97.2095,31.4041,-97.2268,31.3941,-97.2027,31.4065
 TX-ci-alvord,Alvord,city,TX,5,0,-97.6988,33.3512,-97.6988,33.3512,-97.6988,33.3512
 TX-co-hall-county,Hall County,county,TX,5,1,-100.5147,34.7115,-100.524,34.6365,-100.4663,34.7254
@@ -6491,6 +6479,7 @@ WV-ci-big-chimney,Big Chimney,city,WV,5,1,-81.5541,38.4053,-81.5905,38.3954,-81.
 WV-ci-falling-waters,Falling Waters,city,WV,5,0,-77.9219,39.5573,-77.942,39.5242,-77.8332,39.5844
 WV-ci-alum-creek,Alum Creek,city,WV,5,0,-81.8066,38.2725,-81.8598,38.2248,-81.7638,38.3019
 WV-ci-dunbar,Dunbar,city,WV,5,1,-81.7424,38.3669,-81.7494,38.3595,-81.7198,38.3725
+WV-ci-white-sulphur-spgs,White Sulphur Springs,city,WV,5,1,-80.281,37.7982,-80.3281,37.7702,-80.2767,37.8002
 WV-ci-kenna,Kenna,city,WV,5,0,-81.6451,38.6652,-81.6526,38.6355,-81.6238,38.6797
 WV-ci-fort-gay,Fort Gay,city,WV,5,0,-82.5799,38.1412,-82.615,37.9873,-82.4692,38.161
 WV-ci-beckley,Beckley,city,WV,5,0,-81.1947,37.7879,-81.217,37.7559,-81.1727,37.7937
@@ -6578,6 +6567,7 @@ CA-ci-laguna-woods,Laguna Woods,city,CA,4,2,-117.7315,33.6092,-117.7324,33.6067,
 CA-ci-seaside,Seaside,city,CA,4,3,-121.8413,36.6039,-121.853,36.6016,-121.8379,36.6209
 CA-ci-gustine,Gustine,city,CA,4,1,-120.9691,37.2603,-120.9988,37.2576,-120.9691,37.2603
 CA-co-alpine-county,Alpine County,county,CA,4,0,-119.9159,38.6991,-119.9634,38.5806,-119.8052,38.7763
+CO-ci-canon-city,Cañon City,city,CO,4,1,-105.1893,38.4471,-105.2393,38.4413,-105.1829,38.46
 CO-ci-ault,Ault,city,CO,4,0,-104.7546,40.5825,-104.7589,40.5825,-104.7542,40.5995
 CO-ci-louisville,Louisville,city,CO,4,3,-105.144,39.9799,-105.1473,39.958,-105.1233,39.9869
 CO-ci-evans,Evans,city,CO,4,2,-104.6922,40.3902,-104.7829,40.3778,-104.6877,40.3909
@@ -6665,9 +6655,9 @@ GA-ci-hortense,Hortense,city,GA,4,1,-81.8477,31.2929,-81.9576,31.2226,-81.8179,3
 GA-co-johnson-county,Johnson County,county,GA,4,0,-82.6134,32.743,-82.8583,32.7202,-82.6019,32.7697
 GA-co-schley-county,Schley County,county,GA,4,0,-84.3197,32.238,-84.3425,32.1891,-84.2666,32.3177
 HI-ci-mililani-town,Mililani Town,city,HI,4,1,-157.9982,21.4626,-158.0163,21.4442,-157.988,21.4737
-HI-ci-aiea,aiea,city,HI,4,3,-157.9306,21.3719,-157.9574,21.3603,-157.9255,21.3938
+HI-ci-lihu-e,Lihuʻe,city,HI,4,1,-159.3467,21.9882,-159.3679,21.9707,-159.3458,22.0079
+HI-ci-la-ie,Laʻie,city,HI,4,0,-157.9309,21.6567,-157.9348,21.6555,-157.9305,21.6623
 HI-ci-pearl-city,Pearl City,city,HI,4,2,-157.963,21.4137,-157.9953,21.3497,-157.9267,21.4346
-HI-ci-waipi-o-acres,Waipi`o Acres,city,HI,4,1,-157.9948,21.4269,-158.0098,21.399,-157.9942,21.439
 HI-ci-volcano,Volcano,city,HI,4,1,-155.197,19.45,-155.2531,19.429,-155.1514,19.4882
 ID-ci-jerome,Jerome,city,ID,4,1,-114.5185,42.7203,-114.5185,42.6944,-114.5091,42.7297
 ID-ci-mountain-home,Mountain Home,city,ID,4,1,-115.6824,43.1593,-115.712,43.1338,-115.0758,43.6076
@@ -6856,10 +6846,10 @@ MI-ci-grosse-pointe-park,Grosse Pointe Park,city,MI,4,1,-82.9182,42.3807,-82.938
 MI-ci-napoleon,Napoleon,city,MI,4,0,-84.2441,42.173,-84.3257,42.1542,-84.2171,42.1751
 MI-ci-keeler,Keeler,city,MI,4,0,-86.1957,42.0931,-86.221,42.0855,-86.1663,42.1148
 MI-co-luce-county,Luce County,county,MI,4,0,-85.5098,46.3754,-85.6741,46.3035,-85.4888,46.3778
-MN-ci-saint-cloud,Saint Cloud,city,MN,4,1,-94.1575,45.5007,-94.1999,45.4644,-94.1305,45.5495
 MN-ci-wyoming,Wyoming,city,MN,4,0,-92.9986,45.3243,-93.0037,45.312,-92.9402,45.3553
 MN-ci-clear-lake,Clear Lake,city,MN,4,0,-93.9961,45.4467,-94.0035,45.4435,-93.9921,45.4512
 MN-ci-mendota-heights,Mendota Heights,city,MN,4,0,-93.1193,44.8837,-93.1623,44.8708,-93.1061,44.8939
+MN-ci-st-louis-park,St. Louis Park,city,MN,4,2,-93.3757,44.9669,-93.4007,44.9272,-93.3502,44.9703
 MN-ci-savage,Savage,city,MN,4,0,-93.378,44.7717,-93.398,44.7464,-93.359,44.7793
 MN-ci-red-wing,Red Wing,city,MN,4,1,-92.5348,44.5676,-92.6624,44.5633,-92.5299,44.6295
 MN-ci-newport,Newport,city,MN,4,0,-93.0029,44.8835,-93.0029,44.869,-92.9994,44.8839
@@ -6868,7 +6858,6 @@ MN-ci-mankato,Mankato,city,MN,4,0,-93.9489,44.1745,-94.0328,44.1545,-93.9488,44.
 MN-ci-arden-hills,Arden Hills,city,MN,4,0,-93.1575,45.0791,-93.177,45.0617,-93.1575,45.0793
 MN-ci-south-st-paul,South St Paul,city,MN,4,2,-93.0261,44.8745,-93.0625,44.8642,-93.0233,44.8852
 MN-ci-albert-lea,Albert Lea,city,MN,4,0,-93.3834,43.6537,-93.3913,43.6469,-93.3595,43.6567
-MN-ci-st-peter,St. Peter,city,MN,4,1,-93.9709,44.3076,-93.9709,44.3076,-93.9643,44.3156
 MN-co-cook-county,Cook County,county,MN,4,0,-90.1795,47.7867,-90.9087,47.578,-89.6889,47.9584
 MN-co-lac-qui-parle-county,Lac Qui Parle County,county,MN,4,0,-96.1865,45.1204,-96.4149,44.9193,-96.0251,45.1389
 MN-co-marshall-county,Marshall County,county,MN,4,0,-96.1241,48.4422,-96.725,48.358,-95.7307,48.4715
@@ -6903,7 +6892,6 @@ MO-ci-sugar-creek,Sugar Creek,city,MO,4,0,-94.3953,39.1584,-94.3956,39.1418,-94.
 MO-ci-collins,Collins,city,MO,4,0,-93.6245,37.8915,-93.644,37.8729,-93.6219,37.9233
 MO-ci-kimberling-city,Kimberling City,city,MO,4,0,-93.4078,36.6711,-93.4177,36.6552,-93.4019,36.6723
 MO-co-putnam-county,Putnam County,county,MO,4,0,-93.0262,40.4701,-93.1915,40.4114,-92.746,40.4793
-MO-co-ste-genevieve-county,Ste. Genevieve County,county,MO,4,0,-90.2119,37.9831,-90.3207,37.7794,-90.2058,37.997
 MO-co-scotland-county,Scotland County,county,MO,4,0,-92.1101,40.4589,-92.2167,40.3205,-92.059,40.5791
 MO-co-mercer-county,Mercer County,county,MO,4,0,-93.5319,40.5198,-93.5745,40.3776,-93.5265,40.5256
 MT-co-dawson-county,Dawson County,county,MT,4,1,-104.5122,47.0815,-104.7812,46.9805,-104.494,47.3013
@@ -6941,12 +6929,12 @@ NJ-ci-cranford,Cranford,city,NJ,4,1,-74.2875,40.6605,-74.3063,40.6568,-74.2869,4
 NJ-ci-watchung,Watchung,city,NJ,4,1,-74.4291,40.6626,-74.4386,40.6584,-74.4021,40.6633
 NJ-ci-woodbury,Woodbury,city,NJ,4,1,-75.152,39.8433,-75.1599,39.8261,-75.1478,39.8443
 NJ-ci-hampton,Hampton,city,NJ,4,1,-74.956,40.7111,-74.9621,40.7098,-74.9528,40.7115
-NJ-ci-mount-laurel,Mount Laurel,city,NJ,4,2,-74.8806,39.9702,-74.928,39.9409,-74.8749,39.9897
 NJ-ci-moorestown,Moorestown,city,NJ,4,1,-74.9534,39.951,-74.961,39.9449,-74.9534,39.951
 NJ-ci-clayton,Clayton,city,NJ,4,0,-75.0894,39.6785,-75.1117,39.6469,-75.0692,39.6793
 NJ-ci-runnemede,Runnemede,city,NJ,4,3,-75.0742,39.8529,-75.0874,39.848,-75.0724,39.8562
 NJ-ci-bloomingdale,Bloomingdale,city,NJ,4,2,-74.0673,41.0036,-74.3324,40.866,-74.0629,41.0191
 NJ-ci-montville,Montville,city,NJ,4,2,-74.3383,40.8589,-74.3443,40.8584,-74.3341,40.862
+NJ-ci-mount-holly,Mount Holly,city,NJ,4,3,-74.7769,39.9824,-74.7811,39.9807,-74.7725,39.9824
 NJ-ci-oxford,Oxford,city,NJ,4,0,-74.993,40.8053,-75.0122,40.8029,-74.9902,40.8185
 NJ-ci-union-city,Union City,city,NJ,4,1,-74.0259,40.7782,-74.0341,40.7724,-74.0217,40.7816
 NJ-ci-denville,Denville,city,NJ,4,2,-74.4742,40.8889,-74.4952,40.8884,-74.469,40.9046
@@ -7083,7 +7071,6 @@ OH-ci-zanesville,Zanesville,city,OH,4,1,-82.0095,39.9484,-82.0278,39.944,-82.000
 OH-ci-middleburg-heights,Middleburg Heights,city,OH,4,2,-81.8022,41.3762,-81.8189,41.3701,-81.7951,41.3793
 OH-ci-montgomery,Montgomery,city,OH,4,0,-84.3525,39.2696,-84.4156,39.0597,-84.3475,39.274
 OH-ci-fostoria,Fostoria,city,OH,4,1,-83.4211,41.164,-83.4235,41.1508,-83.4158,41.1737
-OH-ci-richmond-hts,Richmond Hts,city,OH,4,1,-81.4974,41.5729,-81.5119,41.539,-81.4948,41.58
 OH-ci-logan,Logan,city,OH,4,2,-82.4216,39.5383,-82.4427,39.5361,-82.4176,39.5422
 OH-ci-bratenahl,Bratenahl,city,OH,4,1,-81.6029,41.5509,-81.6262,41.5402,-81.6013,41.5521
 OH-ci-wooster,Wooster,city,OH,4,1,-81.9275,40.8369,-81.9325,40.772,-81.9178,40.8431
@@ -7197,8 +7184,9 @@ TX-ci-borger,Borger,city,TX,4,2,-101.3877,35.6634,-101.4429,35.6512,-101.3809,35
 TX-ci-lumberton,Lumberton,city,TX,4,1,-94.2164,30.2588,-94.226,30.2266,-94.1978,30.2717
 TX-ci-kirby,Kirby,city,TX,4,1,-98.3812,29.4672,-98.3976,29.4569,-98.3811,29.4745
 TX-ci-hondo,Hondo,city,TX,4,0,-99.1227,29.3486,-99.1504,29.3468,-99.1227,29.3486
+TX-ci-lacy-lakeview,Lacy Lakeview,city,TX,4,3,-97.0964,31.6353,-97.1132,31.6022,-97.0915,31.6419
 TX-ci-joshua,Joshua,city,TX,4,1,-97.3799,32.4618,-97.3959,32.4519,-97.3783,32.4789
-TX-ci-bruceville-eddy,Bruceville-eddy,city,TX,4,1,-97.235,31.3209,-97.2694,31.2974,-97.2309,31.3237
+TX-ci-bruceville-eddy,Bruceville-Eddy,city,TX,4,1,-97.235,31.3209,-97.2694,31.2974,-97.2309,31.3237
 TX-ci-leon-valley,Leon Valley,city,TX,4,3,-98.6141,29.4954,-98.6256,29.484,-98.6041,29.5036
 TX-ci-cuero,Cuero,city,TX,4,2,-97.2781,29.09,-97.2909,29.0876,-97.2669,29.1243
 TX-ci-north-lake,North Lake,city,TX,4,0,-97.2529,33.0498,-97.2707,33.0293,-97.233,33.0648
@@ -7296,7 +7284,6 @@ WV-ci-leon,Leon,city,WV,4,1,-81.9481,38.7124,-81.953,38.6894,-81.8921,38.733
 WV-ci-prichard,Prichard,city,WV,4,0,-82.5865,38.2434,-82.6068,38.2318,-82.5752,38.3006
 WV-ci-daniels,Daniels,city,WV,4,0,-81.1137,37.7366,-81.1241,37.7311,-81.1132,37.7443
 WV-ci-new-martinsville,New Martinsville,city,WV,4,1,-80.857,39.6742,-80.8631,39.6171,-80.8457,39.6843
-WV-ci-white-sulphur-spgs,White Sulphur Spgs,city,WV,4,0,-80.2883,37.7957,-80.3281,37.7702,-80.2767,37.7982
 WV-ci-keyser,Keyser,city,WV,4,0,-78.8613,39.4526,-79.0077,39.3928,-78.8442,39.5164
 WV-ci-fort-ashby,Fort Ashby,city,WV,4,0,-78.7684,39.5184,-78.7947,39.5122,-78.7668,39.5303
 WV-ci-malden,Malden,city,WV,4,0,-81.4968,38.3269,-81.5545,38.2386,-81.4123,38.3326
@@ -7351,7 +7338,7 @@ AZ-ci-tumacacori,Tumacacori,city,AZ,3,0,-111.0504,31.5555,-111.0504,31.5555,-111
 AZ-ci-houck,Houck,city,AZ,3,1,-109.1116,35.3084,-109.2237,35.2828,-109.1029,35.3121
 AZ-ci-willow-beach,Willow Beach,city,AZ,3,0,-114.5953,35.8576,-114.7028,35.8062,-114.5404,35.9819
 AZ-ci-greer,Greer,city,AZ,3,0,-109.467,34.0758,-109.5187,34.0448,-109.4592,34.1457
-AZ-ci-dewey-humboldt,Dewey-humboldt,city,AZ,3,0,-112.2425,34.5193,-112.2574,34.5063,-112.0607,34.5547
+AZ-ci-dewey-humboldt,Dewey-Humboldt,city,AZ,3,0,-112.2425,34.5193,-112.2574,34.5063,-112.0607,34.5547
 AZ-ci-overgaard,Overgaard,city,AZ,3,0,-110.5637,34.4025,-110.5829,34.3681,-110.4335,34.405
 AZ-ci-ganado,Ganado,city,AZ,3,1,-109.6021,35.782,-109.6627,35.7104,-109.519,35.8394
 AZ-ci-paradise-valley,Paradise Valley,city,AZ,3,2,-111.9801,33.5312,-111.9805,33.5238,-111.9801,33.5312
@@ -7391,6 +7378,7 @@ AR-ci-london,London,city,AR,3,0,-93.2381,35.3332,-93.2381,35.3332,-93.2381,35.33
 AR-ci-farmington,Farmington,city,AR,3,0,-94.236,36.0497,-94.236,36.0497,-94.236,36.0497
 AR-ci-lake-city,Lake City,city,AR,3,0,-90.4433,35.8227,-90.4819,35.8207,-90.4433,35.8227
 CA-ci-imperial-beach,Imperial Beach,city,CA,3,2,-117.1134,32.5823,-117.1143,32.5775,-117.1057,32.5839
+CA-ci-la-canada-flintridge,La Cañada Flintridge,city,CA,3,0,-118.2023,34.2066,-118.2189,34.2064,-118.1905,34.223
 CA-ci-marina,Marina,city,CA,3,1,-121.8046,36.6675,-121.814,36.6665,-121.7912,36.6835
 CA-ci-grover-beach,Grover Beach,city,CA,3,2,-120.6157,35.1216,-120.6227,35.1162,-120.609,35.1234
 CA-ci-sanger,Sanger,city,CA,3,3,-119.5572,36.7052,-119.5729,36.6945,-119.5557,36.713
@@ -7417,7 +7405,6 @@ CO-ci-fort-morgan,Fort Morgan,city,CO,3,2,-103.8011,40.2562,-103.8016,40.2539,-1
 CO-ci-milliken,Milliken,city,CO,3,0,-104.8343,40.3326,-104.8676,40.3301,-104.8343,40.3326
 CO-ci-walsenburg,Walsenburg,city,CO,3,0,-104.7691,37.6329,-104.7691,37.6329,-104.7691,37.6329
 CO-ci-berthoud,Berthoud,city,CO,3,0,-105.0933,40.3357,-105.0933,40.2981,-105.0743,40.3359
-CO-ci-canon-city,Canon City,city,CO,3,1,-105.1973,38.447,-105.2393,38.4413,-105.1829,38.46
 CO-ci-severance,Severance,city,CO,3,0,-104.8971,40.5387,-104.9081,40.5232,-104.851,40.5424
 CO-ci-fraser,Fraser,city,CO,3,1,-105.8026,39.9476,-105.8167,39.9399,-105.8026,39.9476
 CO-ci-lochbuie,Lochbuie,city,CO,3,1,-104.7208,40.0217,-104.7324,40.015,-104.6927,40.0241
@@ -7439,7 +7426,7 @@ DE-ci-lewes,Lewes,city,DE,3,0,-75.1286,38.7635,-75.1598,38.752,-75.1286,38.7635
 FL-ci-medley,Medley,city,FL,3,0,-80.3325,25.8409,-80.334,25.8408,-80.3259,25.8549
 FL-ci-clewiston,Clewiston,city,FL,3,2,-81.1194,26.7505,-81.1739,26.6215,-80.9361,26.7682
 FL-ci-cutler-bay,Cutler Bay,city,FL,3,2,-80.3686,25.5797,-80.3688,25.5795,-80.3481,25.5961
-FL-ci-lauderdale-by-the-sea,Lauderdale-by-the-sea,city,FL,3,2,-80.094,26.2078,-80.0942,26.207,-80.0927,26.2139
+FL-ci-lauderdale-by-the-sea,Lauderdale-by-the-Sea,city,FL,3,2,-80.094,26.2078,-80.0942,26.207,-80.0927,26.2139
 FL-ci-palmetto-bay,Palmetto Bay,city,FL,3,0,-80.305,25.6433,-80.3526,25.6023,-80.1573,25.9105
 FL-ci-palm-beach,Palm Beach,city,FL,3,1,-80.0382,26.6331,-80.0391,26.6075,-80.0359,26.6895
 FL-ci-north-palm-beach,North Palm Beach,city,FL,3,1,-80.0602,26.8318,-80.0724,26.823,-80.0599,26.8362
@@ -7523,11 +7510,9 @@ GA-ci-pine-mountain,Pine Mountain,city,GA,3,0,-84.7718,32.856,-84.9762,32.8515,-
 GA-ci-meigs,Meigs,city,GA,3,1,-84.0584,31.0748,-84.0911,31.0222,-84.0584,31.0748
 GA-ci-chauncey,Chauncey,city,GA,3,0,-83.0232,32.1124,-83.0607,32.103,-83.0232,32.1124
 GA-co-echols-county,Echols County,county,GA,3,2,-83.0939,30.7032,-83.1051,30.6841,-83.0216,30.7051
-HI-ci-ewa-beach,ewa Beach,city,HI,3,0,-158.0259,21.3724,-158.0413,21.3184,-158.007,21.3741
-HI-ci-ma-ili,Maili,city,HI,3,0,-158.1691,21.4262,-158.1771,21.4089,-158.1691,21.4262
+HI-ci-ha-iku,Haʻiku,city,HI,3,0,-156.3051,20.919,-156.3407,20.9055,-156.2848,20.9361
 HI-ci-honomu,Honomu,city,HI,3,0,-155.1111,19.875,-155.1134,19.8728,-155.1082,19.8766
 HI-ci-honaunau,Honaunau,city,HI,3,0,-155.9142,19.4307,-155.9143,19.425,-155.9048,19.4308
-HI-ci-la-ie,La`ie,city,HI,3,0,-157.9305,21.6623,-157.9348,21.6555,-157.9305,21.6623
 ID-ci-payette,Payette,city,ID,3,0,-116.9491,44.0576,-116.9544,43.8461,-116.9157,44.0821
 ID-ci-shoshone,Shoshone,city,ID,3,0,-114.4123,42.9388,-114.4162,42.9343,-114.4123,42.9388
 ID-ci-fort-hall,Fort Hall,city,ID,3,0,-112.3989,43.0837,-112.4329,43.0444,-112.3989,43.0837
@@ -7661,6 +7646,7 @@ KS-co-rawlins-county,Rawlins County,county,KS,3,0,-101.0488,39.8065,-101.0489,39
 KY-ci-crab-orchard,Crab Orchard,city,KY,3,0,-84.5134,37.456,-84.5188,37.4533,-84.502,37.4749
 KY-ci-maysville,Maysville,city,KY,3,1,-83.7996,38.6448,-83.8469,38.6063,-83.7661,38.6706
 KY-ci-williamsburg,Williamsburg,city,KY,3,0,-84.1895,36.7442,-84.1934,36.7275,-84.1431,36.8127
+KY-ci-mc-carr,McCarr,city,KY,3,0,-82.169,37.5941,-82.197,37.5376,-82.1678,37.6205
 KY-ci-junction-city,Junction City,city,KY,3,1,-84.789,37.5797,-84.7917,37.5758,-84.787,37.5823
 KY-ci-corinth,Corinth,city,KY,3,0,-84.5529,38.5021,-84.5886,38.4894,-84.5249,38.5308
 KY-ci-alexandria,Alexandria,city,KY,3,0,-84.3935,38.9753,-84.4084,38.9507,-84.3924,38.9995
@@ -7804,7 +7790,6 @@ MA-co-nantucket-county,Nantucket County,county,MA,3,0,-70.046,41.262,-70.1171,41
 MI-ci-sumner,Sumner,city,MI,3,1,-84.8359,43.3433,-84.8359,43.3321,-84.8357,43.3504
 MI-ci-paw-paw,Paw Paw,city,MI,3,3,-85.8879,42.2174,-85.8928,42.2064,-85.8848,42.2304
 MI-ci-perry,Perry,city,MI,3,2,-84.2203,42.824,-84.2272,42.8197,-84.2192,42.8323
-MI-ci-saint-clair-shores,Saint Clair Shores,city,MI,3,1,-82.9213,42.4651,-82.9241,42.4586,-82.8839,42.5378
 MI-ci-pleasant-ridge,Pleasant Ridge,city,MI,3,2,-83.1414,42.4752,-83.1474,42.4748,-83.1414,42.4752
 MI-ci-cadillac,Cadillac,city,MI,3,0,-85.3978,44.2441,-85.4151,44.241,-85.3965,44.2561
 MI-ci-somerset,Somerset,city,MI,3,0,-84.4177,42.0516,-84.421,42.0256,-84.3634,42.0661
@@ -7824,6 +7809,7 @@ MI-ci-garden-city,Garden City,city,MI,3,0,-83.3496,42.3177,-83.3646,42.3137,-83.
 MI-ci-china-township,China Township,city,MI,3,0,-82.536,42.7862,-82.5532,42.7268,-82.5131,42.7875
 MI-ci-commerce-twp,Commerce Twp,city,MI,3,0,-83.5381,42.582,-83.5453,42.5566,-83.4535,42.6132
 MN-ci-lake-city,Lake City,city,MN,3,0,-92.2636,44.4371,-92.2819,44.4352,-92.2567,44.4405
+MN-ci-columbia-heights,Columbia Heights,city,MN,3,3,-93.2474,45.0446,-93.2475,45.039,-93.2473,45.0481
 MN-ci-mounds-view,Mounds View,city,MN,3,2,-93.2061,45.1176,-93.2091,45.1079,-93.1885,45.1194
 MN-ci-chisholm,Chisholm,city,MN,3,0,-92.8719,47.4792,-92.8774,47.4792,-92.8719,47.4887
 MN-ci-afton,Afton,city,MN,3,0,-92.7962,44.9398,-92.8612,44.8875,-92.7933,44.9485
@@ -7843,7 +7829,6 @@ MN-ci-baxter,Baxter,city,MN,3,1,-94.2442,46.3532,-94.246,46.3415,-94.234,46.3695
 MN-ci-hilltop,Hilltop,city,MN,3,3,-93.2477,45.0517,-93.2477,45.0499,-93.2475,45.052
 MN-ci-gilbert,Gilbert,city,MN,3,0,-92.4683,47.4938,-92.4819,47.4646,-92.4683,47.4938
 MN-ci-rice,Rice,city,MN,3,0,-94.214,45.7548,-94.2273,45.7499,-94.2099,45.7626
-MN-ci-st-louis-park,St. Louis Park,city,MN,3,2,-93.3847,44.9362,-93.4007,44.9272,-93.3757,44.9669
 MN-ci-nisswa,Nisswa,city,MN,3,0,-94.2981,46.4999,-94.2981,46.4707,-94.2934,46.5
 MN-ci-new-brighton,New Brighton,city,MN,3,1,-93.1905,45.067,-93.2036,45.0502,-93.1885,45.0936
 MN-ci-taconite,Taconite,city,MN,3,0,-93.372,47.3097,-93.3829,47.3,-93.3634,47.3156
@@ -7865,6 +7850,7 @@ MS-ci-iuka,Iuka,city,MS,3,0,-88.1881,34.8017,-88.2308,34.7813,-88.1757,34.8116
 MS-ci-bay-st-louis,Bay St Louis,city,MS,3,1,-89.4105,30.3567,-89.428,30.3197,-89.3372,30.3622
 MS-ci-baldwyn,Baldwyn,city,MS,3,0,-88.6549,34.5088,-88.6573,34.4798,-88.6313,34.5246
 MS-ci-sherman,Sherman,city,MS,3,0,-88.8411,34.3586,-88.8411,34.3586,-88.8411,34.3586
+MO-ci-st-johns,St. Johns,city,MO,3,1,-90.3403,38.7055,-90.3552,38.7032,-90.3364,38.7134
 MO-ci-elsberry,Elsberry,city,MO,3,0,-90.7845,39.1612,-90.7881,39.1526,-90.782,39.1613
 MO-ci-caruthersville,Caruthersville,city,MO,3,1,-89.6648,36.1845,-89.6681,36.1837,-89.6487,36.1901
 MO-ci-wright-city,Wright City,city,MO,3,0,-91.0161,38.8259,-91.0627,38.8236,-90.9909,38.8301
@@ -7879,7 +7865,6 @@ MO-ci-clinton,Clinton,city,MO,3,2,-93.7703,38.3882,-93.7732,38.3521,-93.7568,38.
 MO-ci-carthage,Carthage,city,MO,3,0,-94.3342,37.1788,-94.3344,37.1498,-94.3012,37.1788
 MO-ci-nevada,Nevada,city,MO,3,0,-94.3431,37.851,-94.3678,37.8453,-94.3392,37.8604
 MO-ci-cassville,Cassville,city,MO,3,0,-93.8859,36.6845,-93.8898,36.673,-93.8741,36.6999
-MO-ci-richmond-hts,Richmond Hts,city,MO,3,0,-90.3435,38.6317,-90.3532,38.6293,-90.3226,38.6373
 MO-ci-carl-junction,Carl Junction,city,MO,3,0,-94.5466,37.1619,-94.5469,37.1608,-94.5303,37.1864
 MO-ci-breckenridge-hills,Breckenridge Hills,city,MO,3,3,-90.3706,38.7216,-90.3715,38.7144,-90.36,38.7221
 MO-ci-webb-city,Webb City,city,MO,3,1,-94.4761,37.1354,-94.4843,37.1129,-94.4749,37.1419
@@ -7996,6 +7981,7 @@ NY-ci-savannah,Savannah,city,NY,3,0,-76.7366,43.0738,-76.7799,43.069,-76.7298,43
 NY-ci-marbletown,Marbletown,city,NY,3,0,-74.166,41.8315,-74.1786,41.8304,-74.1362,41.8559
 NY-ci-hunter,Hunter,city,NY,3,0,-74.0737,42.1901,-74.0746,42.19,-74.0737,42.1901
 NY-ci-groton,Groton,city,NY,3,1,-76.3092,42.5632,-76.3425,42.5579,-76.2884,42.5737
+NY-ci-croton-on-hudson,Croton-on-Hudson,city,NY,3,1,-73.8921,41.2052,-73.9086,41.1913,-73.8798,41.2142
 NY-ci-crown-point,Crown Point,city,NY,3,0,-73.417,43.9751,-73.4881,43.9514,-73.4108,43.9985
 NY-ci-lackawanna,Lackawanna,city,NY,3,1,-78.8462,42.8222,-78.8491,42.8164,-78.8254,42.8257
 NY-ci-verbank,Verbank,city,NY,3,0,-73.7013,41.7258,-73.7151,41.7144,-73.6311,41.7327
@@ -8042,7 +8028,6 @@ NY-ci-somers,Somers,city,NY,3,0,-73.7373,41.2528,-73.755,41.242,-73.7265,41.2593
 NY-ci-cohoes,Cohoes,city,NY,3,0,-73.6978,42.7685,-73.6982,42.7588,-73.6977,42.7689
 NY-ci-nassau,Nassau,city,NY,3,0,-73.5502,42.502,-73.6058,42.4947,-73.5502,42.502
 NY-ci-peru,Peru,city,NY,3,1,-73.4989,44.6035,-73.5367,44.5765,-73.4923,44.6048
-NY-ci-cornwall-on-hudson,Cornwall On Hudson,city,NY,3,0,-74.0536,41.4305,-74.088,41.3988,-74.0536,41.4305
 NY-ci-congers,Congers,city,NY,3,1,-73.9281,41.1554,-73.946,41.1472,-73.928,41.1729
 NY-ci-gloversville,Gloversville,city,NY,3,1,-74.3409,43.0661,-74.344,43.0338,-74.338,43.0675
 NY-ci-bolton,Bolton,city,NY,3,1,-73.7303,43.6022,-73.742,43.5797,-73.6905,43.6232
@@ -8155,7 +8140,6 @@ OH-ci-blue-ash,Blue Ash,city,OH,3,1,-84.378,39.2249,-84.3837,39.2211,-84.376,39.
 OH-ci-stow,Stow,city,OH,3,0,-81.4239,41.1709,-81.4796,41.159,-81.4174,41.1968
 OH-ci-walton-hills,Walton Hills,city,OH,3,1,-81.5268,41.3565,-81.5415,41.3508,-81.5264,41.3646
 OH-ci-upper-arlington,Upper Arlington,city,OH,3,0,-83.051,40.0193,-83.0697,40.007,-83.0451,40.033
-OH-ci-st-bernard,St. Bernard,city,OH,3,1,-84.4968,39.1751,-84.4976,39.1687,-84.4964,39.1782
 OH-ci-kent,Kent,city,OH,3,0,-81.3516,41.1607,-81.3892,41.1455,-81.3485,41.1614
 OH-ci-east-liverpool,East Liverpool,city,OH,3,1,-80.5741,40.6311,-80.5779,40.6164,-80.5561,40.6518
 OH-ci-alliance,Alliance,city,OH,3,0,-81.1059,40.902,-81.1558,40.9017,-81.0973,40.9193
@@ -8210,7 +8194,6 @@ PA-ci-monongahela,Monongahela,city,PA,3,0,-79.9254,40.2035,-79.9929,40.1934,-79.
 PA-ci-hermitage,Hermitage,city,PA,3,0,-80.4472,41.2377,-80.4485,41.2307,-80.3986,41.2609
 PA-ci-north-buffalo,North Buffalo,city,PA,3,0,-79.5791,40.7873,-79.6258,40.775,-79.5791,40.7873
 PA-ci-nesquehoning,Nesquehoning,city,PA,3,0,-75.8539,40.8543,-75.879,40.8481,-75.7853,40.8774
-PA-ci-wilkes-barre,Wilkes-barre,city,PA,3,1,-75.8871,41.2408,-75.8997,41.2371,-75.8843,41.241
 PA-ci-waynesboro,Waynesboro,city,PA,3,2,-77.5765,39.7563,-77.5787,39.7442,-77.5466,39.7569
 PA-ci-franklin-park,Franklin Park,city,PA,3,0,-80.0959,40.5859,-80.0993,40.5555,-80.0792,40.593
 PA-ci-dunmore,Dunmore,city,PA,3,1,-75.6094,41.4189,-75.634,41.4186,-75.6027,41.4197
@@ -8286,6 +8269,7 @@ SD-co-stanley-county,Stanley County,county,SD,3,0,-100.4222,44.3773,-100.4307,44
 TN-ci-rutledge,Rutledge,city,TN,3,0,-83.5216,36.2795,-83.5231,36.2726,-83.5216,36.2795
 TN-ci-mckenzie,McKenzie,city,TN,3,0,-88.4906,36.1239,-88.529,36.1078,-88.4785,36.1358
 TN-ci-sparta,Sparta,city,TN,3,0,-85.4865,35.937,-85.4927,35.9237,-85.4477,35.9571
+TN-ci-mount-pleasant,Mount Pleasant,city,TN,3,1,-87.2124,35.5503,-87.2227,35.5206,-87.1533,35.5752
 TN-ci-crump,Crump,city,TN,3,0,-88.3248,35.2224,-88.3511,35.1957,-88.3248,35.2224
 TN-ci-martin,Martin,city,TN,3,0,-88.8725,36.3553,-88.8877,36.3264,-88.8076,36.3606
 TN-ci-blountville,Blountville,city,TN,3,0,-82.315,36.5631,-82.4068,36.5183,-82.2828,36.5802
@@ -8340,6 +8324,7 @@ TX-ci-benjamin,Benjamin,city,TX,3,0,-99.7926,33.584,-99.7926,33.584,-99.7926,33.
 TX-ci-richwood,Richwood,city,TX,3,0,-95.4035,29.0458,-95.4102,29.0407,-95.4005,29.0746
 TX-ci-marlin,Marlin,city,TX,3,2,-96.8908,31.3182,-96.8984,31.3063,-96.8867,31.3338
 TX-ci-sullivan-city,Sullivan City,city,TX,3,3,-98.5582,26.2751,-98.5682,26.2539,-98.5211,26.2814
+TX-ci-mclendon-chisholm,McLendon-Chisholm,city,TX,3,0,-96.3945,32.8524,-96.4006,32.849,-96.3861,32.8574
 TX-ci-oak-ridge-north,Oak Ridge North,city,TX,3,0,-95.4492,30.1572,-95.4507,30.1512,-95.4481,30.1632
 TX-ci-andrews,Andrews,city,TX,3,2,-102.5446,32.3136,-102.5781,32.3123,-102.5435,32.3166
 TX-ci-hooks,Hooks,city,TX,3,0,-94.2868,33.4741,-94.2893,33.4666,-94.2835,33.475
@@ -8358,7 +8343,6 @@ TX-ci-bridgeport,Bridgeport,city,TX,3,0,-97.8156,33.1933,-97.8189,33.1911,-97.78
 TX-ci-bloomington,Bloomington,city,TX,3,0,-96.8924,28.6471,-96.8924,28.6471,-96.8924,28.6471
 TX-ci-pampa,Pampa,city,TX,3,0,-100.9589,35.5373,-100.9719,35.5321,-100.9589,35.5373
 TX-ci-prairie-view,Prairie View,city,TX,3,0,-95.9987,30.0768,-96.0118,30.0666,-95.9679,30.0817
-TX-ci-lacy-lakeview,Lacy Lakeview,city,TX,3,2,-97.1087,31.6172,-97.1132,31.6022,-97.0915,31.6419
 TX-ci-new-hope-historical,New Hope (historical),city,TX,3,1,-97.0045,33.2315,-97.0068,33.2272,-96.9925,33.2323
 TX-ci-mcgregor,McGregor,city,TX,3,0,-97.3834,31.445,-97.407,31.3986,-97.3383,31.4687
 TX-ci-tioga,Tioga,city,TX,3,0,-96.9193,33.4649,-96.9215,33.4526,-96.9146,33.4805
@@ -8455,7 +8439,7 @@ VA-co-craig-county,Craig County,county,VA,3,0,-80.1559,37.4249,-80.1603,37.4001,
 VA-co-winchester-city-county,Winchester (city) County,county,VA,3,0,-78.1498,39.1802,-78.1716,39.1589,-78.1455,39.1861
 WA-ci-ridgefield,Ridgefield,city,WA,3,0,-122.6828,45.8102,-122.6831,45.8075,-122.6828,45.8102
 WA-ci-sumner,Sumner,city,WA,3,0,-122.2269,47.2268,-122.2386,47.1989,-122.2253,47.2384
-WA-ci-sedro-woolley,Sedro-woolley,city,WA,3,0,-122.2301,48.5024,-122.2602,48.5001,-122.2259,48.5033
+WA-ci-sedro-woolley,Sedro-Woolley,city,WA,3,0,-122.2301,48.5024,-122.2602,48.5001,-122.2259,48.5033
 WA-ci-centralia,Centralia,city,WA,3,0,-122.9778,46.7276,-122.9863,46.7136,-122.9568,46.7323
 WA-ci-omak,Omak,city,WA,3,1,-119.5126,48.4168,-119.5213,48.4039,-119.4718,48.4676
 WA-ci-chehalis,Chehalis,city,WA,3,2,-122.9685,46.6505,-122.9698,46.646,-122.9555,46.6614
@@ -8599,7 +8583,7 @@ AK-ci-talkeetna,Talkeetna,city,AK,2,0,-150.0297,62.1741,-150.0598,62.0435,-150.0
 AK-ci-nenana,Nenana,city,AK,2,0,-148.8996,64.6766,-149.0348,64.425,-148.8996,64.6766
 AK-ci-ninilchik,Ninilchik,city,AK,2,1,-151.6762,60.0397,-151.7361,59.94,-151.6762,60.0397
 AK-ci-delta-junction,Delta Junction,city,AK,2,1,-145.7047,64.0303,-145.7696,63.9456,-145.7047,64.0303
-AK-co-prince-of-wales-hyder-county,Prince Of Wales-hyder County,county,AK,2,0,-132.6725,55.689,-132.6725,55.689,-132.6725,55.689
+AK-co-prince-of-wales-hyder-county,Prince Of Wales-Hyder County,county,AK,2,0,-132.6725,55.689,-132.6725,55.689,-132.6725,55.689
 AK-co-bethel-county,Bethel County,county,AK,2,1,-161.78,60.7842,-161.8991,59.7524,-161.78,60.7842
 AK-co-sitka-county,Sitka County,county,AK,2,0,-135.2266,57.0833,-135.3792,57.0544,-135.2266,57.0833
 AK-co-bristol-bay-county,Bristol Bay County,county,AK,2,2,-157.0041,58.7295,-157.0041,58.7295,-157.0041,58.7295
@@ -8671,7 +8655,6 @@ CA-ci-lindsay,Lindsay,city,CA,2,0,-119.0889,36.2068,-119.1068,36.2059,-119.0889,
 CA-ci-artesia,Artesia,city,CA,2,0,-118.0786,33.8766,-118.0824,33.8764,-118.0786,33.8766
 CA-ci-del-mar,Del Mar,city,CA,2,1,-117.2539,32.9665,-117.2675,32.949,-117.2539,32.9665
 CA-ci-south-taft,South Taft,city,CA,2,1,-119.4128,35.1409,-119.4473,35.137,-119.4128,35.1409
-CA-ci-la-canada-flintridge,La Canada Flintridge,city,CA,2,0,-118.2023,34.2066,-118.2189,34.2064,-118.2023,34.2066
 CA-ci-orland,Orland,city,CA,2,0,-122.1781,39.7514,-122.2074,39.7473,-122.1781,39.7514
 CA-ci-camp-san-luis-obispo,Camp San Luis Obispo,city,CA,2,1,-120.6546,35.2674,-120.6753,35.244,-120.6546,35.2674
 CA-ci-colfax,Colfax,city,CA,2,0,-120.9506,39.1017,-120.9528,39.0969,-120.9506,39.1017
@@ -8845,27 +8828,20 @@ GA-ci-mount-airy,Mount Airy,city,GA,2,0,-83.4617,34.5975,-83.4941,34.5145,-83.46
 GA-ci-nahunta,Nahunta,city,GA,2,0,-81.9694,31.2161,-81.9807,31.2065,-81.9694,31.2161
 GA-ci-barnett,Barnett,city,GA,2,0,-82.8153,33.5019,-82.8246,33.4984,-82.8153,33.5019
 GA-ci-coolidge,Coolidge,city,GA,2,0,-83.898,30.9504,-83.898,30.9504,-83.898,30.9504
-HI-ci-waipi-o-acres,Waipio Acres,city,HI,2,1,-157.9947,21.4219,-158.0059,21.4195,-157.9947,21.4219
-HI-ci-kea-au,Keaau,city,HI,2,1,-154.9784,19.6023,-155.0243,19.5468,-154.9784,19.6023
 HI-ci-waialua,Waialua,city,HI,2,0,-158.0449,21.5761,-158.1105,21.513,-158.0449,21.5761
 HI-ci-holualoa,Holualoa,city,HI,2,0,-155.9484,19.6863,-155.9753,19.604,-155.9484,19.6863
-HI-ci-lihu-e,Lihue,city,HI,2,0,-159.3458,22.0079,-159.3679,21.9747,-159.3458,22.0079
-HI-ci-ma-alaea,Maalaea,city,HI,2,0,-156.5115,20.7955,-156.5214,20.7807,-156.5115,20.7955
-HI-ci-hale-iwa,Haleiwa,city,HI,2,0,-158.0492,21.6658,-158.1064,21.5749,-158.0492,21.6658
+HI-ci-ma-alaea,Maʻalaea,city,HI,2,0,-156.5115,20.7955,-156.5214,20.7807,-156.5115,20.7955
 HI-ci-princeville,Princeville,city,HI,2,1,-159.454,22.2089,-159.4643,22.2086,-159.454,22.2089
 HI-ci-mountain-view,Mountain View,city,HI,2,1,-155.107,19.5235,-155.1357,19.5211,-155.107,19.5235
 HI-ci-pukalani,Pukalani,city,HI,2,0,-156.3301,20.8597,-156.3674,20.829,-156.3301,20.8597
-HI-ci-na-alehu,Na`alehu,city,HI,2,0,-155.5723,19.0823,-155.6525,19.0603,-155.5723,19.0823
-HI-ci-ma-ili,Ma`ili,city,HI,2,1,-158.159,21.4261,-158.1785,21.4185,-158.159,21.4261
+HI-ci-na-alehu,Naʻalehu,city,HI,2,0,-155.5723,19.0823,-155.6525,19.0603,-155.5723,19.0823
 HI-ci-makawao,Makawao,city,HI,2,1,-156.3348,20.8421,-156.3349,20.8419,-156.3348,20.8421
-HI-ci-ha-iku,Ha`iku,city,HI,2,0,-156.3051,20.9361,-156.3407,20.9055,-156.3051,20.9361
-HI-ci-pa-auilo,Pa`auilo,city,HI,2,0,-155.4377,19.8184,-155.6342,19.6859,-155.4377,19.8184
+HI-ci-pa-auilo,Paʻauilo,city,HI,2,0,-155.4377,19.8184,-155.6342,19.6859,-155.4377,19.8184
 HI-ci-kahuku,Kahuku,city,HI,2,0,-157.943,21.6933,-158.019,21.6737,-157.943,21.6933
 HI-ci-pepeekeo,Pepeekeo,city,HI,2,0,-155.0997,19.857,-155.1043,19.8275,-155.0997,19.857
 HI-ci-kunia-camp,Kunia Camp,city,HI,2,0,-158.055,21.4655,-158.056,21.463,-158.055,21.4655
-HI-ci-lihu-e,Lihu`e,city,HI,2,1,-159.3467,21.9882,-159.3627,21.9707,-159.3467,21.9882
 HI-ci-kurtistown,Kurtistown,city,HI,2,1,-154.9756,19.5428,-155.0168,19.5295,-154.9756,19.5428
-HI-ci-kahalu-u,Kahalu`u,city,HI,2,0,-157.8348,21.5263,-157.8448,21.4712,-157.8348,21.5263
+HI-ci-kahalu-u,Kahaluʻu,city,HI,2,0,-157.8348,21.5263,-157.8448,21.4712,-157.8348,21.5263
 HI-ci-kauai-island,Kauai Island,city,HI,2,1,-159.3548,22.1799,-159.4599,21.8787,-159.3548,22.1799
 ID-ci-sandpoint,Sandpoint,city,ID,2,0,-116.5766,48.2731,-116.5901,48.2631,-116.5766,48.2731
 ID-ci-new-plymouth,New Plymouth,city,ID,2,0,-116.7723,43.9672,-116.7725,43.9342,-116.7723,43.9672
@@ -9139,7 +9115,6 @@ KY-ci-phelps,Phelps,city,KY,2,0,-82.1473,37.5184,-82.1541,37.4794,-82.1473,37.51
 KY-ci-warsaw,Warsaw,city,KY,2,1,-84.9021,38.7836,-84.9297,38.7723,-84.9021,38.7836
 KY-ci-teaberry,Teaberry,city,KY,2,0,-82.6448,37.437,-82.6473,37.4245,-82.6448,37.437
 KY-ci-salvisa,Salvisa,city,KY,2,1,-84.8606,37.9165,-84.8623,37.914,-84.8606,37.9165
-KY-ci-mc-carr,Mc Carr,city,KY,2,0,-82.1678,37.6205,-82.169,37.5941,-82.1678,37.6205
 KY-ci-dover,Dover,city,KY,2,1,-83.8336,38.7046,-83.9141,38.6949,-83.8336,38.7046
 KY-ci-payneville,Payneville,city,KY,2,0,-86.3426,38.0238,-86.4431,38.0229,-86.3426,38.0238
 KY-ci-south-williamson,South Williamson,city,KY,2,0,-82.2732,37.683,-82.2996,37.6638,-82.2732,37.683
@@ -9309,7 +9284,6 @@ MA-ci-north-billerica,North Billerica,city,MA,2,1,-71.2411,42.5747,-71.2967,42.5
 MI-ci-waucedah,Waucedah,city,MI,2,0,-87.7249,45.7526,-87.7249,45.7526,-87.7249,45.7526
 MI-ci-rudyard,Rudyard,city,MI,2,0,-84.5525,46.2779,-84.5927,46.2446,-84.5525,46.2779
 MI-ci-eaton-rapids,Eaton Rapids,city,MI,2,0,-84.655,42.5185,-84.6698,42.518,-84.655,42.5185
-MI-ci-muskegon-heights,Muskegon Heights,city,MI,2,1,-86.2246,43.2122,-86.2408,43.1892,-86.2246,43.2122
 MI-ci-ecorse,Ecorse,city,MI,2,1,-83.1393,42.2568,-83.1577,42.2557,-83.1393,42.2568
 MI-ci-carp-lake,Carp Lake,city,MI,2,0,-84.7452,45.6988,-84.8277,45.6654,-84.7452,45.6988
 MI-ci-east-grand-rapids,East Grand Rapids,city,MI,2,0,-85.6096,42.9329,-85.7488,42.915,-85.6096,42.9329
@@ -9362,7 +9336,6 @@ MI-co-keweenaw-county,Keweenaw County,county,MI,2,0,-88.321,47.3044,-88.3644,47.
 MI-co-montmorency-county,Montmorency County,county,MI,2,0,-84.1647,45.1452,-84.1795,45.0965,-84.1647,45.1452
 MN-ci-mabel,Mabel,city,MN,2,0,-91.7609,43.5226,-91.7609,43.5226,-91.7609,43.5226
 MN-ci-otsego,Otsego,city,MN,2,0,-93.5993,45.2889,-93.6598,45.2642,-93.5993,45.2889
-MN-ci-columbia-heights,Columbia Heights,city,MN,2,2,-93.2473,45.0481,-93.2475,45.0446,-93.2473,45.0481
 MN-ci-victoria,Victoria,city,MN,2,0,-93.6465,44.885,-93.6479,44.867,-93.6465,44.885
 MN-ci-hastings,Hastings,city,MN,2,0,-92.8525,44.7323,-92.8612,44.7208,-92.8525,44.7323
 MN-ci-princeton,Princeton,city,MN,2,1,-93.5831,45.5611,-93.5962,45.5573,-93.5831,45.5611
@@ -9442,7 +9415,6 @@ MS-ci-walnut,Walnut,city,MS,2,0,-88.9082,34.9512,-88.9082,34.9512,-88.9082,34.95
 MS-ci-centreville,Centreville,city,MS,2,0,-91.0717,31.0768,-91.0717,31.0768,-91.0717,31.0768
 MO-ci-fordland,Fordland,city,MO,2,0,-92.9272,37.1613,-92.9494,37.1511,-92.9272,37.1613
 MO-ci-highlandville,Highlandville,city,MO,2,0,-93.2837,36.9723,-93.2837,36.9534,-93.2837,36.9723
-MO-ci-saint-charles,Saint Charles,city,MO,2,0,-90.5187,38.7984,-90.5586,38.7731,-90.5187,38.7984
 MO-ci-kirksville,Kirksville,city,MO,2,0,-92.5515,40.2458,-92.5731,40.1681,-92.5515,40.2458
 MO-ci-malden,Malden,city,MO,2,0,-89.9787,36.564,-89.9795,36.564,-89.9787,36.564
 MO-ci-westphalia,Westphalia,city,MO,2,0,-92.0002,38.4444,-92.0046,38.4405,-92.0002,38.4444
@@ -9456,7 +9428,6 @@ MO-ci-centralia,Centralia,city,MO,2,1,-92.1278,39.2129,-92.1475,39.204,-92.1278,
 MO-ci-macon,Macon,city,MO,2,0,-92.4639,39.7555,-92.468,39.7485,-92.4639,39.7555
 MO-ci-lone-jack,Lone Jack,city,MO,2,0,-94.1736,38.8817,-94.2195,38.8684,-94.1736,38.8817
 MO-ci-hayti,Hayti,city,MO,2,0,-89.7544,36.2279,-89.7544,36.2279,-89.7544,36.2279
-MO-ci-richmond-heights,Richmond Heights,city,MO,2,0,-90.3185,38.6348,-90.3185,38.6348,-90.3185,38.6348
 MO-ci-hollister,Hollister,city,MO,2,1,-93.2105,36.6387,-93.2292,36.6159,-93.2105,36.6387
 MO-ci-moscow-mills,Moscow Mills,city,MO,2,0,-90.9165,38.9097,-90.9238,38.9079,-90.9165,38.9097
 MO-ci-hillsboro,Hillsboro,city,MO,2,0,-90.5765,38.2401,-90.5887,38.2256,-90.5765,38.2401
@@ -9481,7 +9452,6 @@ MO-ci-calhoun,Calhoun,city,MO,2,0,-93.6282,38.4674,-93.6282,38.4674,-93.6282,38.
 MO-ci-crystal-city,Crystal City,city,MO,2,1,-90.3955,38.2005,-90.3956,38.1953,-90.3955,38.2005
 MO-ci-bates-city,Bates City,city,MO,2,0,-94.0613,39.0116,-94.0681,39.011,-94.0613,39.0116
 MO-ci-seneca,Seneca,city,MO,2,0,-94.5961,36.8763,-94.6075,36.8678,-94.5961,36.8763
-MO-ci-st-johns,St. Johns,city,MO,2,1,-90.3364,38.7055,-90.3403,38.7032,-90.3364,38.7055
 MO-ci-hermann,Hermann,city,MO,2,0,-91.441,38.6954,-91.441,38.6954,-91.441,38.6954
 MO-ci-northwoods,Northwoods,city,MO,2,0,-90.2815,38.7097,-90.2871,38.709,-90.2815,38.7097
 MO-ci-matthews,Matthews,city,MO,2,0,-89.566,36.759,-89.566,36.759,-89.566,36.759
@@ -9573,7 +9543,6 @@ NJ-ci-brigantine,Brigantine,city,NJ,2,1,-74.3668,39.4189,-74.4048,39.3937,-74.36
 NJ-ci-wharton,Wharton,city,NJ,2,0,-74.5761,40.9083,-74.5783,40.908,-74.5761,40.9083
 NJ-ci-maplewood,Maplewood,city,NJ,2,2,-74.2504,40.7234,-74.2506,40.7225,-74.2504,40.7234
 NJ-ci-mine-hill,Mine Hill,city,NJ,2,1,-74.6019,40.8799,-74.6025,40.8708,-74.6019,40.8799
-NJ-ci-mount-holly,Mount Holly,city,NJ,2,2,-74.7769,39.9824,-74.7811,39.9819,-74.7769,39.9824
 NJ-ci-lebanon,Lebanon,city,NJ,2,0,-74.8397,40.7188,-74.8536,40.6475,-74.8397,40.7188
 NJ-ci-mountain-lakes,Mountain Lakes,city,NJ,2,1,-74.4324,40.8915,-74.4334,40.8765,-74.4324,40.8915
 NJ-ci-cresskill,Cresskill,city,NJ,2,1,-73.9661,40.9705,-73.97,40.9416,-73.9661,40.9705
@@ -9581,10 +9550,9 @@ NJ-ci-kenilworth,Kenilworth,city,NJ,2,0,-74.2768,40.6829,-74.2781,40.6784,-74.27
 NJ-ci-haddon-heights,Haddon Heights,city,NJ,2,1,-74.9939,39.8947,-75.0588,39.8848,-74.9939,39.8947
 NJ-ci-morris-plains,Morris Plains,city,NJ,2,0,-74.4727,40.8474,-74.475,40.8344,-74.4727,40.8474
 NJ-ci-ringwood,Ringwood,city,NJ,2,0,-74.2826,41.1319,-74.2963,41.1143,-74.2826,41.1319
-NJ-ci-mt-holly,Mt Holly,city,NJ,2,1,-74.7725,39.9824,-74.7807,39.9807,-74.7725,39.9824
 NJ-ci-phillipsburg,Phillipsburg,city,NJ,2,0,-75.1755,40.6958,-75.1888,40.6803,-75.1755,40.6958
 NJ-ci-pennington,Pennington,city,NJ,2,1,-74.7583,40.3902,-74.799,40.3272,-74.7583,40.3902
-NJ-ci-wood-lynne,Wood-lynne,city,NJ,2,2,-75.0973,39.9194,-75.1014,39.9169,-75.0973,39.9194
+NJ-ci-wood-lynne,Wood-Lynne,city,NJ,2,2,-75.0973,39.9194,-75.1014,39.9169,-75.0973,39.9194
 NJ-ci-scotch-plains,Scotch Plains,city,NJ,2,0,-74.3881,40.6641,-74.3892,40.6609,-74.3881,40.6641
 NJ-ci-edgewater,Edgewater,city,NJ,2,1,-73.974,40.8275,-73.9885,40.8106,-73.974,40.8275
 NJ-ci-leonia,Leonia,city,NJ,2,1,-73.9774,40.8638,-73.9883,40.8613,-73.9774,40.8638
@@ -9658,6 +9626,7 @@ NY-ci-wynantskill,Wynantskill,city,NY,2,2,-73.6418,42.6963,-73.6926,42.6596,-73.
 NY-ci-sennett,Sennett,city,NY,2,0,-76.4914,43.0011,-76.5357,42.9571,-76.4914,43.0011
 NY-ci-avoca,Avoca,city,NY,2,0,-77.4112,42.4192,-77.4364,42.3962,-77.4112,42.4192
 NY-ci-airmont,Airmont,city,NY,2,0,-74.1141,41.1123,-74.126,41.103,-74.1141,41.1123
+NY-ci-richfield-springs,Richfield Springs,city,NY,2,0,-75.0168,42.8206,-75.0168,42.8206,-75.0168,42.8206
 NY-ci-corinth,Corinth,city,NY,2,0,-73.8338,43.2685,-73.8804,43.2476,-73.8338,43.2685
 NY-ci-oneida,Oneida,city,NY,2,0,-75.6579,43.0656,-75.6659,43.0409,-75.6579,43.0656
 NY-ci-peterboro,Peterboro,city,NY,2,0,-75.6602,43.0089,-75.7128,42.9865,-75.6602,43.0089
@@ -9687,7 +9656,6 @@ NY-ci-cold-spring,Cold Spring,city,NY,2,0,-73.9159,41.4741,-73.9183,41.4372,-73.
 NY-ci-middle-grove,Middle Grove,city,NY,2,0,-73.9666,43.1271,-74.1109,43.0868,-73.9666,43.1271
 NY-ci-middle-island,Middle Island,city,NY,2,0,-72.9469,40.9116,-72.9856,40.9011,-72.9469,40.9116
 NY-ci-leicester,Leicester,city,NY,2,0,-77.8713,42.7768,-77.8847,42.7563,-77.8713,42.7768
-NY-ci-saratoga-springs,Saratoga Springs,city,NY,2,1,-73.798,43.0848,-73.8268,43.0771,-73.798,43.0848
 NY-ci-stanfordville,Stanfordville,city,NY,2,0,-73.6721,41.9148,-73.7676,41.8783,-73.6721,41.9148
 NY-ci-busti,Busti,city,NY,2,0,-79.3121,42.0757,-79.3157,42.0012,-79.3121,42.0757
 NY-ci-north-collins,North Collins,city,NY,2,0,-78.9363,42.5702,-78.9452,42.538,-78.9363,42.5702
@@ -9790,7 +9758,6 @@ NY-ci-margaretville,Margaretville,city,NY,2,1,-74.6612,42.2361,-74.6901,42.2277,
 NY-ci-wingdale,Wingdale,city,NY,2,0,-73.5207,41.6491,-73.624,41.6444,-73.5207,41.6491
 NY-ci-eaton,Eaton,city,NY,2,0,-75.6021,42.868,-75.6861,42.8419,-75.6021,42.868
 NY-ci-medford,Medford,city,NY,2,0,-72.9767,40.8228,-73.0045,40.8024,-72.9767,40.8228
-NY-ci-croton-on-hudson,Croton On Hudson,city,NY,2,1,-73.8798,41.2142,-73.9086,41.1913,-73.8798,41.2142
 NY-ci-portland,Portland,city,NY,2,0,-79.4728,42.3921,-79.4912,42.3269,-79.4728,42.3921
 NY-ci-murray,Murray,city,NY,2,0,-77.9966,43.2615,-78.018,43.2548,-77.9966,43.2615
 NY-ci-lisbon,Lisbon,city,NY,2,0,-75.3855,44.7329,-75.4231,44.6713,-75.3855,44.7329
@@ -9874,7 +9841,6 @@ OH-ci-hillsboro,Hillsboro,city,OH,2,1,-83.6109,39.2181,-83.6171,39.2049,-83.6109
 OH-ci-porterfield,Porterfield,city,OH,2,1,-81.5781,39.2842,-81.6108,39.2788,-81.5781,39.2842
 OH-ci-bellevue,Bellevue,city,OH,2,0,-82.8383,41.2852,-82.8828,41.2825,-82.8383,41.2852
 OH-ci-niles,Niles,city,OH,2,1,-80.7637,41.1872,-80.7649,41.1816,-80.7637,41.1872
-OH-ci-saint-bernard,Saint Bernard,city,OH,2,2,-84.4987,39.1713,-84.5065,39.1663,-84.4987,39.1713
 OH-ci-bloomingburg,Bloomingburg,city,OH,2,0,-83.386,39.6149,-83.3963,39.6059,-83.386,39.6149
 OH-ci-mount-orab,Mount Orab,city,OH,2,0,-83.9255,39.0462,-83.9399,39.0428,-83.9255,39.0462
 OH-ci-eastlake,Eastlake,city,OH,2,0,-81.4182,41.6861,-81.419,41.6685,-81.4182,41.6861
@@ -9962,7 +9928,7 @@ OK-ci-perkins,Perkins,city,OK,2,0,-97.1404,35.9859,-97.1404,35.9859,-97.1404,35.
 OK-ci-beaver,Beaver,city,OK,2,0,-100.5228,36.5946,-100.5228,36.5946,-100.5228,36.5946
 OK-ci-talihina,Talihina,city,OK,2,1,-95.0576,34.7563,-95.0576,34.7563,-95.0576,34.7563
 OK-co-harmon-county,Harmon County,county,OK,2,0,-99.9122,34.6912,-99.9799,34.6818,-99.9122,34.6912
-OR-ci-milton-freewater,Milton-freewater,city,OR,2,1,-118.3875,45.9455,-118.3876,45.941,-118.3875,45.9455
+OR-ci-milton-freewater,Milton-Freewater,city,OR,2,1,-118.3875,45.9455,-118.3876,45.941,-118.3875,45.9455
 OR-ci-coquille,Coquille,city,OR,2,1,-124.1962,43.1867,-124.2096,43.1836,-124.1962,43.1867
 OR-ci-lake-oswego,Lake Oswego,city,OR,2,0,-122.6939,45.4199,-122.7435,45.4171,-122.6939,45.4199
 OR-ci-sweet-home,Sweet Home,city,OR,2,1,-122.7292,44.4002,-122.7424,44.3936,-122.7292,44.4002
@@ -10093,7 +10059,6 @@ SC-ci-ladson,Ladson,city,SC,2,0,-80.0943,32.9991,-80.1119,32.9862,-80.0943,32.99
 SC-ci-gaston,Gaston,city,SC,2,0,-81.0761,33.8681,-81.0903,33.8387,-81.0761,33.8681
 SC-ci-hilton-head-island,Hilton Head Island,city,SC,2,0,-80.7123,32.2192,-80.7378,32.2162,-80.7123,32.2192
 SC-ci-forest-acres,Forest Acres,city,SC,2,1,-80.9611,34.0199,-80.9899,34.0196,-80.9611,34.0199
-SC-ci-mount-pleasant,Mount Pleasant,city,SC,2,1,-79.8665,32.8156,-79.8796,32.7916,-79.8665,32.8156
 SC-ci-edisto-island,Edisto Island,city,SC,2,0,-80.2799,32.5793,-80.2911,32.5604,-80.2799,32.5793
 SC-ci-mullins,Mullins,city,SC,2,2,-79.2575,34.2178,-79.2614,34.2094,-79.2575,34.2178
 SC-ci-pickens,Pickens,city,SC,2,0,-82.4856,34.8389,-82.4856,34.8389,-82.4856,34.8389
@@ -10139,7 +10104,6 @@ TN-ci-blaine,Blaine,city,TN,2,0,-83.7147,36.1396,-83.7163,36.135,-83.7147,36.139
 TN-ci-dresden,Dresden,city,TN,2,0,-88.6622,36.2834,-88.7121,36.2621,-88.6622,36.2834
 TN-ci-oliver-springs,Oliver Springs,city,TN,2,2,-84.3227,36.0454,-84.3267,36.0331,-84.3227,36.0454
 TN-ci-calderwood-alcoa,Calderwood (alcoa),city,TN,2,0,-83.9597,35.8666,-83.9828,35.7806,-83.9597,35.8666
-TN-ci-mount-pleasant,Mount Pleasant,city,TN,2,1,-87.2124,35.5503,-87.2227,35.5206,-87.2124,35.5503
 TN-ci-pittman-center,Pittman Center,city,TN,2,0,-83.4026,35.7478,-83.4147,35.7403,-83.4026,35.7478
 TN-ci-dowelltown,Dowelltown,city,TN,2,0,-85.9568,36.0146,-85.9599,36.0131,-85.9568,36.0146
 TN-ci-cumberland-city,Cumberland City,city,TN,2,0,-87.6423,36.3923,-87.6443,36.3694,-87.6423,36.3923
@@ -10181,7 +10145,6 @@ TN-ci-bolivar,Bolivar,city,TN,2,0,-88.9496,35.3058,-88.9805,35.2737,-88.9496,35.
 TN-ci-loretto,Loretto,city,TN,2,1,-87.4056,35.1111,-87.4136,35.1035,-87.4056,35.1111
 TN-ci-ooltewah,Ooltewah,city,TN,2,0,-85.0585,35.0828,-85.0803,35.0822,-85.0585,35.0828
 TN-ci-hixson,Hixson,city,TN,2,1,-85.2465,35.1827,-85.2493,35.1461,-85.2465,35.1827
-TX-ci-southlake,Southlake,city,TX,2,1,-97.151,32.9415,-97.1593,32.941,-97.151,32.9415
 TX-ci-leakey,Leakey,city,TX,2,0,-99.7609,29.7306,-99.7675,29.7247,-99.7609,29.7306
 TX-ci-paradise,Paradise,city,TX,2,0,-97.6856,33.155,-97.6904,33.1503,-97.6856,33.155
 TX-ci-streetman,Streetman,city,TX,2,0,-96.3018,31.8606,-96.3113,31.8514,-96.3018,31.8606
@@ -10219,6 +10182,7 @@ TX-ci-richards,Richards,city,TX,2,0,-95.8447,30.5422,-95.8564,30.5375,-95.8447,3
 TX-ci-emory,Emory,city,TX,2,0,-95.7646,32.8727,-95.7727,32.8669,-95.7646,32.8727
 TX-ci-bowie,Bowie,city,TX,2,0,-97.8416,33.5625,-97.8458,33.5583,-97.8416,33.5625
 TX-ci-wills-point,Wills Point,city,TX,2,2,-95.9934,32.7012,-95.9934,32.7012,-95.9934,32.7012
+TX-ci-runaway-bay,Runaway Bay,city,TX,2,1,-97.8638,33.1711,-97.8929,33.1665,-97.8638,33.1711
 TX-ci-hudson,Hudson,city,TX,2,0,-94.7937,31.3256,-94.7965,31.3247,-94.7937,31.3256
 TX-ci-blue-ridge,Blue Ridge,city,TX,2,0,-96.3892,33.3054,-96.3968,33.2867,-96.3892,33.3054
 TX-ci-splendora,Splendora,city,TX,2,0,-95.1448,30.26,-95.15,30.2521,-95.1448,30.26
@@ -10286,7 +10250,6 @@ TX-ci-stratford,Stratford,city,TX,2,0,-102.0607,36.3394,-102.0663,36.3362,-102.0
 TX-ci-bogata,Bogata,city,TX,2,0,-95.2137,33.4705,-95.2163,33.4696,-95.2137,33.4705
 TX-ci-justin,Justin,city,TX,2,0,-97.2948,33.0884,-97.3125,33.03,-97.2948,33.0884
 TX-ci-spring,Spring,city,TX,2,1,-95.4364,30.0824,-95.4373,30.0808,-95.4364,30.0824
-TX-ci-mclendon-chisholm,McLendon Chisholm,city,TX,2,0,-96.3945,32.8574,-96.4006,32.8524,-96.3945,32.8574
 TX-ci-crockett,Crockett,city,TX,2,0,-95.4478,31.3337,-95.4839,31.3159,-95.4478,31.3337
 TX-ci-mathis,Mathis,city,TX,2,0,-97.8109,28.1044,-97.8208,28.0922,-97.8109,28.1044
 TX-ci-la-pryor,La Pryor,city,TX,2,0,-99.8351,28.9494,-99.8517,28.946,-99.8351,28.9494
@@ -10441,6 +10404,7 @@ WV-ci-moundsville,Moundsville,city,WV,2,0,-80.7414,39.917,-80.7543,39.886,-80.74
 WV-ci-kearneysville,Kearneysville,city,WV,2,0,-77.9144,39.3566,-77.9256,39.3356,-77.9144,39.3566
 WV-ci-crab-orchard,Crab Orchard,city,WV,2,1,-81.2234,37.7623,-81.2444,37.7469,-81.2234,37.7623
 WV-ci-scherr,Scherr,city,WV,2,0,-79.1713,39.1912,-79.1713,39.1912,-79.1713,39.1912
+WV-ci-saint-marys,St. Marys,city,WV,2,0,-81.19,39.3845,-81.2294,39.3486,-81.19,39.3845
 WV-ci-slanesville,Slanesville,city,WV,2,0,-78.5172,39.3755,-78.5328,39.3701,-78.5172,39.3755
 WV-ci-craigsville,Craigsville,city,WV,2,0,-80.6297,38.3382,-80.6325,38.2803,-80.6297,38.3382
 WV-ci-smithburg,Smithburg,city,WV,2,0,-80.6568,39.2852,-80.6945,39.2831,-80.6568,39.2852
@@ -10634,7 +10598,7 @@ AK-ci-tanacross,Tanacross,city,AK,1,0,-143.3528,63.3779,-143.3528,63.3779,-143.3
 AK-ci-kivalina,Kivalina,city,AK,1,0,-164.5171,67.7379,-164.5171,67.7379,-164.5171,67.7379
 AK-ci-salcha,Salcha,city,AK,1,0,-147.0355,64.5604,-147.0355,64.5604,-147.0355,64.5604
 AK-co-wade-hampton-county,Wade Hampton County,county,AK,1,0,-163.6049,62.101,-163.6049,62.101,-163.6049,62.101
-AK-co-prince-of-wales-hyder-ca-county,Prince Of Wales-hyder Ca County,county,AK,1,0,-133.0125,55.6024,-133.0125,55.6024,-133.0125,55.6024
+AK-co-prince-of-wales-hyder-ca-county,Prince Of Wales-Hyder Ca County,county,AK,1,0,-133.0125,55.6024,-133.0125,55.6024,-133.0125,55.6024
 AK-co-lake-and-peninsula-county,Lake And Peninsula County,county,AK,1,0,-154.8477,59.9772,-154.8477,59.9772,-154.8477,59.9772
 AK-co-yakutat-city-and-bor-county,Yakutat City And Bor County,county,AK,1,0,-139.7251,59.5457,-139.7251,59.5457,-139.7251,59.5457
 AK-co-north-slope-county,North Slope County,county,AK,1,0,-156.7541,71.3027,-156.7541,71.3027,-156.7541,71.3027
@@ -10758,7 +10722,6 @@ AR-ci-casa,Casa,city,AR,1,1,-93.0501,35.0229,-93.0501,35.0229,-93.0501,35.0229
 AR-ci-cotter,Cotter,city,AR,1,1,-92.5168,36.2841,-92.5168,36.2841,-92.5168,36.2841
 AR-ci-nashville,Nashville,city,AR,1,0,-93.8388,33.927,-93.8388,33.927,-93.8388,33.927
 AR-ci-de-valls-bluff,De Valls Bluff,city,AR,1,0,-91.459,34.7804,-91.459,34.7804,-91.459,34.7804
-CA-ci-la-ca-ada-flintridge,La Cañada Flintridge,city,CA,1,0,-118.1905,34.223,-118.1905,34.223,-118.1905,34.223
 CA-ci-fairfax,Fairfax,city,CA,1,0,-122.5905,37.983,-122.5905,37.983,-122.5905,37.983
 CA-ci-lomita,Lomita,city,CA,1,1,-118.3095,33.7808,-118.3095,33.7808,-118.3095,33.7808
 CA-ci-clayton,Clayton,city,CA,1,0,-121.9553,37.9512,-121.9553,37.9512,-121.9553,37.9512
@@ -10799,7 +10762,7 @@ CA-ci-la-habra-heights,La Habra Heights,city,CA,1,0,-117.929,33.9496,-117.929,33
 CA-ci-bonita,Bonita,city,CA,1,0,-117.0008,32.6622,-117.0008,32.6622,-117.0008,32.6622
 CA-ci-arvin,Arvin,city,CA,1,0,-118.8268,35.1873,-118.8268,35.1873,-118.8268,35.1873
 CA-ci-lakeport,Lakeport,city,CA,1,1,-122.9198,39.049,-122.9198,39.049,-122.9198,39.049
-CA-ci-airport-san-francisco,Airport-san Francisco,city,CA,1,0,-122.4009,37.6386,-122.4009,37.6386,-122.4009,37.6386
+CA-ci-airport-san-francisco,Airport-San Francisco,city,CA,1,0,-122.4009,37.6386,-122.4009,37.6386,-122.4009,37.6386
 CA-ci-ramona,Ramona,city,CA,1,0,-116.878,33.0658,-116.878,33.0658,-116.878,33.0658
 CA-ci-kerman,Kerman,city,CA,1,1,-120.0826,36.7347,-120.0826,36.7347,-120.0826,36.7347
 CA-ci-capitola,Capitola,city,CA,1,1,-121.9557,36.9818,-121.9557,36.9818,-121.9557,36.9818
@@ -10820,7 +10783,6 @@ CA-ci-bishop,Bishop,city,CA,1,0,-118.2903,37.1733,-118.2903,37.1733,-118.2903,37
 CO-ci-alamosa,Alamosa,city,CO,1,0,-105.8966,37.4759,-105.8966,37.4759,-105.8966,37.4759
 CO-ci-peetz,Peetz,city,CO,1,0,-103.1098,40.9642,-103.1098,40.9642,-103.1098,40.9642
 CO-ci-columbine-valley,Columbine Valley,city,CO,1,0,-105.04,39.6044,-105.04,39.6044,-105.04,39.6044
-CO-ci-ca-on-city,Cañon City,city,CO,1,0,-105.1893,38.4471,-105.1893,38.4471,-105.1893,38.4471
 CO-ci-brush,Brush,city,CO,1,0,-103.6216,40.2682,-103.6216,40.2682,-103.6216,40.2682
 CO-ci-olathe,Olathe,city,CO,1,0,-107.9926,38.6056,-107.9926,38.6056,-107.9926,38.6056
 CO-ci-westcliffe,Westcliffe,city,CO,1,1,-105.4574,38.1313,-105.4574,38.1313,-105.4574,38.1313
@@ -11068,18 +11030,15 @@ GA-co-quitman-county,Quitman County,county,GA,1,1,-85.1236,31.8903,-85.1236,31.8
 HI-ci-hanapepe,Hanapepe,city,HI,1,0,-159.5943,21.9091,-159.5943,21.9091,-159.5943,21.9091
 HI-ci-maui-island,Maui Island,city,HI,1,1,-156.6782,20.8766,-156.6782,20.8766,-156.6782,20.8766
 HI-ci-kapulei,Kapulei,city,HI,1,0,-156.6467,21.0085,-156.6467,21.0085,-156.6467,21.0085
-HI-ci-lawa-i,Lawai,city,HI,1,0,-159.4999,21.9214,-159.4999,21.9214,-159.4999,21.9214
-HI-ci-la-ie,Laie,city,HI,1,0,-157.9309,21.6567,-157.9309,21.6567,-157.9309,21.6567
-HI-ci-wai-anae,Waianae,city,HI,1,0,-158.1858,21.4431,-158.1858,21.4431,-158.1858,21.4431
-HI-ci-ha-iku,Haiku,city,HI,1,0,-156.2848,20.919,-156.2848,20.919,-156.2848,20.919
-HI-ci-waihe-e,Waihe`e,city,HI,1,0,-156.503,20.9239,-156.503,20.9239,-156.503,20.9239
-HI-ci-hanama-ulu,Hanama`ulu,city,HI,1,0,-159.3432,21.9935,-159.3432,21.9935,-159.3432,21.9935
+HI-ci-lawa-i,Lawaʻi,city,HI,1,0,-159.4999,21.9214,-159.4999,21.9214,-159.4999,21.9214
+HI-ci-waihe-e,Waiheʻe,city,HI,1,0,-156.503,20.9239,-156.503,20.9239,-156.503,20.9239
+HI-ci-hanama-ulu,Hanamaʻulu,city,HI,1,0,-159.3432,21.9935,-159.3432,21.9935,-159.3432,21.9935
 HI-ci-ninole,Ninole,city,HI,1,0,-155.1561,19.9272,-155.1561,19.9272,-155.1561,19.9272
 HI-ci-anahola,Anahola,city,HI,1,0,-159.3174,22.1602,-159.3174,22.1602,-159.3174,22.1602
-HI-ci-ka-a-awa,Ka`a`awa,city,HI,1,0,-157.8414,21.5398,-157.8414,21.5398,-157.8414,21.5398
+HI-ci-ka-a-awa,Kaʻaʻawa,city,HI,1,0,-157.8414,21.5398,-157.8414,21.5398,-157.8414,21.5398
 HI-ci-kealakekua,Kealakekua,city,HI,1,0,-155.929,19.5416,-155.929,19.5416,-155.929,19.5416
-HI-ci-wai-ehu-hawaiian-home-land,Wai`ehu Hawaiian Home Land,city,HI,1,0,-156.499,20.9206,-156.499,20.9206,-156.499,20.9206
-HI-ci-pa-ia,Pa`ia,city,HI,1,0,-156.3664,20.9285,-156.3664,20.9285,-156.3664,20.9285
+HI-ci-wai-ehu-hawaiian-home-land,Waiʻehu Hawaiian Home Land,city,HI,1,0,-156.499,20.9206,-156.499,20.9206,-156.499,20.9206
+HI-ci-pa-ia,Paʻia,city,HI,1,0,-156.3664,20.9285,-156.3664,20.9285,-156.3664,20.9285
 HI-ci-kilauea,Kilauea,city,HI,1,0,-159.3755,22.2028,-159.3755,22.2028,-159.3755,22.2028
 HI-ci-makakilo-city,Makakilo City,city,HI,1,0,-158.0884,21.3511,-158.0884,21.3511,-158.0884,21.3511
 HI-ci-kekaha-hawaiian-home-land,Kekaha Hawaiian Home Land,city,HI,1,0,-159.7602,22.0022,-159.7602,22.0022,-159.7602,22.0022
@@ -11175,7 +11134,7 @@ IL-ci-goreville,Goreville,city,IL,1,0,-88.97,37.5082,-88.97,37.5082,-88.97,37.50
 IL-ci-rushville,Rushville,city,IL,1,0,-90.5753,40.1177,-90.5753,40.1177,-90.5753,40.1177
 IL-ci-la-moille,La Moille,city,IL,1,0,-89.3446,41.4881,-89.3446,41.4881,-89.3446,41.4881
 IL-ci-troy-grove,Troy Grove,city,IL,1,0,-89.1273,41.5164,-89.1273,41.5164,-89.1273,41.5164
-IL-ci-cave-in-rock,Cave-in-rock,city,IL,1,0,-88.1663,37.4668,-88.1663,37.4668,-88.1663,37.4668
+IL-ci-cave-in-rock,Cave-in-Rock,city,IL,1,0,-88.1663,37.4668,-88.1663,37.4668,-88.1663,37.4668
 IL-ci-deer-creek,Deer Creek,city,IL,1,0,-89.3713,40.6149,-89.3713,40.6149,-89.3713,40.6149
 IL-ci-creal-springs,Creal Springs,city,IL,1,0,-88.8327,37.6189,-88.8327,37.6189,-88.8327,37.6189
 IL-ci-olive-branch,Olive Branch,city,IL,1,0,-89.3325,37.158,-89.3325,37.158,-89.3325,37.158
@@ -11450,7 +11409,7 @@ IN-ci-greenville,Greenville,city,IN,1,0,-85.9749,38.3677,-85.9749,38.3677,-85.97
 IN-ci-borden,Borden,city,IN,1,0,-85.9427,38.4654,-85.9427,38.4654,-85.9427,38.4654
 IN-ci-fairland,Fairland,city,IN,1,0,-85.7877,39.5584,-85.7877,39.5584,-85.7877,39.5584
 IN-ci-ingalls,Ingalls,city,IN,1,0,-85.8346,39.9928,-85.8346,39.9928,-85.8346,39.9928
-IN-ci-leo-cedarville,Leo-cedarville,city,IN,1,0,-85.0062,41.2298,-85.0062,41.2298,-85.0062,41.2298
+IN-ci-leo-cedarville,Leo-Cedarville,city,IN,1,0,-85.0062,41.2298,-85.0062,41.2298,-85.0062,41.2298
 IN-ci-castleton,Castleton,city,IN,1,0,-86.0786,39.9052,-86.0786,39.9052,-86.0786,39.9052
 IN-ci-saint-bernice,Saint Bernice,city,IN,1,0,-87.5214,39.7061,-87.5214,39.7061,-87.5214,39.7061
 IN-ci-hobbs,Hobbs,city,IN,1,0,-85.9603,40.2852,-85.9603,40.2852,-85.9603,40.2852
@@ -11653,7 +11612,6 @@ KY-ci-loyall,Loyall,city,KY,1,0,-83.3704,36.8527,-83.3704,36.8527,-83.3704,36.85
 KY-ci-mcdaniels,McDaniels,city,KY,1,0,-86.4399,37.6249,-86.4399,37.6249,-86.4399,37.6249
 KY-ci-bonnyman,Bonnyman,city,KY,1,0,-83.2424,37.2978,-83.2424,37.2978,-83.2424,37.2978
 KY-ci-grayson,Grayson,city,KY,1,1,-82.9443,38.343,-82.9443,38.343,-82.9443,38.343
-KY-ci-mccarr,McCarr,city,KY,1,0,-82.197,37.5376,-82.197,37.5376,-82.197,37.5376
 KY-ci-cumberland,Cumberland,city,KY,1,0,-82.9881,36.98,-82.9881,36.98,-82.9881,36.98
 KY-ci-turkey-creek,Turkey Creek,city,KY,1,0,-82.3076,37.6519,-82.3076,37.6519,-82.3076,37.6519
 KY-ci-bevinsville,Bevinsville,city,KY,1,0,-82.7301,37.3632,-82.7301,37.3632,-82.7301,37.3632
@@ -12260,9 +12218,7 @@ MN-ci-gaylord,Gaylord,city,MN,1,1,-94.2203,44.553,-94.2203,44.553,-94.2203,44.55
 MN-ci-glencoe,Glencoe,city,MN,1,0,-94.1438,44.7752,-94.1438,44.7752,-94.1438,44.7752
 MN-ci-eveleth,Eveleth,city,MN,1,0,-92.545,47.4605,-92.545,47.4605,-92.545,47.4605
 MN-ci-watertown,Watertown,city,MN,1,0,-93.838,44.9683,-93.838,44.9683,-93.838,44.9683
-MN-ci-saint-peter,Saint Peter,city,MN,1,1,-93.9562,44.3261,-93.9562,44.3261,-93.9562,44.3261
 MN-ci-corcoran,Corcoran,city,MN,1,0,-93.5993,45.1417,-93.5993,45.1417,-93.5993,45.1417
-MN-ci-saint-louis-park,Saint Louis Park,city,MN,1,0,-93.3502,44.9703,-93.3502,44.9703,-93.3502,44.9703
 MN-ci-stanchfield,Stanchfield,city,MN,1,0,-93.1933,45.6654,-93.1933,45.6654,-93.1933,45.6654
 MN-ci-saint-francis,Saint Francis,city,MN,1,0,-93.3693,45.3815,-93.3693,45.3815,-93.3693,45.3815
 MN-ci-trommald,Trommald,city,MN,1,0,-94.0202,46.5039,-94.0202,46.5039,-94.0202,46.5039
@@ -12314,7 +12270,6 @@ MN-ci-two-harbors,Two Harbors,city,MN,1,0,-91.6621,47.0274,-91.6621,47.0274,-91.
 MN-ci-spring-grove,Spring Grove,city,MN,1,0,-91.6508,43.558,-91.6508,43.558,-91.6508,43.558
 MN-ci-lauderdale,Lauderdale,city,MN,1,0,-93.2061,44.9964,-93.2061,44.9964,-93.2061,44.9964
 MN-ci-prinsburg,Prinsburg,city,MN,1,0,-95.1956,44.935,-95.1956,44.935,-95.1956,44.935
-MN-ci-columbia-hts,Columbia Hts,city,MN,1,1,-93.2474,45.039,-93.2474,45.039,-93.2474,45.039
 MN-ci-sauk-rapids,Sauk Rapids,city,MN,1,1,-94.1744,45.5948,-94.1744,45.5948,-94.1744,45.5948
 MN-ci-hanover,Hanover,city,MN,1,0,-93.6797,45.152,-93.6797,45.152,-93.6797,45.152
 MN-ci-warba,Warba,city,MN,1,0,-93.256,47.1247,-93.256,47.1247,-93.256,47.1247
@@ -12381,19 +12336,15 @@ MS-ci-fulton,Fulton,city,MS,1,0,-88.4035,34.2458,-88.4035,34.2458,-88.4035,34.24
 MS-ci-crystal-springs,Crystal Springs,city,MS,1,0,-90.3531,31.9879,-90.3531,31.9879,-90.3531,31.9879
 MS-ci-fayette,Fayette,city,MS,1,0,-91.0777,31.7045,-91.0777,31.7045,-91.0777,31.7045
 MS-ci-ecru,Ecru,city,MS,1,0,-89.024,34.3776,-89.024,34.3776,-89.024,34.3776
-MO-ci-saint-johns,Saint Johns,city,MO,1,0,-90.3552,38.7134,-90.3552,38.7134,-90.3552,38.7134
 MO-ci-ironton,Ironton,city,MO,1,0,-90.632,37.612,-90.632,37.612,-90.632,37.612
 MO-ci-camden,Camden,city,MO,1,0,-94.0231,39.1958,-94.0231,39.1958,-94.0231,39.1958
-MO-ci-saint-clair,Saint Clair,city,MO,1,0,-90.9891,38.3503,-90.9891,38.3503,-90.9891,38.3503
 MO-ci-saint-martins,Saint Martins,city,MO,1,0,-92.3254,38.5873,-92.3254,38.5873,-92.3254,38.5873
 MO-ci-randolph,Randolph,city,MO,1,0,-94.495,39.1599,-94.495,39.1599,-94.495,39.1599
 MO-ci-moberly,Moberly,city,MO,1,1,-92.4242,39.4153,-92.4242,39.4153,-92.4242,39.4153
 MO-ci-oronogo,Oronogo,city,MO,1,0,-94.4552,37.1847,-94.4552,37.1847,-94.4552,37.1847
 MO-ci-new-melle,New Melle,city,MO,1,0,-90.8796,38.7157,-90.8796,38.7157,-90.8796,38.7157
 MO-ci-lake-tapawingo,Lake Tapawingo,city,MO,1,0,-94.3252,39.0177,-94.3252,39.0177,-94.3252,39.0177
-MO-ci-saint-robert,Saint Robert,city,MO,1,0,-92.1778,37.8225,-92.1778,37.8225,-92.1778,37.8225
 MO-ci-jonesburg,Jonesburg,city,MO,1,0,-91.3045,38.8577,-91.3045,38.8577,-91.3045,38.8577
-MO-ci-o-fallon,O'fallon,city,MO,1,0,-90.737,38.8031,-90.737,38.8031,-90.737,38.8031
 MO-ci-halltown,Halltown,city,MO,1,0,-93.6286,37.1878,-93.6286,37.1878,-93.6286,37.1878
 MO-ci-cool-valley,Cool Valley,city,MO,1,0,-90.3032,38.7198,-90.3032,38.7198,-90.3032,38.7198
 MO-ci-kimmswick,Kimmswick,city,MO,1,0,-90.5316,38.4733,-90.5316,38.4733,-90.5316,38.4733
@@ -12526,7 +12477,7 @@ MT-co-liberty-county,Liberty County,county,MT,1,0,-110.893,48.2393,-110.893,48.2
 NE-ci-beatrice,Beatrice,city,NE,1,0,-96.7534,40.2659,-96.7534,40.2659,-96.7534,40.2659
 NE-ci-sutton,Sutton,city,NE,1,0,-97.8624,40.6187,-97.8624,40.6187,-97.8624,40.6187
 NE-ci-spalding,Spalding,city,NE,1,0,-98.3644,41.69,-98.3644,41.69,-98.3644,41.69
-NE-ci-o-neill,O'neill,city,NE,1,0,-98.643,42.4577,-98.643,42.4577,-98.643,42.4577
+NE-ci-o-neill,O'Neill,city,NE,1,0,-98.643,42.4577,-98.643,42.4577,-98.643,42.4577
 NE-ci-west-point,West Point,city,NE,1,1,-96.7106,41.8502,-96.7106,41.8502,-96.7106,41.8502
 NE-ci-seward,Seward,city,NE,1,1,-97.0991,40.9078,-97.0991,40.9078,-97.0991,40.9078
 NE-ci-trenton,Trenton,city,NE,1,1,-101.0131,40.1795,-101.0131,40.1795,-101.0131,40.1795
@@ -12625,7 +12576,6 @@ NH-ci-new-boston,New Boston,city,NH,1,0,-71.6886,42.9901,-71.6886,42.9901,-71.68
 NH-ci-dublin,Dublin,city,NH,1,0,-72.0037,42.8723,-72.0037,42.8723,-72.0037,42.8723
 NH-ci-francestown,Francestown,city,NH,1,0,-71.7685,42.9952,-71.7685,42.9952,-71.7685,42.9952
 NH-ci-hill,Hill,city,NH,1,0,-71.7328,43.5437,-71.7328,43.5437,-71.7328,43.5437
-NJ-ci-mount-olive,Mount Olive,city,NJ,1,0,-74.7096,40.8364,-74.7096,40.8364,-74.7096,40.8364
 NJ-ci-wantage,Wantage,city,NJ,1,0,-74.6713,41.2183,-74.6713,41.2183,-74.6713,41.2183
 NJ-ci-hasbrouck-heights,Hasbrouck Heights,city,NJ,1,0,-74.0697,40.8567,-74.0697,40.8567,-74.0697,40.8567
 NJ-ci-waldwick,Waldwick,city,NJ,1,0,-74.1077,41.0156,-74.1077,41.0156,-74.1077,41.0156
@@ -12634,7 +12584,7 @@ NJ-ci-township-of-south-orange-village,Township Of South Orange Village,city,NJ,
 NJ-ci-milltown,Milltown,city,NJ,1,0,-74.4297,40.439,-74.4297,40.439,-74.4297,40.439
 NJ-ci-hazlet,Hazlet,city,NJ,1,0,-74.2101,40.4207,-74.2101,40.4207,-74.2101,40.4207
 NJ-ci-wanaque,Wanaque,city,NJ,1,0,-74.2907,41.0234,-74.2907,41.0234,-74.2907,41.0234
-NJ-ci-wood-ridge,Wood-ridge,city,NJ,1,1,-74.0755,40.8491,-74.0755,40.8491,-74.0755,40.8491
+NJ-ci-wood-ridge,Wood-Ridge,city,NJ,1,1,-74.0755,40.8491,-74.0755,40.8491,-74.0755,40.8491
 NJ-ci-new-providence,New Providence,city,NJ,1,0,-74.4167,40.6878,-74.4167,40.6878,-74.4167,40.6878
 NJ-ci-harmony,Harmony,city,NJ,1,0,-75.1373,40.7469,-75.1373,40.7469,-75.1373,40.7469
 NJ-ci-deerfield,Deerfield,city,NJ,1,0,-75.1511,39.5016,-75.1511,39.5016,-75.1511,39.5016
@@ -12713,7 +12663,7 @@ NM-ci-red-river,Red River,city,NM,1,0,-105.4019,36.7271,-105.4019,36.7271,-105.4
 NM-ci-rinconada,Rinconada,city,NM,1,0,-105.9031,36.2134,-105.9031,36.2134,-105.9031,36.2134
 NM-ci-duran,Duran,city,NM,1,0,-105.4599,34.4129,-105.4599,34.4129,-105.4599,34.4129
 NM-ci-zia-pueblo,Zia Pueblo,city,NM,1,0,-106.8395,35.5421,-106.8395,35.5421,-106.8395,35.5421
-NM-ci-yah-ta-hey,Yah-ta-hey,city,NM,1,0,-108.8598,35.636,-108.8598,35.636,-108.8598,35.636
+NM-ci-yah-ta-hey,Yah-Ta-Hey,city,NM,1,0,-108.8598,35.636,-108.8598,35.636,-108.8598,35.636
 NM-ci-amalia,Amalia,city,NM,1,0,-105.3851,36.8434,-105.3851,36.8434,-105.3851,36.8434
 NM-ci-quemado,Quemado,city,NM,1,0,-108.8994,34.0519,-108.8994,34.0519,-108.8994,34.0519
 NM-ci-tres-piedras,Tres Piedras,city,NM,1,0,-105.8914,36.619,-105.8914,36.619,-105.8914,36.619
@@ -12774,11 +12724,9 @@ NY-ci-ardsley,Ardsley,city,NY,1,0,-73.8447,41.0125,-73.8447,41.0125,-73.8447,41.
 NY-ci-castile,Castile,city,NY,1,0,-78.0181,42.6884,-78.0181,42.6884,-78.0181,42.6884
 NY-ci-niagara,Niagara,city,NY,1,1,-78.9827,43.1051,-78.9827,43.1051,-78.9827,43.1051
 NY-ci-ridge,Ridge,city,NY,1,1,-72.8813,40.8967,-72.8813,40.8967,-72.8813,40.8967
-NY-ci-richfield-springs,Richfield Springs,city,NY,1,0,-75.0168,42.8206,-75.0168,42.8206,-75.0168,42.8206
 NY-ci-lindenhurst,Lindenhurst,city,NY,1,0,-73.368,40.6689,-73.368,40.6689,-73.368,40.6689
 NY-ci-onondaga-hill,Onondaga Hill,city,NY,1,0,-76.2232,42.9325,-76.2232,42.9325,-76.2232,42.9325
 NY-ci-carlisle,Carlisle,city,NY,1,0,-74.4292,42.7465,-74.4292,42.7465,-74.4292,42.7465
-NY-ci-croton-on-hudson,Croton-on-hudson,city,NY,1,0,-73.8921,41.2052,-73.8921,41.2052,-73.8921,41.2052
 NY-ci-cameron,Cameron,city,NY,1,0,-77.3888,42.1929,-77.3888,42.1929,-77.3888,42.1929
 NY-ci-melville,Melville,city,NY,1,0,-73.4426,40.7846,-73.4426,40.7846,-73.4426,40.7846
 NY-ci-cleveland,Cleveland,city,NY,1,0,-75.8729,43.2488,-75.8729,43.2488,-75.8729,43.2488
@@ -13173,7 +13121,6 @@ OH-ci-wauseon,Wauseon,city,OH,1,1,-84.1344,41.5554,-84.1344,41.5554,-84.1344,41.
 OH-ci-johnstown,Johnstown,city,OH,1,0,-82.6861,40.1636,-82.6861,40.1636,-82.6861,40.1636
 OH-ci-south-lebanon,South Lebanon,city,OH,1,0,-84.2336,39.3806,-84.2336,39.3806,-84.2336,39.3806
 OH-ci-montezuma,Montezuma,city,OH,1,0,-84.5514,40.4889,-84.5514,40.4889,-84.5514,40.4889
-OH-ci-richmond-heights,Richmond Heights,city,OH,1,0,-81.4989,41.5528,-81.4989,41.5528,-81.4989,41.5528
 OH-ci-ada,Ada,city,OH,1,0,-83.8217,40.7678,-83.8217,40.7678,-83.8217,40.7678
 OH-ci-norwalk,Norwalk,city,OH,1,1,-82.6304,41.24,-82.6304,41.24,-82.6304,41.24
 OH-ci-ottawa-hills,Ottawa Hills,city,OH,1,0,-83.6637,41.6768,-83.6637,41.6768,-83.6637,41.6768
@@ -13490,7 +13437,7 @@ PA-ci-covington,Covington,city,PA,1,0,-77.0806,41.7616,-77.0806,41.7616,-77.0806
 PA-ci-elkland,Elkland,city,PA,1,0,-77.3124,41.9862,-77.3124,41.9862,-77.3124,41.9862
 PA-ci-bethel-park,Bethel Park,city,PA,1,0,-80.0257,40.3408,-80.0257,40.3408,-80.0257,40.3408
 PA-ci-shaler,Shaler,city,PA,1,0,-79.9529,40.5095,-79.9529,40.5095,-79.9529,40.5095
-PA-ci-o-hara-township,O'hara Township,city,PA,1,0,-79.8676,40.4967,-79.8676,40.4967,-79.8676,40.4967
+PA-ci-o-hara-township,O'Hara Township,city,PA,1,0,-79.8676,40.4967,-79.8676,40.4967,-79.8676,40.4967
 PA-ci-elizabeth,Elizabeth,city,PA,1,0,-79.8863,40.274,-79.8863,40.274,-79.8863,40.274
 PA-ci-granville,Granville,city,PA,1,0,-77.6263,40.5781,-77.6263,40.5781,-77.6263,40.5781
 PA-ci-conneaut-lake,Conneaut Lake,city,PA,1,0,-80.3091,41.6002,-80.3091,41.6002,-80.3091,41.6002
@@ -13718,7 +13665,7 @@ SC-ci-isle-of-palms,Isle Of Palms,city,SC,1,0,-79.7956,32.7821,-79.7956,32.7821,
 SC-ci-norris,Norris,city,SC,1,0,-82.7511,34.7571,-82.7511,34.7571,-82.7511,34.7571
 SC-ci-huger,Huger,city,SC,1,0,-79.7638,33.0288,-79.7638,33.0288,-79.7638,33.0288
 SC-ci-landrum,Landrum,city,SC,1,0,-81.8244,34.9225,-81.8244,34.9225,-81.8244,34.9225
-SC-ci-batesburg-leesville,Batesburg-leesville,city,SC,1,0,-81.5476,33.9035,-81.5476,33.9035,-81.5476,33.9035
+SC-ci-batesburg-leesville,Batesburg-Leesville,city,SC,1,0,-81.5476,33.9035,-81.5476,33.9035,-81.5476,33.9035
 SC-ci-cordova,Cordova,city,SC,1,0,-80.9247,33.4342,-80.9247,33.4342,-80.9247,33.4342
 SC-ci-elgin,Elgin,city,SC,1,0,-80.7838,34.1661,-80.7838,34.1661,-80.7838,34.1661
 SC-ci-arcadia,Arcadia,city,SC,1,0,-82.1468,35.0204,-82.1468,35.0204,-82.1468,35.0204
@@ -13745,7 +13692,7 @@ SC-ci-blythewood,Blythewood,city,SC,1,0,-80.9648,34.163,-80.9648,34.163,-80.9648
 SC-ci-mcclellanville,McClellanville,city,SC,1,0,-79.478,33.0941,-79.478,33.0941,-79.478,33.0941
 SC-ci-north,North,city,SC,1,1,-81.1031,33.6128,-81.1031,33.6128,-81.1031,33.6128
 SC-ci-fort-lawn,Fort Lawn,city,SC,1,0,-80.8939,34.7032,-80.8939,34.7032,-80.8939,34.7032
-SC-ci-charleston-naval-cx,Charleston-naval Cx,city,SC,1,1,-79.9101,32.8592,-79.9101,32.8592,-79.9101,32.8592
+SC-ci-charleston-naval-cx,Charleston-Naval Cx,city,SC,1,1,-79.9101,32.8592,-79.9101,32.8592,-79.9101,32.8592
 SC-ci-eastover,Eastover,city,SC,1,0,-80.7766,33.9431,-80.7766,33.9431,-80.7766,33.9431
 SD-ci-hartford,Hartford,city,SD,1,1,-96.9457,43.6196,-96.9457,43.6196,-96.9457,43.6196
 SD-ci-big-stone-city,Big Stone City,city,SD,1,0,-96.4675,45.2913,-96.4675,45.2913,-96.4675,45.2913
@@ -13765,7 +13712,6 @@ SD-co-faulk-county,Faulk County,county,SD,1,0,-99.4006,45.1876,-99.4006,45.1876,
 SD-co-perkins-county,Perkins County,county,SD,1,0,-102.567,45.2692,-102.567,45.2692,-102.567,45.2692
 SD-co-sanborn-county,Sanborn County,county,SD,1,0,-98.0922,43.8946,-98.0922,43.8946,-98.0922,43.8946
 SD-co-todd-county,Todd County,county,SD,1,0,-101.0784,43.389,-101.0784,43.389,-101.0784,43.389
-TN-ci-soddy-daisy,Soddy-daisy,city,TN,1,0,-85.1906,35.2359,-85.1906,35.2359,-85.1906,35.2359
 TN-ci-watauga,Watauga,city,TN,1,0,-82.2941,36.3723,-82.2941,36.3723,-82.2941,36.3723
 TN-ci-bruceton,Bruceton,city,TN,1,0,-88.2459,36.0385,-88.2459,36.0385,-88.2459,36.0385
 TN-ci-decaturville,Decaturville,city,TN,1,1,-88.1311,35.5768,-88.1311,35.5768,-88.1311,35.5768
@@ -13798,7 +13744,6 @@ TN-ci-dandridge,Dandridge,city,TN,1,0,-83.4105,36.026,-83.4105,36.026,-83.4105,3
 TN-ci-mountain-city,Mountain City,city,TN,1,0,-81.8116,36.4905,-81.8116,36.4905,-81.8116,36.4905
 TN-ci-parker-crossroads,Parker Crossroads,city,TN,1,0,-88.4125,35.7823,-88.4125,35.7823,-88.4125,35.7823
 TN-ci-belle-meade,Belle Meade,city,TN,1,1,-86.86,36.0906,-86.86,36.0906,-86.86,36.0906
-TN-ci-mt-pleasant,Mt Pleasant,city,TN,1,0,-87.1533,35.5752,-87.1533,35.5752,-87.1533,35.5752
 TN-ci-sunbright,Sunbright,city,TN,1,0,-84.6613,36.2638,-84.6613,36.2638,-84.6613,36.2638
 TN-ci-quebeck,Quebeck,city,TN,1,0,-85.5848,35.8088,-85.5848,35.8088,-85.5848,35.8088
 TN-ci-somerville,Somerville,city,TN,1,0,-89.3497,35.2208,-89.3497,35.2208,-89.3497,35.2208
@@ -13886,12 +13831,9 @@ TX-ci-goodrich,Goodrich,city,TX,1,0,-94.9475,30.6089,-94.9475,30.6089,-94.9475,3
 TX-ci-west-university-place,West University Place,city,TX,1,0,-95.4413,29.7206,-95.4413,29.7206,-95.4413,29.7206
 TX-ci-muleshoe,Muleshoe,city,TX,1,0,-102.7592,34.2431,-102.7592,34.2431,-102.7592,34.2431
 TX-ci-hearne,Hearne,city,TX,1,1,-96.5963,30.8872,-96.5963,30.8872,-96.5963,30.8872
-TX-ci-lacy-lakeview,Lacy-lakeview,city,TX,1,1,-97.0964,31.6353,-97.0964,31.6353,-97.0964,31.6353
-TX-ci-mclendon-chisholm,McLendon-chisholm,city,TX,1,0,-96.3861,32.849,-96.3861,32.849,-96.3861,32.849
 TX-ci-newton,Newton,city,TX,1,0,-93.7255,30.874,-93.7255,30.874,-93.7255,30.874
 TX-ci-riverside,Riverside,city,TX,1,1,-95.4111,30.8435,-95.4111,30.8435,-95.4111,30.8435
 TX-ci-goree,Goree,city,TX,1,0,-99.5265,33.4671,-99.5265,33.4671,-99.5265,33.4671
-TX-ci-runaway-bay,Runaway Bay,city,TX,1,0,-97.8929,33.1665,-97.8929,33.1665,-97.8929,33.1665
 TX-ci-cactus,Cactus,city,TX,1,1,-102.0063,36.0522,-102.0063,36.0522,-102.0063,36.0522
 TX-ci-markham,Markham,city,TX,1,0,-96.0663,28.9666,-96.0663,28.9666,-96.0663,28.9666
 TX-ci-pleasant-valley,Pleasant Valley,city,TX,1,0,-98.6032,33.9229,-98.6032,33.9229,-98.6032,33.9229
@@ -13927,7 +13869,7 @@ TX-ci-wallis,Wallis,city,TX,1,1,-96.0615,29.6359,-96.0615,29.6359,-96.0615,29.63
 TX-ci-tarzan,Tarzan,city,TX,1,0,-101.9693,32.3049,-101.9693,32.3049,-101.9693,32.3049
 TX-ci-sweeny,Sweeny,city,TX,1,0,-95.6936,29.0502,-95.6936,29.0502,-95.6936,29.0502
 TX-ci-eastland,Eastland,city,TX,1,0,-98.7857,32.403,-98.7857,32.403,-98.7857,32.403
-TX-ci-roma-los-saenz,Roma-los Saenz,city,TX,1,0,-98.9969,26.4097,-98.9969,26.4097,-98.9969,26.4097
+TX-ci-roma-los-saenz,Roma-Los Saenz,city,TX,1,0,-98.9969,26.4097,-98.9969,26.4097,-98.9969,26.4097
 TX-ci-colmesneil,Colmesneil,city,TX,1,0,-94.4226,30.9081,-94.4226,30.9081,-94.4226,30.9081
 TX-ci-sutherland-spg,Sutherland Spg,city,TX,1,0,-98.0562,29.2735,-98.0562,29.2735,-98.0562,29.2735
 TX-ci-cresson,Cresson,city,TX,1,1,-97.6191,32.5312,-97.6191,32.5312,-97.6191,32.5312
@@ -14024,7 +13966,6 @@ TX-ci-windthorst,Windthorst,city,TX,1,0,-98.4368,33.5852,-98.4368,33.5852,-98.43
 TX-ci-slaton,Slaton,city,TX,1,0,-101.6575,33.4531,-101.6575,33.4531,-101.6575,33.4531
 TX-ci-ropesville,Ropesville,city,TX,1,0,-102.1616,33.4087,-102.1616,33.4087,-102.1616,33.4087
 TX-ci-walnut-springs,Walnut Springs,city,TX,1,0,-97.7521,32.0645,-97.7521,32.0645,-97.7521,32.0645
-TX-ci-run-away-bay,Run Away Bay,city,TX,1,1,-97.8638,33.1711,-97.8638,33.1711,-97.8638,33.1711
 TX-ci-kennard,Kennard,city,TX,1,0,-95.1827,31.3599,-95.1827,31.3599,-95.1827,31.3599
 TX-ci-hungerford,Hungerford,city,TX,1,0,-96.0772,29.3983,-96.0772,29.3983,-96.0772,29.3983
 TX-ci-smyer,Smyer,city,TX,1,0,-102.1632,33.5836,-102.1632,33.5836,-102.1632,33.5836
@@ -14349,10 +14290,8 @@ WV-ci-kimball,Kimball,city,WV,1,0,-81.5072,37.4258,-81.5072,37.4258,-81.5072,37.
 WV-ci-lookout,Lookout,city,WV,1,0,-80.9528,38.0497,-80.9528,38.0497,-80.9528,38.0497
 WV-ci-reader,Reader,city,WV,1,0,-80.7345,39.5414,-80.7345,39.5414,-80.7345,39.5414
 WV-ci-flemington,Flemington,city,WV,1,0,-80.132,39.27,-80.132,39.27,-80.132,39.27
-WV-ci-saint-marys,Saint Marys,city,WV,1,0,-81.2294,39.3845,-81.2294,39.3845,-81.2294,39.3845
 WV-ci-new-manchester,New Manchester,city,WV,1,0,-80.5626,40.5434,-80.5626,40.5434,-80.5626,40.5434
 WV-ci-dailey,Dailey,city,WV,1,0,-79.8881,38.8042,-79.8881,38.8042,-79.8881,38.8042
-WV-ci-white-sulphur-springs,White Sulphur Springs,city,WV,1,1,-80.281,37.8002,-80.281,37.8002,-80.281,37.8002
 WV-ci-newburg,Newburg,city,WV,1,0,-79.8649,39.3801,-79.8649,39.3801,-79.8649,39.3801
 WV-ci-gilboa,Gilboa,city,WV,1,0,-80.943,38.3002,-80.943,38.3002,-80.943,38.3002
 WV-ci-premier,Premier,city,WV,1,0,-81.6482,37.4217,-81.6482,37.4217,-81.6482,37.4217
@@ -14365,7 +14304,6 @@ WV-ci-upper-tract,Upper Tract,city,WV,1,0,-79.2252,38.7783,-79.2252,38.7783,-79.
 WV-ci-bradshaw,Bradshaw,city,WV,1,1,-81.8186,37.323,-81.8186,37.323,-81.8186,37.323
 WV-ci-bluewell,Bluewell,city,WV,1,0,-81.2568,37.304,-81.2568,37.304,-81.2568,37.304
 WV-ci-ramage,Ramage,city,WV,1,0,-81.8227,37.9847,-81.8227,37.9847,-81.8227,37.9847
-WV-ci-saint-albans,Saint Albans,city,WV,1,0,-81.7928,38.3754,-81.7928,38.3754,-81.7928,38.3754
 WV-ci-parsons,Parsons,city,WV,1,1,-79.4443,39.0354,-79.4443,39.0354,-79.4443,39.0354
 WV-ci-green-spring,Green Spring,city,WV,1,0,-78.6567,39.4957,-78.6567,39.4957,-78.6567,39.4957
 WV-ci-camp-creek,Camp Creek,city,WV,1,0,-81.1186,37.5113,-81.1186,37.5113,-81.1186,37.5113
@@ -14386,7 +14324,6 @@ WV-ci-shinnston,Shinnston,city,WV,1,1,-80.2448,39.3983,-80.2448,39.3983,-80.2448
 WV-ci-ceredo,Ceredo,city,WV,1,0,-82.5591,38.3891,-82.5591,38.3891,-82.5591,38.3891
 WV-ci-brandywine,Brandywine,city,WV,1,0,-79.2437,38.6306,-79.2437,38.6306,-79.2437,38.6306
 WV-ci-junior,Junior,city,WV,1,0,-79.92,38.9881,-79.92,38.9881,-79.92,38.9881
-WV-ci-st-marys,St. Marys,city,WV,1,0,-81.19,39.3486,-81.19,39.3486,-81.19,39.3486
 WV-ci-tallmansville,Tallmansville,city,WV,1,0,-80.1383,38.8398,-80.1383,38.8398,-80.1383,38.8398
 WV-ci-midkiff,Midkiff,city,WV,1,0,-82.179,38.1805,-82.179,38.1805,-82.179,38.1805
 WV-ci-erbacon,Erbacon,city,WV,1,0,-80.5589,38.4958,-80.5589,38.4958,-80.5589,38.4958

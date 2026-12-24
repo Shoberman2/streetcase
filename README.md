@@ -12,7 +12,7 @@ Pick a state, a city or a corner. StreetCase shows how many people died there, t
 | Years | 2020 to 2024 |
 | Deaths | 205,237 in 189,208 fatal crashes (each year matches NHTSA's published totals) |
 | Deadly spots | 3,390 places where 3 or more fatal crashes fell within 200 meters |
-| Places | 14,614 cities and counties |
+| Places | 14,551 cities and counties |
 | Without a location | 805 crashes (0.43%), counted in totals but not on the map |
 
 FARS covers deaths only. For Florida, StreetCase also has every police-reported crash, including injury crashes and crashes where no one was hurt:
@@ -34,7 +34,7 @@ Near misses and population or traffic rates are not in this version. See [/metho
 - `places.json`, `grid.json`, `spots.json`: search index, national heat map, spot index
 - `spots.csv`, `places.csv`: the same rankings for spreadsheets
 
-Deadly spots are found by greedy fixed-radius clustering (200 m, at least 3 fatal crashes). Street names are cleaned up so `SR-611`, `Broad St` and `N Broad St` count as one street. Road ownership comes from FARS `RD_OWNERNAME`.
+Deadly spots are found by greedy fixed-radius clustering (200 m, at least 3 fatal crashes). Street names are cleaned up so `SR-611`, `Broad St` and `N Broad St` count as one street. Town and county names are matched the same way, so Saint Louis and St. Louis share one page, and links to the old spelling still open it. Road ownership comes from FARS `RD_OWNERNAME`.
 
 In the browser, `lib/analyze.ts` compares a selection with the national baseline for its mix of urban and rural crashes and only calls something a pattern when it is clearly above that baseline and unlikely to be chance (`lib/chance.ts`: at least 5 crashes, at least 20% above the baseline, and an exact binomial test corrected for the number of factors checked). Most deadly spots have three or four fatal crashes, too few to tell, so they get plain counts and no suggested fix. Most patterns map to an ordered list of FHWA countermeasures (`lib/countermeasures.ts`, every figure quoted from an FHWA fact sheet in `research/`).
 

@@ -99,7 +99,7 @@ export default async function Methodology() {
         <li>Outside Florida, deaths only. Serious injuries, which are far more common, are not in FARS.</li>
         <li>Florida&apos;s full crash records stop at 2018, and only crashes that police reported are in them. Minor crashes often go unreported.</li>
         <li>805 crashes (0.43%) have no usable location. They are left off the map but kept in each state&apos;s totals.</li>
-        <li>City names come from police reports and are not always consistent. New York City is built from its five borough counties.</li>
+        <li>City names come from police reports, which spell some towns more than one way. Saint Louis and St. Louis count as one city here, as do McCarr and Mc Carr. New York City is built from its five borough counties.</li>
         <li>No population or traffic volumes, so StreetCase compares counts, not rates.</li>
         <li>Speeding and drinking are what police reported at the scene, which undercounts both.</li>
       </ul>
