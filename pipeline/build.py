@@ -163,13 +163,16 @@ def parse_street(raw):
 
 
 ROUTE_SUFFIX = {"ALT", "BUS", "BYPASS", "BYP", "LOOP", "RAMP", "SPUR", "CONN", "EXT", "TRUCK", "FRONTAGE RD", "SERVICE RD", "ACCESS RD"}
-KIND_OF_ROUTE = ROUTE_SUFFIX | {"LP"}  # part of which road it is: Loop 288 in Texas is not SR-288
-# A direction of travel or a mile marker says where on a route a crash was. It is never the route's name.
-ROUTE_POINT = r"[NSEW]B|(?:NORTH|SOUTH|EAST|WEST)BOUND|(?:.* )?(?:(?:MM|MP|MILE ?(?:MARKER|POST)) ?\d|\d[\d.]* ?(?:MM|MP)\b).*"
-# These describe a lane or a side road of a route. Those outside KIND_OF_ROUTE name it only when every report says the same.
+# A direction of travel or a mile marker says where on a route a crash was. It is never the route's name, and neither is
+# a stray code (X, E1, 59).
+ROUTE_POINT = r"(?:[NSEW]B )?[A-Z]{0,2}\d*|(?:NORTH|SOUTH|EAST|WEST)(?:BOUND)?|(?:.* )?(?:(?:MM|MP|MILE ?(?:MARKER|POST)) ?\d|\d[\d.]* ?(?:MM|MP)\b).*"
+# These describe a lane or a side road of a route. The most common one names the group only if nothing better does.
 ROUTE_PART = re.compile(
-    r"^(?:" + "|".join(sorted(ROUTE_SUFFIX)) + "|" + ROUTE_POINT + r"|LP|BUSINESS|REVERSIBLE|EXPRESS(?: LANES?)?|HOV(?: LANES?)?"
-    r"|(?:(?:N|S|E|W|(?:NORTH|SOUTH|EAST|WEST)(?:BOUND)?) )?(?:FRONTAGE|SERVICE|SVC|ACCESS|OUTER)(?: (?:RD|ROAD))?(?: [NS]?[EW]?)?)$")
+    r"^(?:" + "|".join(sorted(ROUTE_SUFFIX)) + "|" + ROUTE_POINT + r"|LP|BUSINESS|REVERSIBLE|EXPRESS(?: LANES?)?|HOV(?: (?:LANES?|LN))?"
+    r"|(?:(?:N|S|E|W|(?:NORTH|SOUTH|EAST|WEST)(?:BOUND)?) )?(?:FRONTAGE|SERVICE|SVC|ACCESS|OUTER)(?: (?:RD|ROAD))?(?: (?:[NS]?[EW]?|NORTH|SOUTH|EAST|WEST))?)$")
+# Of those, the ones that say which road it is: Loop 288 in Texas is not SR-288. A side road or a lane is not in this
+# list, so it names the group only when every report says the same.
+KIND_OF_ROUTE = ROUTE_SUFFIX - {"FRONTAGE RD", "SERVICE RD", "ACCESS RD"} | {"LP"}
 STREET_TYPES = {"ST", "AVE", "RD", "BLVD", "DR", "HWY", "LN", "PL", "WAY", "PKWY", "CT", "STREET", "ROAD", "AVENUE", "N", "S", "E", "W"}
 DIRECTIONS = r"(?:N|S|E|W|NE|NW|SE|SW|NORTH|SOUTH|EAST|WEST|NB|SB|EB|WB)"
 
@@ -237,23 +240,30 @@ class StreetResolver:
         both = collections.Counter()
         any_ = collections.Counter()
         whole = collections.Counter()  # the same, with lanes, side roads and mile markers counted as the route itself
-        point = False
+        points = set()
+        parts = 0
         bare = set()
         for raw in raws:
             code, name = parse_street(raw)
+            shown = street_display(code, name)
+            up = name.upper() if name else ""
+            part = code and name and (up in ROUTE_SUFFIX if old else ROUTE_PART.match(up))
             if name:
-                bare.add(name.upper())
-            part = code and name and (name.upper() in ROUTE_SUFFIX if old else ROUTE_PART.match(name.upper()))
+                bare.add(up)
+            parts += bool(part)
             if code and name and not part:
-                both[street_display(code, name)] += 1
+                both[shown] += 1
             if code or name:
-                any_[street_display(code, name)] += 1
-                whole[code if part and name.upper() not in KIND_OF_ROUTE else street_display(code, name)] += 1
-            point = point or bool(part and re.fullmatch(ROUTE_POINT, name.upper()))
-        names = both or (any_ if old or (len(any_) == 1 and not point) else whole)
+                any_[shown] += 1
+                whole[code if part and up not in KIND_OF_ROUTE else shown] += 1
+                if part and re.fullmatch(ROUTE_POINT, up):
+                    points.add(shown)
+        names = both or any_
         best = names.most_common(1)[0][0] if names else "Unnamed road"
+        if not both and not old and best not in whole and (len(any_) > 1 or best in points):
+            best = whole.most_common(1)[0][0]
         # W Thomas Rd and E Thomas Rd in one group: show "Thomas Rd"
-        if len(bare) > 1 and len({bare_name(b) for b in bare}) == 1 and not both:
+        if len(bare) > 1 and len({bare_name(b) for b in bare}) == 1 and not both and (old or not parts):
             best = pretty_name(bare_name(next(iter(bare))))
         return best or "Unnamed road"
 
