@@ -1,6 +1,9 @@
-import { convertToModelMessages, createUIMessageStreamResponse, isStepCount, streamText, tool, toUIMessageStream, type UIMessage } from "ai";
+import { createUIMessageStreamResponse, isStepCount, streamText, tool, toUIMessageStream } from "ai";
 import { z } from "zod";
 import { crashDate, crashSentence, summarize, type Summary } from "@/lib/analyze";
+import { fewNote, tooFewToTell } from "@/lib/chance";
+import { checkChat, createLimiter, errorForVisitor, readLimited, visitorKey } from "@/lib/chat-limits";
+import { toModelMessages } from "@/lib/chat-messages";
 import { anyCrashDate, anyCrashSentence, crashesAround, hasAllCrashes, summarizeCrashes } from "@/lib/crashes";
 import { cityNameOf, crashPointFor, fromParams, resolve, toParams, type Resolved } from "@/lib/selection";
 import { getCrashCell, getCrashMeta, getNational, getPlaces, getState } from "@/lib/server-data";
@@ -11,15 +14,18 @@ export const maxDuration = 60;
 // Any AI Gateway model id. The default is available on the gateway's free tier.
 const MODEL = process.env.ASSISTANT_MODEL || "openai/gpt-5-mini";
 
-// Best-effort abuse limit per instance: 20 questions per IP per 10 minutes.
-const hits = new Map<string, number[]>();
-function limited(ip: string) {
-  const now = Date.now();
-  const list = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60 * 1000);
-  list.push(now);
-  hits.set(ip, list);
-  if (hits.size > 5000) hits.clear();
-  return list.length > 20;
+// Per server: 20 questions per visitor and 300 in all, every 10 minutes. Vercel can run several servers,
+// so the limit on spending is the daily AI Gateway budget set on the Vercel project (see README).
+const limiter = createLimiter();
+
+/** Patterns and fixes for the model, or the reason there are none. */
+function findings(s: Pick<Summary, "crashes" | "patterns" | "facts" | "fixes">, max: number) {
+  return {
+    patterns: s.patterns.slice(0, max).map((p) => p.sentence),
+    ...(tooFewToTell(s) ? { noPatternBecause: fewNote(s.crashes) } : {}),
+    ...(s.facts.length ? { countsThatAreNotPatterns: s.facts.map((p) => p.sentence) } : {}),
+    fixes: s.fixes.map((f) => ({ name: f.cm.name, whatItIs: f.cm.plain, fhwaFigure: f.cm.figure, source: f.cm.url })),
+  };
 }
 
 // Parentheses are escaped so a street like "Westheimer Rd (FM 1093)" stays one markdown link.
@@ -38,9 +44,8 @@ function report(r: Resolved, nat: National) {
     bikeDeaths: s.bike,
     motorcyclistDeaths: s.moto,
     deathsByYear: s.byYear,
-    patterns: s.patterns.slice(0, 6).map((p) => p.sentence),
+    ...findings(s, 6),
     whoRunsTheRoad: s.owner?.sentence ?? "Not clear from the crash reports.",
-    fixes: s.fixes.map((f) => ({ name: f.cm.name, whatItIs: f.cm.plain, fhwaFigure: f.cm.figure, source: f.cm.url })),
     mapLink: link(toParams(r.sel)),
     briefLink: `/brief?${toParams(r.sel)}`,
   };
@@ -77,9 +82,8 @@ async function everyReportedCrash(r: Resolved) {
         crashesByYear: a.byYear,
         county: a.county,
         busiestStreets: a.streets.map((x) => ({ street: x.name, crashes: x.crashes, peopleHurt: x.injured })),
-        patterns: a.patterns.slice(0, 5).map((p) => p.sentence),
+        ...findings(a, 5),
         whoRunsTheRoad: a.owner?.sentence ?? "Different agencies run these roads.",
-        fixes: a.fixes.map((f) => ({ name: f.cm.name, whatItIs: f.cm.plain, fhwaFigure: f.cm.figure, source: f.cm.url })),
         mostSeriousCrashes: a.list.slice(0, 12).map((c) => {
           const t = anyCrashSentence(c);
           return `${anyCrashDate(c)}: ${t.severity.toLowerCase()}${t.detail ? `, ${t.detail}` : ""}${t.extras.length ? ` (${t.extras.join(", ")})` : ""}${t.where ? ` on ${t.where}` : ""}`;
@@ -107,16 +111,18 @@ async function contextLine(search: string, nat: National) {
 }
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (limited(ip)) return new Response("Too many questions. Try again in a few minutes.", { status: 429 });
-
-  const body = (await req.json()) as { messages: UIMessage[]; search?: string };
-  const messages = (body.messages ?? []).slice(-12);
-  const tooLong = messages.some((m) => m.parts.some((p) => p.type === "text" && p.text.length > 2000));
-  if (!messages.length || tooLong) return new Response("Message too long.", { status: 400 });
+  if (!limiter.allow(visitorKey(req.headers.get("x-forwarded-for")))) {
+    return new Response("Too many questions. Try again in a few minutes.", { status: 429 });
+  }
+  const raw = await readLimited(req).catch(() => ""); // the visitor hung up halfway
+  if (raw === null) return new Response("Message too long.", { status: 413 });
+  const chat = checkChat(raw);
+  if (!chat.ok) return new Response(chat.message, { status: chat.status });
+  const messages = await toModelMessages(chat.messages);
+  if (!messages) return new Response("The question could not be read.", { status: 400 });
 
   const nat = await getNational();
-  const where = await contextLine(String(body.search ?? "").slice(0, 300), nat);
+  const where = await contextLine(chat.search, nat);
 
   const result = streamText({
     model: MODEL,
@@ -129,7 +135,8 @@ Rules:
 - Get every number from a tool. Never state a figure, street, ranking or trend that is not in a tool result. If the tools don't have it, say so plainly.
 - FARS covers deaths only. It has no injuries, no near misses and no names of people killed. Never speculate about fault or about who the victims were.
 - Florida also has every police-reported crash, including injuries and crashes where no one was hurt, from 2014 to 2018 (the newest years the state publishes). In Florida, spotReport and areaReport return it as everyReportedCrash. Use it for questions about crashes or injuries, and always name its years, which differ from the death data. If no one was killed but everyReportedCrash has crashes, lead with those crashes. Other states have deaths only so far.
-- Fixes: only recommend the FHWA fixes returned by tools. Quote each fhwaFigure exactly, keeping "Up to" and the crash type, and say the figures come from studies at other sites, not a promise for this one. A crash reduction is not a reduction in deaths.
+- Only what is listed under patterns is a pattern. If patterns is empty, say so. When noPatternBecause is there, give that reason in plain words. You may mention countsThatAreNotPatterns as counts, but never call them a pattern, a cause or a reason for a fix.
+- Fixes: only recommend the FHWA fixes returned by tools. If fixes is empty, don't suggest a specific one. Say the crash records alone don't point to a fix, and suggest asking whoever runs the road for a safety review of the spot. Quote each fhwaFigure exactly, keeping "Up to" and the crash type, and say the figures come from studies at other sites, not a promise for this one. A crash reduction is not a reduction in deaths.
 - Write plainly, like a knowledgeable neighbor. Short sentences. No jargon, no exclamation marks. Never use em dashes or en dashes: write "2020 to 2024", and use commas or periods instead of dashes. Keep answers under 140 words unless asked for more.
 - Give shares as percentages next to the national figure, in the form "N% of those killed were walking, against M% in similar areas", with both numbers from the tool.
 - Link to places with the relative markdown links from tool results, written as [words](/path), for example [Broad St & Lehigh Ave](/map?spot=PA-1). Never show a bare path. When someone wants to act, end with the brief link, for example [Make the brief](/brief?spot=PA-1).
@@ -138,7 +145,7 @@ Rules:
 - Population rates are not in the data, so don't compare places per person. You can compare counts and say bigger places have more deaths.
 - If the question is unrelated to traffic safety or StreetCase, briefly say what you can help with.
 ${where}`,
-    messages: await convertToModelMessages(messages),
+    messages,
     tools: {
       findPlaces: tool({
         description: "Find cities, counties or states by name. Returns ids to use with the other tools.",
@@ -239,5 +246,14 @@ ${where}`,
     },
   });
 
-  return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) });
+  return createUIMessageStreamResponse({
+    stream: toUIMessageStream({
+      stream: result.stream,
+      onError: (error) => {
+        console.error("assistant", error);
+        return errorForVisitor(error);
+      },
+      redactToolErrors: false,
+    }),
+  });
 }

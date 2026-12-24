@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MLMap } from "maplibre-gl";
 import { crashDate, crashSentence } from "@/lib/analyze";
+import { fewNote, tooFewToTell } from "@/lib/chance";
 import { loadNational, loadState } from "@/lib/client-data";
 import { anyCrashDate, anyCrashSentence, hasAllCrashes, killedClause, nameFromCrashes, type AnyCrash, type CrashSummary } from "@/lib/crashes";
 import { cityNameOf, crashPointFor, fromParams, resolve, toParams, type Resolved } from "@/lib/selection";
@@ -152,6 +153,8 @@ export function BriefApp() {
   const where = a?.county ? `${a.county} County, ${r.data.state.name}` : r.where;
   const years = a ? a.years : `${s.firstYear} to ${s.lastYear}`;
   const patterns = a ? a.patterns : s.patterns;
+  const facts = a ? a.facts : s.facts;
+  const few = tooFewToTell(a ?? s);
   const fixes = a ? a.fixes : s.fixes;
   const showAllLayer = hasAllCrashes(r.data.state.abbr);
   const allSentence = all
@@ -168,6 +171,9 @@ export function BriefApp() {
       "",
       a ? `${allSentence} No one was killed here from ${s.firstYear} to ${s.lastYear} in federal death records.` : `${fmt(s.deaths)} people died in ${fmt(s.crashes)} crashes here${walkingBiking ? `, ${walkingBiking} of them walking or on a bike` : ""}.`,
       ...patterns.slice(0, 4).map((p) => `- ${p.sentence}`),
+      facts.length || few ? "" : null,
+      few ? fewNote((a ?? s).crashes) : facts.length ? "Also in the reports:" : null,
+      ...facts.map((p) => `- ${p.sentence}`),
       !a && all ? `\n${allSentence}` : "",
       "",
       owner ? owner.sentence : "",
@@ -183,7 +189,7 @@ export function BriefApp() {
       "",
       from ? `${from}` : "",
     ];
-    return lines.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n");
+    return lines.filter((l) => l !== null).filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n");
   }
 
   return (
@@ -314,6 +320,13 @@ export function BriefApp() {
             <ul>{patterns.slice(0, 5).map((p) => <li key={p.id}>{p.sentence}</li>)}</ul>
           </section>
         )}
+        {(few || facts.length > 0) && (
+          <section>
+            <h2>{few ? "What The Reports Say" : "Also In The Reports"}</h2>
+            {few && <p>{fewNote((a ?? s).crashes)}</p>}
+            {facts.length > 0 && <ul>{facts.map((p) => <li key={p.id}>{p.sentence}</li>)}</ul>}
+          </section>
+        )}
         <section>
           <h2>Who Can Fix It</h2>
           <p>{owner ? owner.sentence : "The crash reports do not say clearly who runs this road. The city or county public works department can confirm."}</p>
@@ -369,7 +382,7 @@ export function BriefApp() {
         <footer className="brief-foot">
           Source: NHTSA Fatality Analysis Reporting System, {nat.years[0]} to {nat.years[nat.years.length - 1]}. It counts every traffic death in the US{all ? "" : "; serious injuries are not included, so the full toll here is higher"}.
           {all && ` Every reported crash: Florida Department of Transportation crash data from police crash reports, ${all.years}. Newer years are not public yet, and crashes no one reported are not counted.`}{" "}
-          Fix figures are study results from other sites, not a promise for this one. See every crash: {link.replace(/^https?:\/\//, "")}
+          {fixes.length > 0 && "Fix figures are study results from other sites, not a promise for this one. "}See every crash: {link.replace(/^https?:\/\//, "")}
         </footer>
       </article>
     </div>

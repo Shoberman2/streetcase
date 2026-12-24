@@ -36,11 +36,17 @@ Near misses and population or traffic rates are not in this version. See [/metho
 
 Deadly spots are found by greedy fixed-radius clustering (200 m, at least 3 fatal crashes). Street names are cleaned up so `SR-611`, `Broad St` and `N Broad St` count as one street. Road ownership comes from FARS `RD_OWNERNAME`.
 
-In the browser, `lib/analyze.ts` compares a selection with the national urban or rural baseline and only calls something a pattern when it is clearly above that baseline. Each pattern maps to an ordered list of FHWA countermeasures (`lib/countermeasures.ts`, every figure quoted from an FHWA fact sheet in `research/`).
+In the browser, `lib/analyze.ts` compares a selection with the national baseline for its mix of urban and rural crashes and only calls something a pattern when it is clearly above that baseline and unlikely to be chance (`lib/chance.ts`: at least 5 crashes, at least 20% above the baseline, and an exact binomial test corrected for the number of factors checked). Most deadly spots have three or four fatal crashes, too few to tell, so they get plain counts and no suggested fix. Most patterns map to an ordered list of FHWA countermeasures (`lib/countermeasures.ts`, every figure quoted from an FHWA fact sheet in `research/`).
 
-`pipeline/fetch_fdot.py` pages through FDOT's crash layers (one per year) and saves them as gzipped NDJSON; `pipeline/build_crashes.py` turns them into the Florida cell files. `lib/crashes.ts` loads the cells around a point and compares the crashes there with Florida's urban or rural baseline, using the same pattern rules and FHWA fixes as the death data.
+`pipeline/fetch_fdot.py` pages through FDOT's crash layers (one per year) and saves them as gzipped NDJSON; `pipeline/build_crashes.py` turns them into the Florida cell files. `lib/crashes.ts` loads the cells around a point and compares the crashes there with Florida's baseline for the same mix of urban and rural crashes, using the same pattern rules and FHWA fixes as the death data.
 
-The assistant (`app/api/chat/route.ts`) answers questions with tools that run the same analysis on the same files, so every number it gives comes from the data.
+The assistant (`app/api/chat/route.ts`) answers questions with tools that run the same analysis on the same files, so every number it gives comes from the data. `lib/chat-limits.ts` caps the size of a request and how often one visitor can ask. Spending is capped by a daily AI Gateway budget on the Vercel project, which every server shares:
+
+```bash
+vercel ai-gateway budgets set project streetcase --limit 1 --refresh-period daily
+```
+
+When the budget runs out, the assistant says so and the rest of the site keeps working.
 
 ## Run it
 
@@ -55,6 +61,14 @@ npm run dev
 The built data is committed, so `npm run data` is only needed after changing the pipeline or adding a year.
 
 The assistant uses the [Vercel AI Gateway](https://vercel.com/docs/ai-gateway), with `openai/gpt-5-mini` by default (available on the gateway's free tier). Set `ASSISTANT_MODEL` to any gateway model id to change it. Locally, run `vercel env pull` in a linked project, or set `AI_GATEWAY_API_KEY`. Without either, the rest of the site works and the assistant shows an error.
+
+## Test it
+
+```bash
+npm test
+```
+
+The tests check the pattern rule against random groups drawn from the real crash records, so a change that starts finding patterns in chance fails. GitHub runs them on every pull request.
 
 ## Stack
 

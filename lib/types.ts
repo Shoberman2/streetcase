@@ -30,6 +30,7 @@ export type Baseline = {
   motoDeaths: number;
   pedCrashes: number;
   bikeCrashes: number;
+  motoCrashes: number;
   owner: Record<string, number>;
 } & Record<FlagName, number>;
 

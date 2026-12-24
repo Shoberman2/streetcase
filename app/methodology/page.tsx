@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/PageShell";
+import { FALSE_ALARM_RATE, MIN_CRASHES, MIN_LIFT, MIN_SHARE } from "@/lib/chance";
 import { getNational } from "@/lib/server-data";
 
 export const metadata: Metadata = {
   title: "How We Count · StreetCase",
   description: "Where StreetCase's numbers come from, how deadly spots and patterns are found, Florida's full crash records, and the limits of the data.",
 };
+
+const pct = (n: number) => `${Math.round(n * 100)}%`;
 
 async function facts() {
   "use cache";
@@ -48,7 +51,7 @@ export default async function Methodology() {
       <p>
         Each crash is ranked by the most serious injury the officer recorded: killed, serious (incapacitating) injury, minor injury, possible injury, or no one hurt. Deaths that
         were not caused by the crash, such as a medical emergency, are counted as crashes with no one hurt. Patterns in these crashes are compared with all Florida crashes in
-        similar (urban or rural) areas. Florida left the urban or rural field blank on about six in ten crashes, mostly on local streets; those take the most common value of
+        the same mix of urban and rural areas. Florida left the urban or rural field blank on about six in ten crashes, mostly on local streets; those take the most common value of
         the coded crashes within the same few kilometers.
       </p>
       <p>
@@ -70,8 +73,16 @@ export default async function Methodology() {
       <h2>Patterns</h2>
       <p>
         For any spot, street or place, StreetCase counts crashes with each factor police record: darkness and lighting, intersection or not, speeding, drinking, hit and run,
-        head-on and side-impact crashes, and who died. It compares those shares with all urban or all rural fatal crashes nationwide, whichever the place is. For small spots it
-        reports factors present in at least 40% of crashes and at least as common as nationally; for big areas, factors at least 20% more common than nationally.
+        head-on and side-impact crashes, and who died. It compares those shares with fatal crashes nationwide, urban crashes with urban ones and rural with rural, in the same mix as the place.
+      </p>
+      <p>
+        A factor is called a pattern only when it passes three checks: there are at least {MIN_CRASHES} crashes to judge, it shows up in at least {pct(MIN_SHARE)} of them and at least{" "}
+        {pct(MIN_LIFT - 1)} more often than nationally, and chance is an unlikely explanation. For that last check we use an exact binomial test, made stricter because many
+        factors are checked at once. The limit is set so that at most {pct(FALSE_ALARM_RATE)} of random groups of crashes would show any pattern. Shares of people killed are shown as shares of deaths, but tested on crashes, so one crash that kills several people counts once.
+      </p>
+      <p>
+        Most deadly spots have three or four fatal crashes, and that is too few to tell. For those, StreetCase lists what the reports have in common as plain counts, says they are not
+        a pattern, and suggests no specific fix. A spot can still be dangerous without a pattern in its deaths.
       </p>
       <h2>Who Runs The Road</h2>
       <p>
@@ -80,8 +91,8 @@ export default async function Methodology() {
       </p>
       <h2>Fixes</h2>
       <p>
-        Fixes come from the Federal Highway Administration&apos;s Proven Safety Countermeasures. Each pattern maps to the countermeasures FHWA describes for it, and we quote
-        FHWA&apos;s study figures with links to the source. Those figures describe results at other sites; a traffic engineer has to judge what fits a given street.
+        Fixes come from the Federal Highway Administration&apos;s Proven Safety Countermeasures. Most patterns map to the countermeasures FHWA describes for them, and we quote
+        FHWA&apos;s study figures with links to the source. StreetCase suggests a fix only when a pattern has a countermeasure that matches it. Motorcycle, drinking and hit-and-run patterns have none here. Those figures describe results at other sites; a traffic engineer has to judge what fits a given street.
       </p>
       <h2>Limits</h2>
       <ul>
