@@ -125,6 +125,7 @@ export async function Home() {
             <p className="bp-h">Every Fatal Crash</p>
             <ul className="bp-crashes">
               {s.list.map((c) => <li key={c.i}>{crashDate(c)} · {crashSentence(c).killed.replace(/^Killed /, "")}</li>)}
+              {s.crashes > s.list.length && <li>And {s.crashes - s.list.length} more in the full brief</li>}
             </ul>
           </div>
         </Reveal>
