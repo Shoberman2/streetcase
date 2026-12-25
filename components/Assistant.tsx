@@ -4,7 +4,7 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { OUT_OF_BUDGET, recentMessages } from "@/lib/chat-limits";
 import { track } from "@/lib/track";
 import { LogoMark } from "./Logo";
@@ -86,6 +86,8 @@ function Markdown({ text }: { text: string }) {
   );
 }
 
+const noUpdates = () => () => {};
+
 export function Assistant() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -130,7 +132,10 @@ export function Assistant() {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, status]);
 
-  const onSpot = path === "/map" && typeof window !== "undefined" && /spot=|street=|at=/.test(window.location.search);
+  // The server does not know the address, so the first draw goes without it. Reading window directly here made the
+  // server's text and the browser's differ (React error 418).
+  const search = useSyncExternalStore(noUpdates, () => window.location.search, () => "");
+  const onSpot = path === "/map" && /spot=|street=|at=/.test(search);
   const starters = onSpot
     ? ["What would make this spot safer?", "Who do I contact about this road?", "Is this worse than other places?"]
     : ["What's the deadliest street in my city?", "Which states lost the most people walking?", "How do I get my city to fix a street?"];
